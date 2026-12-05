@@ -5,6 +5,16 @@ dist/
 .vercel/
 carcara-scaffold-tmp/
 
+# Local unused scaffold leftovers & raw screenshots
+AGENTS.md
+astro.config.mjs
+package.json
+package-lock.json
+tsconfig.json
+public/
+src/
+assets/Captura de tela*.png
+
 # Logs
 npm-debug.log*
 yarn-debug.log*

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VL Tech — Framed Edition Display Piece</title>
+  <meta name="description" content="Exclusive 3D interactive framed digital agency brand plaque for VL Tech, rendered with Three.js physical metal, museum glass, and calligraphic authorship mark." />
+  <meta name="theme-color" content="#07080A" />
+
+  <!-- Fonts: Space Grotesk (tech sans) & Inter (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com" referrerpolicy="no-referrer"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gallery: '#07080A',
+            panel: '#101217',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Three.js ES Module Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-gallery text-zinc-100 font-sans antialiased overflow-hidden select-none">
+
+  <!-- Full-Viewport Interactive 3D Stage -->
+  <main class="relative w-screen h-[100svh] overflow-hidden">
+    <!-- Ambient Gallery Vignette -->
+    <div class="gallery-vignette fixed inset-0 pointer-events-none z-10" aria-hidden="true"></div>
+
+    <!-- Three.js WebGL Mount -->
+    <div
+      id="webgl-stage"
+      class="w-full h-full cursor-grab active:cursor-grabbing"
+      role="img"
+      aria-label="Interactive 3D framed VL Tech brand display plaque with minimalist tech schematic on the left, Created by VL Tech hand-written signature on top right brushed metal plaque, and VL Tech engraved lower metal plaque"
+    ></div>
+
+    <!-- Subtle Top Editorial Bar -->
+    <header class="fixed top-0 inset-x-0 z-20 pointer-events-none px-5 py-5 sm:px-8 sm:py-7 flex items-center justify-between">
+      <div class="pointer-events-auto flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-zinc-200/90 shadow-[0_0_12px_rgba(255,255,255,0.6)]"></span>
+        <div>
+          <p class="font-display font-semibold text-xs sm:text-sm tracking-[0.22em] uppercase text-white">
+            VL Tech
+          </p>
+          <p class="text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-zinc-500">
+            Collector Display &middot; 3D Physical Study
+          </p>
+        </div>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-2 text-[11px] tracking-[0.14em] uppercase text-zinc-500">
+        <span>Move or drag to inspect reflections</span>
+      </div>
+    </header>
+
+    <!-- Minimal Bottom Control Dock -->
+    <footer class="fixed bottom-0 inset-x-0 z-20 pointer-events-none px-4 pb-5 sm:px-8 sm:pb-7 flex justify-center">
+      <div class="pointer-events-auto flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 px-3 py-2 rounded-2xl bg-panel/80 backdrop-blur-xl border border-white/[0.08] shadow-[0_18px_50px_rgba(0,0,0,0.7)]">
+        <!-- Lighting Presets -->
+        <div class="flex items-center gap-1 pr-2 border-r border-white/[0.08]" role="group" aria-label="Lighting preset">
+          <button type="button" class="dock-btn is-active" data-light-preset="gallery">Gallery</button>
+          <button type="button" class="dock-btn" data-light-preset="warm">Warm</button>
+          <button type="button" class="dock-btn" data-light-preset="obsidian">Cyan</button>
+        </div>
+
+        <!-- Signature & Camera Actions -->
+        <button type="button" id="btn-replay-sig" class="dock-btn">
+          Replay Signature
+        </button>
+        <button type="button" id="btn-toggle-glass" class="dock-btn is-active" aria-pressed="true">
+          Glass
+        </button>
+        <button type="button" id="btn-reset-view" class="dock-btn">
+          Reset
+        </button>
+      </div>
+    </footer>
+
+    <!-- Graceful Loading Overlay -->
+    <div id="scene-loader" class="fixed inset-0 z-30 flex flex-col items-center justify-center bg-gallery transition-opacity duration-500">
+      <p class="font-display text-xs tracking-[0.26em] uppercase text-zinc-300">VL Tech</p>
+      <div class="mt-3 w-32 h-[1.5px] bg-white/10 overflow-hidden rounded-full">
+        <div class="loader-bar h-full w-1/2 bg-white"></div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

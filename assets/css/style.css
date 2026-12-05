@@ -53,20 +53,52 @@ body.preloading {
 }
 
 /* ==========================================================================
-   INTERACTIVE HOUSE TRANSFORMATION CONTROLS & SVG FLOW
+   SCROLL-DRIVEN HOUSE TRANSFORMATION (NATIVE STICKY — ZERO PIN BUGS)
    ========================================================================== */
+#transformacao {
+  position: relative;
+  height: 320vh;
+}
+
+#scrolly-sticky {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+
+#scene-frame {
+  width: 100%;
+  max-width: min(100%, calc(58vh * 960 / 580));
+  aspect-ratio: 960 / 580;
+}
+
 .stage-card-btn {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  padding: 0.85rem 1rem;
-  border-radius: 0.9rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.75rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   color: #a1a1aa;
+  min-width: 0;
   transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
   cursor: pointer;
+}
+
+@media (max-width: 639px) {
+  .stage-card-btn {
+    align-items: center;
+    text-align: center;
+    padding: 0.45rem 0.35rem;
+  }
+
+  .stage-card-title {
+    font-size: 0.68rem;
+  }
 }
 
 .stage-card-btn:hover {

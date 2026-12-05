@@ -384,43 +384,40 @@
   }
 
   /* ========================================================================
-     4.6 INTERACTIVE HOUSE TRANSFORMATION (ZERO-PIN, CLICK + SCRUB + AUTOPLAY)
+     4.6 SCROLL-DRIVEN HOUSE TRANSFORMATION (NATIVE STICKY + SMOOTH SCROLL)
      ======================================================================== */
   function initHouseTransformation() {
     const section = document.getElementById('transformacao');
-    const scrubRange = document.getElementById('stage-scrub-range');
-    const scrubPct = document.getElementById('stage-scrub-pct');
+    const progressFill = document.getElementById('scrolly-progress-fill');
+    const progressPct = document.getElementById('scrolly-progress-pct');
     const stageBtns = document.querySelectorAll('.stage-card-btn');
     const stepCodeEl = document.getElementById('stage-step-code');
     const titleEl = document.getElementById('stage-title');
     const descEl = document.getElementById('stage-desc');
-    const autoplayBtn = document.getElementById('stage-autoplay-btn');
-    const autoplayDot = document.getElementById('stage-autoplay-dot');
-    const autoplayLabel = document.getElementById('stage-autoplay-label');
 
     if (!section || typeof window.gsap === 'undefined') return;
 
     const stages = Object.freeze([
       {
-        stop: 0.0,
+        stop: 0.02,
         code: 'Etapa 01',
         title: 'Estado inicial',
         desc: 'Imóvel desgastado, fachada manchada, telhado desalinhado e fiação exposta.',
       },
       {
-        stop: 0.38,
+        stop: 0.36,
         code: 'Etapa 02',
         title: 'Telhado e estrutura',
         desc: 'Telhado reconstruído e alinhado, com infraestrutura elétrica organizada.',
       },
       {
-        stop: 0.68,
+        stop: 0.66,
         code: 'Etapa 03',
         title: 'Pintura e acabamento',
         desc: 'Preparo de superfície e pintura contemporânea renovando toda a fachada.',
       },
       {
-        stop: 1.0,
+        stop: 0.98,
         code: 'Etapa 04',
         title: 'Energia solar ativa',
         desc: 'Placas solares instaladas, raios solares carregando o inversor e casa iluminada.',
@@ -471,17 +468,14 @@
       .to('#energy-flow', { opacity: 1, duration: 0.08 }, 0.87)
       .to('#layer-lights', { opacity: 1, duration: 0.1, ease: 'power2.out' }, 0.9);
 
-    const syncProgress = (rawProgress) => {
+    const applyProgress = (rawProgress) => {
       const p = Math.max(0, Math.min(1, Number(rawProgress) || 0));
       houseState.progress = p;
       masterTl.progress(p);
 
       const pct = Math.round(p * 100);
-      if (scrubRange) {
-        scrubRange.value = String(pct);
-        scrubRange.style.setProperty('--eco-pct', `${pct}%`);
-      }
-      if (scrubPct) scrubPct.textContent = `${pct}%`;
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (progressPct) progressPct.textContent = `${pct}%`;
 
       let idx = 0;
       if (p >= 0.74) idx = 3;
@@ -503,117 +497,59 @@
       if (descEl) descEl.textContent = current.desc;
     };
 
-    // Smooth autoplay controller (runs only while visible on screen)
-    const driver = { p: 0 };
-    let isAutoplaying = !prefersReducedMotion;
-    let isInView = false;
-    let activeTween = null;
+    // Pure scroll-driven progress (native CSS sticky + smooth interpolation, zero GSAP pin)
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let rafId = null;
 
-    const updateAutoplayButton = () => {
-      if (!autoplayBtn) return;
-      autoplayBtn.setAttribute('aria-pressed', String(isAutoplaying));
-      if (autoplayLabel) {
-        autoplayLabel.textContent = isAutoplaying ? 'Pausar animação' : 'Reproduzir animação';
+    const readScrollTarget = () => {
+      const rect = section.getBoundingClientRect();
+      const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+      return Math.max(0, Math.min(1, -rect.top / scrollable));
+    };
+
+    const tick = () => {
+      const diff = targetProgress - currentProgress;
+      if (prefersReducedMotion || Math.abs(diff) < 0.0008) {
+        currentProgress = targetProgress;
+        applyProgress(currentProgress);
+        rafId = null;
+        return;
       }
-      if (autoplayDot) {
-        autoplayDot.classList.toggle('bg-solar', isAutoplaying);
-        autoplayDot.classList.toggle('bg-zinc-500', !isAutoplaying);
+      currentProgress += diff * 0.22;
+      applyProgress(currentProgress);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      targetProgress = readScrollTarget();
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
       }
     };
 
-    const stopMotion = () => {
-      if (activeTween) {
-        activeTween.kill();
-        activeTween = null;
-      }
-    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
 
-    const startAutoplayLoop = () => {
-      stopMotion();
-      if (!isAutoplaying || !isInView) return;
-
-      const remaining = Math.max(0.05, 1 - driver.p);
-      activeTween = gsap.to(driver, {
-        p: 1,
-        duration: remaining * 9.5,
-        ease: 'none',
-        onUpdate: () => syncProgress(driver.p),
-        onComplete: () => {
-          if (!isAutoplaying || !isInView) return;
-          // Hold illuminated Stage 4 briefly, then smoothly reset to Stage 1
-          activeTween = gsap.delayedCall(2.6, () => {
-            if (!isAutoplaying || !isInView) return;
-            driver.p = 0;
-            syncProgress(0);
-            activeTween = gsap.delayedCall(0.9, startAutoplayLoop);
-          });
-        },
-      });
-    };
-
-    // Click any of the 4 stage cards to smoothly morph to that stage
+    // Clicking a stage button scrolls cleanly to that exact scroll point of #transformacao
     stageBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.getAttribute('data-stage-target'));
         if (!Number.isInteger(idx) || idx < 0 || idx >= stages.length) return;
-        isAutoplaying = false;
-        updateAutoplayButton();
-        stopMotion();
-        activeTween = gsap.to(driver, {
-          p: stages[idx].stop,
-          duration: prefersReducedMotion ? 0 : 0.75,
-          ease: 'power2.inOut',
-          onUpdate: () => syncProgress(driver.p),
+        const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+        const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+        const destY = sectionTop + scrollable * stages[idx].stop;
+        window.scrollTo({
+          top: destY,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
         });
       });
     });
 
-    // Manual slider scrub
-    if (scrubRange) {
-      scrubRange.addEventListener('input', (e) => {
-        isAutoplaying = false;
-        updateAutoplayButton();
-        stopMotion();
-        driver.p = Math.max(0, Math.min(100, Number(e.target.value) || 0)) / 100;
-        syncProgress(driver.p);
-      });
-    }
-
-    // Play / Pause button
-    if (autoplayBtn) {
-      autoplayBtn.addEventListener('click', () => {
-        isAutoplaying = !isAutoplaying;
-        updateAutoplayButton();
-        if (isAutoplaying) {
-          if (driver.p >= 0.99) {
-            driver.p = 0;
-            syncProgress(0);
-          }
-          startAutoplayLoop();
-        } else {
-          stopMotion();
-        }
-      });
-    }
-
-    // Start autoplay automatically when the section enters viewport
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          isInView = entry.isIntersecting;
-          if (isInView && isAutoplaying) {
-            startAutoplayLoop();
-          } else if (!isInView) {
-            stopMotion();
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(section);
-    updateAutoplayButton();
-    syncProgress(0);
+    // Initial sync
+    targetProgress = readScrollTarget();
+    currentProgress = targetProgress;
+    applyProgress(currentProgress);
   }
 
   /* ========================================================================

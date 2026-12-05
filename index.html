@@ -50,7 +50,7 @@
   </script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=3" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=4" />
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-solar/25 selection:text-white preloading">
 
@@ -253,64 +253,55 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 4. TRANSFORMAÇÃO COMPLETA KETEC (INTERATIVA E 100% FLUIDA)            -->
+    <!-- 4. TRANSFORMAÇÃO COMPLETA KETEC (SCROLLYTELLING NA ROLAGEM)           -->
     <!-- ===================================================================== -->
-    <section id="transformacao" class="py-20 sm:py-28 border-t border-white/[0.08] bg-obsidian">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <!-- Header + Autoplay Control -->
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="max-w-2xl">
-            <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-solar">
-              Processo visual completo
-            </p>
-            <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight text-white">
-              Do imóvel desgastado à residência energizada.
-            </h2>
-            <p class="mt-2.5 text-sm sm:text-base text-zinc-400">
-              Clique nas etapas ou arraste a barra abaixo para acompanhar cada fase executada pela Ketec.
-            </p>
+    <section id="transformacao" class="relative h-[320vh] border-t border-white/[0.08] bg-obsidian">
+      <div id="scrolly-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
+        <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
+          <!-- Header + Scroll Progress -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-solar">
+                Processo visual &middot; Role a página
+              </p>
+              <h2 class="mt-1 font-display font-bold text-xl sm:text-2xl lg:text-3xl tracking-tight text-white">
+                Do imóvel desgastado à residência energizada.
+              </h2>
+            </div>
+
+            <div class="flex items-center gap-3 self-start sm:self-auto">
+              <div class="w-24 sm:w-32 h-[3px] bg-white/10 rounded-full overflow-hidden">
+                <div id="scrolly-progress-fill" class="h-full w-0 bg-solar"></div>
+              </div>
+              <span id="scrolly-progress-pct" class="text-xs font-semibold text-solar tabular-nums w-9 text-right">0%</span>
+            </div>
           </div>
 
-          <button
-            id="stage-autoplay-btn"
-            type="button"
-            class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface hover:bg-white/[0.06] border border-white/[0.08] text-xs font-display font-semibold text-zinc-200 transition-colors shrink-0"
-            aria-pressed="true"
-          >
-            <span id="stage-autoplay-dot" class="w-2 h-2 rounded-full bg-solar"></span>
-            <span id="stage-autoplay-label">Pausar animação</span>
-          </button>
-        </div>
+          <!-- 4 Stage Indicators (Jump-on-click + Scroll-synced) -->
+          <div class="grid grid-cols-4 gap-2 sm:gap-3" role="tablist" aria-label="Etapas da transformação na rolagem">
+            <button type="button" class="stage-card-btn is-active" data-stage-target="0" aria-selected="true">
+              <span class="stage-card-num">01</span>
+              <span class="stage-card-title">Estado inicial</span>
+            </button>
 
-        <!-- 4 Clickable Interactive Stage Tabs -->
-        <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3" role="tablist" aria-label="Etapas da transformação completa">
-          <button type="button" class="stage-card-btn is-active" data-stage-target="0" aria-selected="true">
-            <span class="stage-card-num">01</span>
-            <span class="stage-card-title">Estado inicial</span>
-            <span class="stage-card-sub hidden sm:block">Telhado torto e fiação exposta</span>
-          </button>
+            <button type="button" class="stage-card-btn" data-stage-target="1" aria-selected="false">
+              <span class="stage-card-num">02</span>
+              <span class="stage-card-title">Telhado</span>
+            </button>
 
-          <button type="button" class="stage-card-btn" data-stage-target="1" aria-selected="false">
-            <span class="stage-card-num">02</span>
-            <span class="stage-card-title">Telhado e estrutura</span>
-            <span class="stage-card-sub hidden sm:block">Alinhamento e elétrica segura</span>
-          </button>
+            <button type="button" class="stage-card-btn" data-stage-target="2" aria-selected="false">
+              <span class="stage-card-num">03</span>
+              <span class="stage-card-title">Pintura</span>
+            </button>
 
-          <button type="button" class="stage-card-btn" data-stage-target="2" aria-selected="false">
-            <span class="stage-card-num">03</span>
-            <span class="stage-card-title">Pintura e acabamento</span>
-            <span class="stage-card-sub hidden sm:block">Fachada limpa e renovada</span>
-          </button>
+            <button type="button" class="stage-card-btn" data-stage-target="3" aria-selected="false">
+              <span class="stage-card-num">04</span>
+              <span class="stage-card-title">Energia solar</span>
+            </button>
+          </div>
 
-          <button type="button" class="stage-card-btn" data-stage-target="3" aria-selected="false">
-            <span class="stage-card-num">04</span>
-            <span class="stage-card-title">Energia solar ativa</span>
-            <span class="stage-card-sub hidden sm:block">Placas, fluxo solar e luz acesa</span>
-          </button>
-        </div>
-
-        <!-- Interactive Architectural Residence SVG Stage -->
-        <div id="scene-frame" class="mt-5 relative w-full aspect-[960/580] rounded-2xl bg-surface border border-white/[0.08] overflow-hidden">
+          <!-- Architectural Residence SVG Stage -->
+          <div id="scene-frame" class="relative w-full max-h-[54vh] lg:max-h-[60vh] mx-auto aspect-[960/580] rounded-2xl bg-surface border border-white/[0.08] overflow-hidden">
           <svg id="house-svg" class="w-full h-full block" viewBox="0 0 960 580" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transformação residencial progressiva: reforma do telhado, pintura da fachada, instalação fotovoltaica e iluminação da casa">
             <defs>
               <linearGradient id="sky-base" x1="480" y1="0" x2="480" y2="480" gradientUnits="userSpaceOnUse">
@@ -734,26 +725,11 @@
           <canvas id="scene-particles-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
         </div>
 
-        <!-- Interactive Scrub Bar + Active Stage Description -->
-        <div class="mt-5 rounded-2xl bg-surface border border-white/[0.08] p-4 sm:p-5 flex flex-col gap-4">
-          <div class="flex items-center gap-4">
-            <span class="text-[11px] uppercase tracking-[0.14em] text-zinc-500 shrink-0">Progresso</span>
-            <input
-              id="stage-scrub-range"
-              type="range"
-              min="0"
-              max="100"
-              value="0"
-              class="eco-range w-full"
-              aria-label="Controlar progresso da transformação da casa de 0% a 100%"
-            />
-            <span id="stage-scrub-pct" class="text-xs font-semibold text-solar tabular-nums w-10 text-right shrink-0">0%</span>
-          </div>
-
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pt-3 border-t border-white/[0.08]">
+          <!-- Discreet Active Stage Caption -->
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 pt-1">
             <div class="flex items-baseline gap-2.5">
               <span id="stage-step-code" class="text-xs font-semibold tracking-[0.14em] uppercase text-solar shrink-0">Etapa 01</span>
-              <h3 id="stage-title" class="font-display font-semibold text-base text-white">Estado inicial</h3>
+              <h3 id="stage-title" class="font-display font-semibold text-sm sm:text-base text-white">Estado inicial</h3>
             </div>
             <p id="stage-desc" class="text-xs sm:text-sm text-zinc-400 sm:text-right max-w-xl">
               Imóvel desgastado, fachada manchada, telhado desalinhado e fiação exposta.
@@ -1292,6 +1268,6 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   ></script>
-  <script src="./assets/js/main.js?v=3" defer></script>
+  <script src="./assets/js/main.js?v=4" defer></script>
 </body>
 </html>

@@ -174,6 +174,202 @@ body.preloading {
 }
 
 /* ==========================================================================
+   INTERACTIVE ECONOMIA SIMULATOR (CLEAN EDITORIAL)
+   ========================================================================== */
+.eco-horizon-btn {
+  padding: 0.42rem 0.78rem;
+  border-radius: 0.55rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a1a1aa;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.eco-horizon-btn:hover {
+  color: #ffffff;
+}
+
+.eco-horizon-btn.is-active {
+  background-color: var(--accent-solar);
+  color: #09090b;
+}
+
+.eco-chip {
+  padding: 0.6rem 0.5rem;
+  border-radius: 0.65rem;
+  background-color: #09090b;
+  border: 1px solid var(--border-hairline);
+  color: #a1a1aa;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-align: center;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.eco-chip:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #f4f4f5;
+}
+
+.eco-chip.is-selected {
+  background-color: rgba(249, 115, 22, 0.12);
+  border-color: var(--accent-solar);
+  color: #ffffff;
+}
+
+.eco-step-btn {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+  background-color: #09090b;
+  border: 1px solid var(--border-hairline);
+  color: #e4e4e7;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.eco-step-btn:hover {
+  border-color: var(--accent-solar);
+  color: var(--accent-solar);
+}
+
+.eco-preset-btn {
+  padding: 0.35rem 0.72rem;
+  border-radius: 999px;
+  background-color: #09090b;
+  border: 1px solid var(--border-hairline);
+  color: #a1a1aa;
+  font-size: 0.74rem;
+  font-weight: 500;
+  transition: border-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.eco-preset-btn:hover,
+.eco-preset-btn.is-active {
+  border-color: var(--accent-solar);
+  color: #ffffff;
+}
+
+/* Editorial Hairline Range Input */
+.eco-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-solar) 0%,
+    var(--accent-solar) var(--eco-pct, 6%),
+    rgba(255, 255, 255, 0.1) var(--eco-pct, 6%),
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.eco-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background-color: var(--accent-solar);
+  border: 3px solid #09090b;
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.7);
+  transition: transform 0.15s ease;
+}
+
+.eco-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.eco-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background-color: var(--accent-solar);
+  border: 3px solid #09090b;
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.7);
+  cursor: pointer;
+}
+
+/* Dynamic Visual Solar Panels Array */
+.eco-panels-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-height: 36px;
+  align-items: center;
+}
+
+.eco-pv-tile {
+  width: 22px;
+  height: 32px;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #1e3a5f 0%, #10233c 100%);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  position: relative;
+  overflow: hidden;
+  animation: pvTilePop 0.22s ease both;
+}
+
+.eco-pv-tile::before,
+.eco-pv-tile::after {
+  content: '';
+  position: absolute;
+  background-color: rgba(56, 189, 248, 0.22);
+}
+
+.eco-pv-tile::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+
+.eco-pv-tile::after {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+
+.eco-pv-more {
+  padding: 0 0.55rem;
+  height: 32px;
+  border-radius: 4px;
+  background-color: #09090b;
+  border: 1px solid var(--border-hairline);
+  color: #a1a1aa;
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes pvTilePop {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
    ACCESSIBILITY: REDUCED MOTION
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

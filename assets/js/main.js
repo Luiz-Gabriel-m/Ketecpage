@@ -536,6 +536,273 @@
   }
 
   /* ========================================================================
+     7. INTERACTIVE ECONOMIA SOLAR SIMULATOR
+     ======================================================================== */
+  function initEconomiaSimulator() {
+    const billRange = document.getElementById('eco-bill-range');
+    const billDisplay = document.getElementById('eco-bill-display');
+    const minusBtn = document.getElementById('eco-bill-minus');
+    const plusBtn = document.getElementById('eco-bill-plus');
+    const presetBtns = document.querySelectorAll('[data-eco-preset]');
+    const profileBtns = document.querySelectorAll('[data-eco-profile]');
+    const roofBtns = document.querySelectorAll('[data-eco-roof]');
+    const horizonBtns = document.querySelectorAll('[data-eco-years]');
+    const horizonLabel = document.getElementById('eco-horizon-label');
+    const totalSavingsEl = document.getElementById('eco-total-savings');
+    const reductionBadge = document.getElementById('eco-reduction-badge');
+    const barBeforeVal = document.getElementById('eco-bar-before-val');
+    const barAfterVal = document.getElementById('eco-bar-after-val');
+    const barAfterFill = document.getElementById('eco-bar-after-fill');
+    const panelCountLabel = document.getElementById('eco-panel-count-label');
+    const panelsVisual = document.getElementById('eco-panels-visual');
+    const outKwp = document.getElementById('eco-out-kwp');
+    const outGen = document.getElementById('eco-out-gen');
+    const outMonthly = document.getElementById('eco-out-monthly');
+    const waBtn = document.getElementById('eco-whatsapp-btn');
+
+    if (!billRange || !waBtn) return;
+
+    const WHATSAPP_NUMBER = '553597507875';
+    const TARIFF_BRL_KWH = 0.95;
+    const KWH_PER_KWP_MONTH = 130;
+    const PANEL_KWP = 0.55;
+    const MIN_FEE = {
+      Residencial: 65,
+      Comercial: 95,
+      Predial: 110,
+      Usina: 100,
+    };
+
+    const state = {
+      profile: 'Residencial',
+      roof: 'Cerâmico',
+      bill: Number(billRange.value) || 800,
+      years: 1,
+      displayedSavings: 0,
+      lastRenderedTiles: -1,
+      result: {
+        panels: 12,
+        kwp: 6.6,
+        monthlyGen: 858,
+        monthlySavings: 705,
+        residualBill: 95,
+        reductionPct: 88,
+        projectedSavings: 8460,
+      },
+    };
+
+    const formatBRL = (val) =>
+      new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL',
+        maximumFractionDigits: 0,
+      }).format(val);
+
+    const formatDec = (val) =>
+      new Intl.NumberFormat('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(val);
+
+    const renderPanelTiles = (totalPanels) => {
+      if (!panelsVisual || totalPanels === state.lastRenderedTiles) return;
+      state.lastRenderedTiles = totalPanels;
+
+      const maxVisible = window.innerWidth < 640 ? 14 : 20;
+      const visibleCount = Math.min(totalPanels, maxVisible);
+      const overflow = totalPanels - visibleCount;
+
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < visibleCount; i++) {
+        const tile = document.createElement('span');
+        tile.className = 'eco-pv-tile';
+        frag.appendChild(tile);
+      }
+      if (overflow > 0) {
+        const badge = document.createElement('span');
+        badge.className = 'eco-pv-more';
+        badge.textContent = `+${overflow}`;
+        frag.appendChild(badge);
+      }
+      panelsVisual.innerHTML = '';
+      panelsVisual.appendChild(frag);
+    };
+
+    const animateSavings = (targetValue) => {
+      if (!totalSavingsEl) return;
+      if (prefersReducedMotion || typeof window.gsap === 'undefined') {
+        state.displayedSavings = targetValue;
+        totalSavingsEl.textContent = formatBRL(targetValue);
+        return;
+      }
+      gsap.killTweensOf(state);
+      gsap.to(state, {
+        displayedSavings: targetValue,
+        duration: 0.35,
+        ease: 'power2.out',
+        onUpdate: () => {
+          totalSavingsEl.textContent = formatBRL(Math.round(state.displayedSavings));
+        },
+      });
+    };
+
+    const update = () => {
+      const bill = state.bill;
+      const minVal = Number(billRange.min) || 250;
+      const maxVal = Number(billRange.max) || 10000;
+      const pct = ((bill - minVal) / (maxVal - minVal)) * 100;
+      billRange.style.setProperty('--eco-pct', `${Math.max(0, Math.min(100, pct))}%`);
+      billRange.value = String(bill);
+
+      const minFee = MIN_FEE[state.profile] || 70;
+      const offsettable = Math.max(bill - minFee, bill * 0.78);
+      const targetKwh = offsettable / TARIFF_BRL_KWH;
+      const panels = Math.max(4, Math.ceil(targetKwh / KWH_PER_KWP_MONTH / PANEL_KWP));
+      const kwp = Number((panels * PANEL_KWP).toFixed(2));
+      const monthlyGen = Math.round(kwp * KWH_PER_KWP_MONTH);
+      const monthlySavings = Math.round(
+        Math.min(Math.max(bill - minFee, bill * 0.8), monthlyGen * TARIFF_BRL_KWH)
+      );
+      const residualBill = Math.max(minFee, bill - monthlySavings);
+      const reductionPct = Math.round((monthlySavings / bill) * 100);
+      const projectedSavings = monthlySavings * 12 * state.years;
+
+      state.result = {
+        panels,
+        kwp,
+        monthlyGen,
+        monthlySavings,
+        residualBill,
+        reductionPct,
+        projectedSavings,
+      };
+
+      if (billDisplay) billDisplay.textContent = formatBRL(bill);
+      if (horizonLabel) {
+        horizonLabel.textContent =
+          state.years === 1 ? 'Economia estimada em 1 ano' : `Economia estimada em ${state.years} anos`;
+      }
+      if (reductionBadge) reductionBadge.textContent = `−${reductionPct}% na conta`;
+      if (barBeforeVal) barBeforeVal.textContent = `${formatBRL(bill)}/mês`;
+      if (barAfterVal) barAfterVal.textContent = `~${formatBRL(residualBill)}/mês`;
+      if (barAfterFill) {
+        const afterPct = Math.max(6, Math.min(35, Math.round((residualBill / bill) * 100)));
+        barAfterFill.style.width = `${afterPct}%`;
+      }
+      if (panelCountLabel) panelCountLabel.textContent = `${panels} placas`;
+      if (outKwp) outKwp.textContent = `${formatDec(kwp)} kWp`;
+      if (outGen) outGen.textContent = `${monthlyGen.toLocaleString('pt-BR')} kWh`;
+      if (outMonthly) outMonthly.textContent = formatBRL(monthlySavings);
+
+      presetBtns.forEach((btn) => {
+        btn.classList.toggle('is-active', Number(btn.getAttribute('data-eco-preset')) === bill);
+      });
+
+      renderPanelTiles(panels);
+      animateSavings(projectedSavings);
+    };
+
+    billRange.addEventListener('input', (e) => {
+      state.bill = Number(e.target.value);
+      update();
+    });
+
+    const clampBill = (val) => Math.max(250, Math.min(10000, val));
+
+    if (minusBtn) {
+      minusBtn.addEventListener('click', () => {
+        state.bill = clampBill(state.bill - 100);
+        update();
+      });
+    }
+
+    if (plusBtn) {
+      plusBtn.addEventListener('click', () => {
+        state.bill = clampBill(state.bill + 100);
+        update();
+      });
+    }
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = Number(btn.getAttribute('data-eco-preset'));
+        if (!Number.isNaN(val)) {
+          state.bill = clampBill(val);
+          update();
+        }
+      });
+    });
+
+    profileBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-eco-profile');
+        if (!val) return;
+        state.profile = val;
+        profileBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-selected', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        update();
+      });
+    });
+
+    roofBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-eco-roof');
+        if (!val) return;
+        state.roof = val;
+        roofBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-selected', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        update();
+      });
+    });
+
+    horizonBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const yrs = Number(btn.getAttribute('data-eco-years'));
+        if (Number.isNaN(yrs)) return;
+        state.years = yrs;
+        horizonBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        update();
+      });
+    });
+
+    waBtn.addEventListener('click', () => {
+      const { panels, kwp, monthlyGen, projectedSavings } = state.result;
+      const horizonText = state.years === 1 ? '1 ano' : `${state.years} anos`;
+      const lines = [
+        'Olá, Ketec! Fiz uma simulação de economia no site e gostaria de uma proposta personalizada:',
+        '',
+        `*Perfil:* ${state.profile}`,
+        `*Conta média mensal:* ${formatBRL(state.bill)}/mês`,
+        `*Estrutura / Telhado:* ${state.roof}`,
+        `*Estimativa:* ~${panels} placas (${formatDec(kwp)} kWp | ~${monthlyGen.toLocaleString('pt-BR')} kWh/mês)`,
+        `*Economia estimada (${horizonText}):* ${formatBRL(projectedSavings)}`,
+        '',
+        'Gostaria de agendar uma visita técnica com hora marcada.',
+      ];
+
+      window.open(
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    });
+
+    // Initial render without initial tween delay
+    state.displayedSavings = 8460;
+    update();
+  }
+
+  /* ========================================================================
      BOOTSTRAP
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
@@ -544,6 +811,7 @@
     initHeroSolarCanvas();
     initSceneParticlesCanvas();
     initScrollytelling();
+    initEconomiaSimulator();
     initPreloaderAndHero();
   });
 })();

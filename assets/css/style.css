@@ -376,8 +376,10 @@ body.preloading {
   width: 100%;
   padding: 20px 16px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   background-color: transparent;
   color: rgba(250, 250, 250, 0.78);
@@ -395,6 +397,7 @@ body.preloading {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  margin: 0 auto;
   gap: 4px;
   color: inherit;
   text-decoration: none;
@@ -410,19 +413,23 @@ body.preloading {
 }
 
 .vl-tech-credit-label {
+  display: block;
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 10px;
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0.18em;
+  padding-left: 0.18em;
+  text-align: center;
   text-transform: uppercase;
   opacity: 0.62;
 }
 
 .vl-tech-signature-svg {
   display: block;
+  margin: 0 auto;
   width: 126px;
-  height: 38px;
+  height: 46px;
   overflow: visible;
 }
 

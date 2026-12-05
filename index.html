@@ -50,7 +50,7 @@
   </script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=2" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=3" />
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-solar/25 selection:text-white preloading">
 
@@ -109,6 +109,7 @@
 
         <!-- Desktop Nav -->
         <nav class="hidden md:flex items-center gap-8 text-sm text-zinc-400" aria-label="Navegação principal">
+          <a href="#transformacao" class="hover:text-white transition-colors">Transformação</a>
           <a href="#servicos" class="hover:text-white transition-colors">Serviços</a>
           <a href="#processo" class="hover:text-white transition-colors">Processo</a>
           <a href="#economia" class="hover:text-white transition-colors">Economia</a>
@@ -148,6 +149,7 @@
     <!-- Mobile Drawer -->
     <div id="mobile-menu" class="hidden md:hidden bg-obsidian/95 backdrop-blur-xl border-b border-white/[0.08]">
       <div class="px-5 py-4 space-y-1">
+        <a href="#transformacao" class="mobile-nav-link block py-2.5 text-sm text-zinc-300 hover:text-white">Transformação</a>
         <a href="#servicos" class="mobile-nav-link block py-2.5 text-sm text-zinc-300 hover:text-white">Serviços</a>
         <a href="#processo" class="mobile-nav-link block py-2.5 text-sm text-zinc-300 hover:text-white">Processo</a>
         <a href="#economia" class="mobile-nav-link block py-2.5 text-sm text-zinc-300 hover:text-white">Economia</a>
@@ -241,12 +243,523 @@
         </div>
 
         <!-- Subtle Scroll Cue -->
-        <a href="#servicos" class="hero-stagger mt-14 inline-flex items-center gap-2 text-xs tracking-[0.16em] uppercase text-zinc-500 hover:text-zinc-300 transition-colors">
-          <span>Role para conhecer nossos serviços</span>
+        <a href="#transformacao" class="hero-stagger mt-14 inline-flex items-center gap-2 text-xs tracking-[0.16em] uppercase text-zinc-500 hover:text-zinc-300 transition-colors">
+          <span>Veja a transformação completa</span>
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
           </svg>
         </a>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. TRANSFORMAÇÃO COMPLETA KETEC (INTERATIVA E 100% FLUIDA)            -->
+    <!-- ===================================================================== -->
+    <section id="transformacao" class="py-20 sm:py-28 border-t border-white/[0.08] bg-obsidian">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Header + Autoplay Control -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-solar">
+              Processo visual completo
+            </p>
+            <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight text-white">
+              Do imóvel desgastado à residência energizada.
+            </h2>
+            <p class="mt-2.5 text-sm sm:text-base text-zinc-400">
+              Clique nas etapas ou arraste a barra abaixo para acompanhar cada fase executada pela Ketec.
+            </p>
+          </div>
+
+          <button
+            id="stage-autoplay-btn"
+            type="button"
+            class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface hover:bg-white/[0.06] border border-white/[0.08] text-xs font-display font-semibold text-zinc-200 transition-colors shrink-0"
+            aria-pressed="true"
+          >
+            <span id="stage-autoplay-dot" class="w-2 h-2 rounded-full bg-solar"></span>
+            <span id="stage-autoplay-label">Pausar animação</span>
+          </button>
+        </div>
+
+        <!-- 4 Clickable Interactive Stage Tabs -->
+        <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3" role="tablist" aria-label="Etapas da transformação completa">
+          <button type="button" class="stage-card-btn is-active" data-stage-target="0" aria-selected="true">
+            <span class="stage-card-num">01</span>
+            <span class="stage-card-title">Estado inicial</span>
+            <span class="stage-card-sub hidden sm:block">Telhado torto e fiação exposta</span>
+          </button>
+
+          <button type="button" class="stage-card-btn" data-stage-target="1" aria-selected="false">
+            <span class="stage-card-num">02</span>
+            <span class="stage-card-title">Telhado e estrutura</span>
+            <span class="stage-card-sub hidden sm:block">Alinhamento e elétrica segura</span>
+          </button>
+
+          <button type="button" class="stage-card-btn" data-stage-target="2" aria-selected="false">
+            <span class="stage-card-num">03</span>
+            <span class="stage-card-title">Pintura e acabamento</span>
+            <span class="stage-card-sub hidden sm:block">Fachada limpa e renovada</span>
+          </button>
+
+          <button type="button" class="stage-card-btn" data-stage-target="3" aria-selected="false">
+            <span class="stage-card-num">04</span>
+            <span class="stage-card-title">Energia solar ativa</span>
+            <span class="stage-card-sub hidden sm:block">Placas, fluxo solar e luz acesa</span>
+          </button>
+        </div>
+
+        <!-- Interactive Architectural Residence SVG Stage -->
+        <div id="scene-frame" class="mt-5 relative w-full aspect-[960/580] rounded-2xl bg-surface border border-white/[0.08] overflow-hidden">
+          <svg id="house-svg" class="w-full h-full block" viewBox="0 0 960 580" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transformação residencial progressiva: reforma do telhado, pintura da fachada, instalação fotovoltaica e iluminação da casa">
+            <defs>
+              <linearGradient id="sky-base" x1="480" y1="0" x2="480" y2="480" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#090B10" />
+                <stop offset="68%" stop-color="#11151E" />
+                <stop offset="100%" stop-color="#171D2A" />
+              </linearGradient>
+              <radialGradient id="sky-solar-glow" cx="0.82" cy="0.18" r="0.58">
+                <stop offset="0%" stop-color="#F97316" stop-opacity="0.46" />
+                <stop offset="42%" stop-color="#EA580C" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="sun-orb-grad" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0%" stop-color="#FFFBEB" />
+                <stop offset="42%" stop-color="#FDE68A" />
+                <stop offset="78%" stop-color="#F97316" />
+                <stop offset="100%" stop-color="#EA580C" />
+              </radialGradient>
+              <linearGradient id="solar-beam-fill" x1="785" y1="92" x2="420" y2="250" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.44" />
+                <stop offset="48%" stop-color="#F97316" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="wall-clean-main" x1="200" y1="265" x2="620" y2="465" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E5E9F0" />
+                <stop offset="100%" stop-color="#CBD5E1" />
+              </linearGradient>
+              <linearGradient id="wall-clean-side" x1="635" y1="305" x2="785" y2="465" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#273244" />
+                <stop offset="100%" stop-color="#18202E" />
+              </linearGradient>
+              <linearGradient id="roof-new-grad" x1="415" y1="168" x2="415" y2="275" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#253144" />
+                <stop offset="100%" stop-color="#141B27" />
+              </linearGradient>
+              <linearGradient id="pv-panel-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1E3A5F" />
+                <stop offset="55%" stop-color="#162E4D" />
+                <stop offset="100%" stop-color="#0F2138" />
+              </linearGradient>
+              <radialGradient id="window-warm-glow" cx="0.5" cy="0.4" r="0.65">
+                <stop offset="0%" stop-color="#FEF3C7" />
+                <stop offset="48%" stop-color="#FDBA74" />
+                <stop offset="100%" stop-color="#F97316" />
+              </radialGradient>
+              <linearGradient id="sconce-cone-down" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.62" />
+                <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+              </linearGradient>
+              <filter id="glow-solar" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <filter id="glow-cyan" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <filter id="soft-ambient" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="10" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <clipPath id="paint-wave-clip">
+                <rect id="paint-clip-rect" x="155" y="255" width="0" height="225" />
+              </clipPath>
+            </defs>
+
+            <!-- Sky & Horizon -->
+            <g id="layer-sky">
+              <rect width="960" height="580" fill="url(#sky-base)" />
+              <path d="M0 455 Q190 412 380 442 T740 428 T960 446 V580 H0 Z" fill="#0D1018" />
+              <rect id="solar-sky-bloom" width="960" height="480" fill="url(#sky-solar-glow)" opacity="0" />
+              <g id="storm-clouds" opacity="0.65">
+                <path d="M120 112 C120 96 138 86 158 92 C168 78 196 76 212 90 C228 88 242 98 242 112 Z" fill="#1B202C" />
+                <path d="M510 88 C510 73 528 64 548 70 C562 54 595 54 610 70 C628 68 642 78 642 88 Z" fill="#181E29" />
+                <path d="M725 130 C725 117 740 108 758 113 C770 100 798 100 812 114 C826 112 838 120 838 130 Z" fill="#171C27" />
+              </g>
+            </g>
+
+            <!-- Sun & Solar Rays (Stage 4) -->
+            <g id="layer-sun" opacity="0">
+              <circle cx="792" cy="92" r="72" fill="#F97316" opacity="0.14" filter="url(#soft-ambient)" />
+              <circle cx="792" cy="92" r="46" fill="#F97316" opacity="0.2" />
+              <g id="sun-corona-rays" stroke="#FDBA74" stroke-width="2" stroke-linecap="round" opacity="0.75">
+                <line x1="792" y1="28" x2="792" y2="40" />
+                <line x1="792" y1="144" x2="792" y2="156" />
+                <line x1="728" y1="92" x2="740" y2="92" />
+                <line x1="844" y1="92" x2="856" y2="92" />
+                <line x1="746" y1="46" x2="755" y2="55" />
+                <line x1="829" y1="129" x2="838" y2="138" />
+                <line x1="838" y1="46" x2="829" y2="55" />
+                <line x1="755" y1="129" x2="746" y2="138" />
+              </g>
+              <circle cx="792" cy="92" r="30" fill="url(#sun-orb-grad)" filter="url(#glow-solar)" />
+              <g id="solar-beams-group" opacity="0">
+                <polygon points="770,108 265,248 345,258 784,116" fill="url(#solar-beam-fill)" />
+                <polygon points="776,112 360,248 455,258 790,118" fill="url(#solar-beam-fill)" />
+                <polygon points="782,116 468,248 565,258 796,122" fill="url(#solar-beam-fill)" />
+                <line class="solar-ray-line" x1="774" y1="112" x2="310" y2="232" stroke="#FDE68A" stroke-width="1.4" stroke-dasharray="16 14" opacity="0.85" />
+                <line class="solar-ray-line" x1="782" y1="116" x2="412" y2="232" stroke="#F97316" stroke-width="1.5" stroke-dasharray="20 14" opacity="0.9" />
+                <line class="solar-ray-line" x1="788" y1="120" x2="516" y2="232" stroke="#FDE68A" stroke-width="1.4" stroke-dasharray="16 14" opacity="0.85" />
+              </g>
+            </g>
+
+            <!-- Ground -->
+            <g id="layer-ground">
+              <rect x="0" y="465" width="960" height="115" fill="#0B0D12" />
+              <line x1="0" y1="465" x2="960" y2="465" stroke="#1E232D" stroke-width="1.5" />
+              <g id="damaged-ground">
+                <polygon points="350,465 445,465 475,565 320,565" fill="#161920" />
+                <path d="M372 485 L396 498 L388 518 M422 505 L408 532" stroke="#09090B" stroke-width="2" stroke-linecap="round" />
+                <path d="M210 465 L204 452 M214 465 L218 450 M220 465 L228 455 M765 465 L758 453 M772 465 L776 449" stroke="#2A352A" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <g id="clean-ground" opacity="0">
+                <polygon points="348,465 448,465 486,570 310,570" fill="#18202C" />
+                <line x1="348" y1="465" x2="310" y2="570" stroke="#2D3849" stroke-width="1.2" />
+                <line x1="448" y1="465" x2="486" y2="570" stroke="#2D3849" stroke-width="1.2" />
+                <line x1="340" y1="490" x2="457" y2="490" stroke="#0E141F" stroke-width="1.2" />
+                <line x1="330" y1="520" x2="468" y2="520" stroke="#0E141F" stroke-width="1.2" />
+                <line x1="319" y1="550" x2="479" y2="550" stroke="#0E141F" stroke-width="1.2" />
+                <rect x="175" y="446" width="128" height="19" rx="3" fill="#1E293B" stroke="#334155" stroke-width="1" />
+                <ellipse cx="204" cy="442" rx="18" ry="11" fill="#14532D" />
+                <ellipse cx="240" cy="440" rx="22" ry="13" fill="#166534" />
+                <ellipse cx="276" cy="443" rx="17" ry="10" fill="#15803D" />
+                <rect x="520" y="446" width="102" height="19" rx="3" fill="#1E293B" stroke="#334155" stroke-width="1" />
+                <ellipse cx="548" cy="442" rx="19" ry="11" fill="#14532D" />
+                <ellipse cx="590" cy="441" rx="22" ry="12" fill="#166534" />
+              </g>
+            </g>
+
+            <!-- Stage 1: Damaged Residence -->
+            <g id="layer-damaged">
+              <rect x="82" y="210" width="12" height="255" rx="2" fill="#1D222B" />
+              <rect x="64" y="226" width="48" height="6" rx="2" fill="#272D38" />
+              <circle cx="72" cy="224" r="3" fill="#475569" />
+              <circle cx="104" cy="224" r="3" fill="#475569" />
+
+              <rect x="180" y="272" width="462" height="193" fill="#2A2D35" stroke="#1B1E24" stroke-width="2" />
+              <rect x="642" y="318" width="144" height="147" fill="#22252D" stroke="#181A20" stroke-width="2" />
+
+              <g id="damaged-facade-details">
+                <path d="M180 272 H642 V290 Q590 304 540 288 T420 298 T280 289 T180 296 Z" fill="#1B1E25" opacity="0.82" />
+                <path d="M642 318 H786 V336 Q745 346 705 334 T642 340 Z" fill="#171920" opacity="0.8" />
+                <path d="M180 442 Q240 434 310 446 T480 440 T642 448 V465 H180 Z" fill="#1A1D24" opacity="0.78" />
+                <g opacity="0.85">
+                  <path d="M210 388 L244 382 L252 406 L220 416 L204 402 Z" fill="#4A2E28" />
+                  <path d="M214 394 H244 M212 403 H248 M228 386 V412" stroke="#2D1B18" stroke-width="1.5" />
+                  <path d="M558 320 L592 315 L598 342 L566 346 Z" fill="#4A2E28" />
+                  <path d="M562 328 H594 M564 337 H594 M578 318 V344" stroke="#2D1B18" stroke-width="1.5" />
+                  <path d="M712 414 L748 408 L754 432 L718 438 Z" fill="#3E2723" />
+                </g>
+                <path d="M316 286 L328 312 L318 338 L334 366 L326 392" stroke="#111318" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M470 292 L458 318 L472 340" stroke="#111318" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M695 338 L708 364 L696 388 L710 404" stroke="#111318" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <g id="damaged-openings">
+                <rect x="218" y="314" width="96" height="62" rx="2" fill="#12151C" stroke="#363B46" stroke-width="3" />
+                <line x1="266" y1="314" x2="266" y2="376" stroke="#363B46" stroke-width="2" />
+                <line x1="222" y1="328" x2="262" y2="334" stroke="#262B35" stroke-width="3" />
+                <rect x="372" y="352" width="60" height="113" rx="2" fill="#1E2028" stroke="#343844" stroke-width="3" />
+                <circle cx="420" cy="410" r="3" fill="#525866" />
+                <rect x="476" y="314" width="128" height="68" rx="2" fill="#12151C" stroke="#363B46" stroke-width="3" />
+                <line x1="540" y1="314" x2="540" y2="382" stroke="#363B46" stroke-width="2" />
+                <rect x="668" y="356" width="92" height="109" rx="2" fill="#191C24" stroke="#313640" stroke-width="2.5" />
+                <line x1="668" y1="384" x2="760" y2="384" stroke="#282C36" stroke-width="1.5" />
+                <line x1="668" y1="412" x2="760" y2="412" stroke="#282C36" stroke-width="1.5" />
+                <line x1="668" y1="440" x2="760" y2="440" stroke="#282C36" stroke-width="1.5" />
+              </g>
+
+              <g id="damaged-roof">
+                <polygon points="154,274 268,186 420,194 562,182 664,278 154,274" fill="#3B2B28" stroke="#1E1716" stroke-width="2.5" />
+                <polygon points="294,218 334,215 326,246 286,244" fill="#111318" />
+                <polygon points="462,202 508,208 498,236 456,232" fill="#111318" />
+                <rect x="242" y="232" width="28" height="12" rx="1" transform="rotate(-14 242 232)" fill="#5C3D36" stroke="#241917" />
+                <rect x="364" y="220" width="32" height="13" rx="1" transform="rotate(9 364 220)" fill="#523731" stroke="#241917" />
+                <rect x="526" y="226" width="30" height="12" rx="1" transform="rotate(-11 526 226)" fill="#5C3D36" stroke="#241917" />
+                <path d="M154 274 L388 278 L412 287 L664 278" stroke="#475569" stroke-width="4" stroke-linecap="round" fill="none" />
+                <polygon points="642,318 642,292 794,312 794,324" fill="#362825" stroke="#1E1716" stroke-width="2" />
+              </g>
+
+              <g id="damaged-wires">
+                <path d="M104 226 Q142 288 184 268" stroke="#111318" stroke-width="3" fill="none" />
+                <path d="M104 232 Q145 304 182 286" stroke="#334155" stroke-width="2.2" fill="none" />
+                <path d="M104 235 Q138 318 182 296" stroke="#1E293B" stroke-width="2" fill="none" />
+                <path d="M182 286 C198 316 218 295 232 308 C248 322 256 290 278 298" stroke="#0F172A" stroke-width="2.5" fill="none" />
+                <rect x="174" y="286" width="16" height="22" rx="2" transform="rotate(8 174 286)" fill="#272C38" stroke="#475569" stroke-width="1.5" />
+                <g id="wire-sparks" opacity="0.85">
+                  <path d="M188 292 L196 286 M191 296 L201 298 M187 300 L194 308" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" />
+                  <circle cx="186" cy="296" r="2.5" fill="#FEF08A" />
+                </g>
+              </g>
+            </g>
+
+            <!-- Stage 2: Roof & Structural Alignment -->
+            <g id="layer-structure" opacity="0">
+              <g id="blueprint-guides" opacity="0" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 5">
+                <line x1="150" y1="176" x2="670" y2="176" />
+                <line x1="150" y1="272" x2="800" y2="272" />
+              </g>
+
+              <g id="new-roof">
+                <polygon points="148,272 224,174 600,174 674,272" fill="url(#roof-new-grad)" stroke="#334155" stroke-width="1.5" />
+                <g stroke="#334155" stroke-width="1.2" opacity="0.7">
+                  <line x1="208" y1="194" x2="616" y2="194" />
+                  <line x1="193" y1="214" x2="631" y2="214" />
+                  <line x1="178" y1="234" x2="646" y2="234" />
+                  <line x1="163" y1="254" x2="661" y2="254" />
+                </g>
+                <rect x="220" y="170" width="384" height="7" rx="3" fill="#334155" />
+                <rect x="144" y="268" width="534" height="9" rx="2" fill="#0F172A" stroke="#334155" stroke-width="1" />
+                <polygon points="642,318 642,296 798,296 798,318" fill="#1A2232" stroke="#334155" stroke-width="1.5" />
+                <rect x="642" y="294" width="158" height="6" rx="2" fill="#334155" />
+              </g>
+
+              <g id="new-conduit">
+                <path d="M104 228 Q140 248 178 264" stroke="#64748B" stroke-width="2" fill="none" />
+                <rect x="172" y="264" width="6" height="142" rx="2" fill="#334155" />
+                <rect x="166" y="370" width="18" height="30" rx="3" fill="#111318" stroke="#475569" stroke-width="1.5" />
+                <circle cx="175" cy="380" r="2" fill="#38BDF8" />
+              </g>
+            </g>
+
+            <!-- Stage 3: Facade Painting & Finishing -->
+            <g id="layer-paint" clip-path="url(#paint-wave-clip)">
+              <rect x="180" y="276" width="462" height="189" fill="url(#wall-clean-main)" />
+              <rect x="180" y="276" width="462" height="10" fill="#94A3B8" opacity="0.5" />
+              <rect x="180" y="276" width="22" height="189" fill="#1E293B" />
+              <rect x="342" y="276" width="16" height="189" fill="#1E293B" />
+              <rect x="622" y="276" width="20" height="189" fill="#1E293B" />
+              <rect x="180" y="452" width="462" height="13" fill="#334155" />
+
+              <rect x="642" y="318" width="144" height="147" fill="url(#wall-clean-side)" />
+              <rect x="642" y="318" width="144" height="6" fill="#0F172A" opacity="0.6" />
+              <rect x="642" y="452" width="144" height="13" fill="#0F172A" />
+
+              <g id="clean-openings">
+                <rect x="218" y="312" width="98" height="66" rx="4" fill="#162032" stroke="#0F172A" stroke-width="4" />
+                <line x1="267" y1="312" x2="267" y2="378" stroke="#334155" stroke-width="2.5" />
+
+                <rect x="370" y="346" width="64" height="119" rx="3" fill="#0F172A" />
+                <rect x="374" y="350" width="44" height="115" rx="2" fill="#8C5327" />
+                <line x1="385" y1="350" x2="385" y2="465" stroke="#6E3F1C" stroke-width="1.2" />
+                <line x1="396" y1="350" x2="396" y2="465" stroke="#6E3F1C" stroke-width="1.2" />
+                <line x1="407" y1="350" x2="407" y2="465" stroke="#6E3F1C" stroke-width="1.2" />
+                <rect x="409" y="394" width="3" height="32" rx="1.5" fill="#E2E8F0" />
+                <rect x="421" y="350" width="9" height="115" fill="#1E293B" />
+
+                <rect x="472" y="312" width="132" height="72" rx="4" fill="#162032" stroke="#0F172A" stroke-width="4" />
+                <line x1="516" y1="312" x2="516" y2="384" stroke="#334155" stroke-width="2.5" />
+                <line x1="560" y1="312" x2="560" y2="384" stroke="#334155" stroke-width="2.5" />
+
+                <rect x="664" y="358" width="98" height="107" rx="3" fill="#111827" stroke="#334155" stroke-width="2.5" />
+                <line x1="664" y1="382" x2="762" y2="382" stroke="#1F2937" stroke-width="2" />
+                <line x1="664" y1="408" x2="762" y2="408" stroke="#1F2937" stroke-width="2" />
+                <line x1="664" y1="434" x2="762" y2="434" stroke="#1F2937" stroke-width="2" />
+                <rect x="674" y="366" width="18" height="8" rx="1.5" fill="#1E293B" />
+                <rect x="704" y="366" width="18" height="8" rx="1.5" fill="#1E293B" />
+                <rect x="734" y="366" width="18" height="8" rx="1.5" fill="#1E293B" />
+
+                <rect x="187" y="324" width="8" height="18" rx="2" fill="#0F172A" stroke="#475569" stroke-width="1" />
+                <rect x="346" y="324" width="8" height="18" rx="2" fill="#0F172A" stroke="#475569" stroke-width="1" />
+                <rect x="628" y="324" width="8" height="18" rx="2" fill="#0F172A" stroke="#475569" stroke-width="1" />
+              </g>
+            </g>
+
+            <line id="paint-wave-edge" x1="155" y1="265" x2="155" y2="470" stroke="#F8FAFC" stroke-width="2" opacity="0" />
+
+            <!-- Stage 4: Solar Array & Energy Flow -->
+            <g id="layer-solar">
+              <g id="solar-rails" opacity="0">
+                <line x1="252" y1="198" x2="572" y2="198" stroke="#94A3B8" stroke-width="2" />
+                <line x1="234" y1="242" x2="590" y2="242" stroke="#94A3B8" stroke-width="2" />
+              </g>
+
+              <g id="solar-panels-group">
+                <g class="solar-panel-unit" opacity="0">
+                  <polygon points="260,190 356,190 344,220 246,220" fill="url(#pv-panel-grad)" stroke="#94A3B8" stroke-width="1.2" />
+                  <line x1="292" y1="190" x2="278" y2="220" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9" />
+                  <line x1="324" y1="190" x2="311" y2="220" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9" />
+                  <line x1="253" y1="205" x2="350" y2="205" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="0.9" />
+                </g>
+                <g class="solar-panel-unit" opacity="0">
+                  <polygon points="366,190 462,190 456,220 354,220" fill="url(#pv-panel-grad)" stroke="#94A3B8" stroke-width="1.2" />
+                  <line x1="398" y1="190" x2="388" y2="220" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9" />
+                  <line x1="430" y1="190" x2="422" y2="220" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9" />
+                  <line x1="360" y1="205" x2="459" y2="205" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="0.9" />
+                </g>
+                <g class="solar-panel-unit" opacity="0">
+                  <polygon points="472,190 568,190 574,220 466,220" fill="url(#pv-panel-grad)" stroke="#94A3B8" stroke-width="1.2" />
+                  <line x1="504" y1="190" x2="502" y2="220" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9" />
+                  <line x1="536" y1="190" x2="538" y2="220" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9" />
+                  <line x1="469" y1="205" x2="571" y2="205" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="0.9" />
+                </g>
+                <g class="solar-panel-unit" opacity="0">
+                  <polygon points="242,226 342,226 328,258 226,258" fill="url(#pv-panel-grad)" stroke="#94A3B8" stroke-width="1.2" />
+                  <line x1="275" y1="226" x2="260" y2="258" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9" />
+                  <line x1="308" y1="226" x2="294" y2="258" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9" />
+                  <line x1="234" y1="242" x2="335" y2="242" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="0.9" />
+                </g>
+                <g class="solar-panel-unit" opacity="0">
+                  <polygon points="352,226 456,226 450,258 338,258" fill="url(#pv-panel-grad)" stroke="#94A3B8" stroke-width="1.2" />
+                  <line x1="386" y1="226" x2="375" y2="258" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9" />
+                  <line x1="421" y1="226" x2="412" y2="258" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9" />
+                  <line x1="345" y1="242" x2="453" y2="242" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="0.9" />
+                </g>
+                <g class="solar-panel-unit" opacity="0">
+                  <polygon points="466,226 576,226 590,258 460,258" fill="url(#pv-panel-grad)" stroke="#94A3B8" stroke-width="1.2" />
+                  <line x1="502" y1="226" x2="503" y2="258" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9" />
+                  <line x1="539" y1="226" x2="546" y2="258" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9" />
+                  <line x1="463" y1="242" x2="583" y2="242" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="0.9" />
+                </g>
+              </g>
+
+              <g id="solar-inverter" opacity="0">
+                <rect x="768" y="348" width="38" height="52" rx="5" fill="#111318" stroke="#F97316" stroke-width="1.5" />
+                <rect x="774" y="356" width="26" height="14" rx="2" fill="#0B1320" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1" />
+                <rect x="777" y="360" width="18" height="6" rx="1" fill="#38BDF8" />
+                <circle cx="779" cy="382" r="2.5" fill="#F97316" />
+                <circle cx="790" cy="382" r="2.5" fill="#38BDF8" />
+              </g>
+
+              <g id="energy-flow" opacity="0">
+                <path
+                  d="M578 248 L648 248 L648 312 L787 312 L787 348"
+                  stroke="#F97316"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"
+                  filter="url(#glow-solar)"
+                />
+                <path
+                  class="energy-pulse-dc"
+                  d="M578 248 L648 248 L648 312 L787 312 L787 348"
+                  stroke="#FEF08A"
+                  stroke-width="1.6"
+                  stroke-dasharray="10 18"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"
+                />
+                <path
+                  d="M768 380 L650 380 L650 432 L212 432 L212 346"
+                  stroke="#38BDF8"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"
+                  filter="url(#glow-cyan)"
+                  opacity="0.88"
+                />
+                <path
+                  class="energy-pulse-ac"
+                  d="M768 380 L650 380 L650 432 L212 432 L212 346"
+                  stroke="#E0F2FE"
+                  stroke-width="1.5"
+                  stroke-dasharray="12 18"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"
+                />
+                <path
+                  class="energy-pulse-ac"
+                  d="M538 432 L538 384 M402 432 L402 346"
+                  stroke="#38BDF8"
+                  stroke-width="1.8"
+                  stroke-dasharray="8 12"
+                  stroke-linecap="round"
+                  fill="none"
+                  opacity="0.85"
+                />
+              </g>
+            </g>
+
+            <!-- Stage 4: House Illumination -->
+            <g id="layer-lights" opacity="0">
+              <rect x="220" y="314" width="94" height="62" rx="2" fill="url(#window-warm-glow)" opacity="0.92" />
+              <line x1="267" y1="314" x2="267" y2="376" stroke="#1E293B" stroke-width="2.5" />
+
+              <rect x="474" y="314" width="128" height="68" rx="2" fill="url(#window-warm-glow)" opacity="0.94" />
+              <line x1="516" y1="314" x2="516" y2="382" stroke="#1E293B" stroke-width="2.5" />
+              <line x1="560" y1="314" x2="560" y2="382" stroke="#1E293B" stroke-width="2.5" />
+
+              <rect x="421" y="350" width="9" height="115" fill="#FDE68A" opacity="0.9" />
+              <rect x="674" y="366" width="18" height="8" rx="1.5" fill="#FDE68A" />
+              <rect x="704" y="366" width="18" height="8" rx="1.5" fill="#FDE68A" />
+              <rect x="734" y="366" width="18" height="8" rx="1.5" fill="#FDE68A" />
+
+              <polygon points="187,342 195,342 212,445 170,445" fill="url(#sconce-cone-down)" />
+              <polygon points="346,342 354,342 372,445 328,445" fill="url(#sconce-cone-down)" />
+              <polygon points="628,342 636,342 652,445 612,445" fill="url(#sconce-cone-down)" />
+
+              <circle cx="191" cy="333" r="2.8" fill="#FEF3C7" filter="url(#glow-solar)" />
+              <circle cx="350" cy="333" r="2.8" fill="#FEF3C7" filter="url(#glow-solar)" />
+              <circle cx="632" cy="333" r="2.8" fill="#FEF3C7" filter="url(#glow-solar)" />
+
+              <g>
+                <rect x="330" y="484" width="6" height="16" rx="1.5" fill="#1E293B" />
+                <circle cx="333" cy="486" r="2.8" fill="#FDE68A" />
+                <ellipse cx="333" cy="502" rx="15" ry="4.5" fill="#F97316" opacity="0.22" />
+                <rect x="462" y="484" width="6" height="16" rx="1.5" fill="#1E293B" />
+                <circle cx="465" cy="486" r="2.8" fill="#FDE68A" />
+                <ellipse cx="465" cy="502" rx="15" ry="4.5" fill="#F97316" opacity="0.22" />
+              </g>
+
+              <ellipse cx="538" cy="472" rx="110" ry="16" fill="#F97316" opacity="0.14" filter="url(#soft-ambient)" />
+              <ellipse cx="268" cy="472" rx="75" ry="12" fill="#F97316" opacity="0.12" filter="url(#soft-ambient)" />
+            </g>
+          </svg>
+
+          <!-- Subtle Photon Canvas Overlay -->
+          <canvas id="scene-particles-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+        </div>
+
+        <!-- Interactive Scrub Bar + Active Stage Description -->
+        <div class="mt-5 rounded-2xl bg-surface border border-white/[0.08] p-4 sm:p-5 flex flex-col gap-4">
+          <div class="flex items-center gap-4">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-zinc-500 shrink-0">Progresso</span>
+            <input
+              id="stage-scrub-range"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              class="eco-range w-full"
+              aria-label="Controlar progresso da transformação da casa de 0% a 100%"
+            />
+            <span id="stage-scrub-pct" class="text-xs font-semibold text-solar tabular-nums w-10 text-right shrink-0">0%</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pt-3 border-t border-white/[0.08]">
+            <div class="flex items-baseline gap-2.5">
+              <span id="stage-step-code" class="text-xs font-semibold tracking-[0.14em] uppercase text-solar shrink-0">Etapa 01</span>
+              <h3 id="stage-title" class="font-display font-semibold text-base text-white">Estado inicial</h3>
+            </div>
+            <p id="stage-desc" class="text-xs sm:text-sm text-zinc-400 sm:text-right max-w-xl">
+              Imóvel desgastado, fachada manchada, telhado desalinhado e fiação exposta.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -779,6 +1292,6 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   ></script>
-  <script src="./assets/js/main.js?v=2" defer></script>
+  <script src="./assets/js/main.js?v=3" defer></script>
 </body>
 </html>

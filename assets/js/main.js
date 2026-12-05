@@ -7,6 +7,11 @@
 
 (() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const houseState = {
+    progress: 0,
+    activeStage: -1,
+    sceneVisible: false,
+  };
 
   /* ========================================================================
      1. LOGO FALLBACK (./assets/ketec-logo.png)
@@ -89,6 +94,10 @@
       if (preloader) preloader.style.display = 'none';
       if (hasGSAP && typeof window.ScrollTrigger !== 'undefined') {
         window.ScrollTrigger.refresh();
+      }
+      if (/^#[a-zA-Z0-9_-]+$/.test(window.location.hash)) {
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (target) target.scrollIntoView({ behavior: 'auto' });
       }
     };
 
@@ -285,6 +294,326 @@
         });
       }
     }
+  }
+
+  /* ========================================================================
+     4.5 SCENE PHOTONS OVERLAY (SYNCHRONIZED WITH HOUSE TRANSFORMATION)
+     ======================================================================== */
+  function initSceneParticlesCanvas() {
+    const canvas = document.getElementById('scene-particles-canvas');
+    const frame = document.getElementById('scene-frame');
+    if (!canvas || !frame || prefersReducedMotion) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let rafId = null;
+
+    const panelTargets = [
+      { x: 300 / 960, y: 206 / 580 },
+      { x: 410 / 960, y: 206 / 580 },
+      { x: 520 / 960, y: 206 / 580 },
+      { x: 285 / 960, y: 242 / 580 },
+      { x: 400 / 960, y: 242 / 580 },
+      { x: 520 / 960, y: 242 / 580 },
+    ];
+    const sunOrigin = { x: 785 / 960, y: 98 / 580 };
+
+    const photons = Array.from({ length: 16 }, () => ({
+      t: Math.random(),
+      speed: 0.007 + Math.random() * 0.008,
+      targetIdx: Math.floor(Math.random() * panelTargets.length),
+      size: 1.3 + Math.random() * 1.5,
+    }));
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = frame.clientWidth;
+      height = frame.clientHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+
+    const draw = () => {
+      if (!houseState.sceneVisible) return;
+      ctx.clearRect(0, 0, width, height);
+
+      if (houseState.progress > 0.74) {
+        const intensity = Math.min(1, (houseState.progress - 0.74) / 0.18);
+        photons.forEach((ph) => {
+          ph.t += ph.speed;
+          if (ph.t >= 1) {
+            ph.t = 0;
+            ph.targetIdx = Math.floor(Math.random() * panelTargets.length);
+          }
+          const target = panelTargets[ph.targetIdx];
+          const x = (sunOrigin.x + (target.x - sunOrigin.x) * ph.t) * width;
+          const y = (sunOrigin.y + (target.y - sunOrigin.y) * ph.t) * height;
+
+          ctx.beginPath();
+          ctx.arc(x, y, ph.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(253, 230, 138, ${(0.75 * intensity).toFixed(3)})`;
+          ctx.fill();
+        });
+      }
+
+      rafId = window.requestAnimationFrame(draw);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          houseState.sceneVisible = entry.isIntersecting;
+          if (houseState.sceneVisible && !rafId) draw();
+          else if (!houseState.sceneVisible && rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(frame);
+    window.addEventListener('resize', resize, { passive: true });
+  }
+
+  /* ========================================================================
+     4.6 INTERACTIVE HOUSE TRANSFORMATION (ZERO-PIN, CLICK + SCRUB + AUTOPLAY)
+     ======================================================================== */
+  function initHouseTransformation() {
+    const section = document.getElementById('transformacao');
+    const scrubRange = document.getElementById('stage-scrub-range');
+    const scrubPct = document.getElementById('stage-scrub-pct');
+    const stageBtns = document.querySelectorAll('.stage-card-btn');
+    const stepCodeEl = document.getElementById('stage-step-code');
+    const titleEl = document.getElementById('stage-title');
+    const descEl = document.getElementById('stage-desc');
+    const autoplayBtn = document.getElementById('stage-autoplay-btn');
+    const autoplayDot = document.getElementById('stage-autoplay-dot');
+    const autoplayLabel = document.getElementById('stage-autoplay-label');
+
+    if (!section || typeof window.gsap === 'undefined') return;
+
+    const stages = Object.freeze([
+      {
+        stop: 0.0,
+        code: 'Etapa 01',
+        title: 'Estado inicial',
+        desc: 'Imóvel desgastado, fachada manchada, telhado desalinhado e fiação exposta.',
+      },
+      {
+        stop: 0.38,
+        code: 'Etapa 02',
+        title: 'Telhado e estrutura',
+        desc: 'Telhado reconstruído e alinhado, com infraestrutura elétrica organizada.',
+      },
+      {
+        stop: 0.68,
+        code: 'Etapa 03',
+        title: 'Pintura e acabamento',
+        desc: 'Preparo de superfície e pintura contemporânea renovando toda a fachada.',
+      },
+      {
+        stop: 1.0,
+        code: 'Etapa 04',
+        title: 'Energia solar ativa',
+        desc: 'Placas solares instaladas, raios solares carregando o inversor e casa iluminada.',
+      },
+    ]);
+
+    gsap.set('#new-roof', { y: -24 });
+    gsap.set('.solar-panel-unit', { y: -24 });
+    gsap.set('#layer-sun', { scale: 0.78, transformOrigin: '792px 92px' });
+
+    const masterTl = gsap.timeline({ paused: true });
+
+    // Stage 1 hold
+    masterTl.to('#storm-clouds', { x: -16, duration: 0.18, ease: 'none' }, 0);
+
+    // Stage 2: Roof & structural alignment
+    masterTl
+      .to('#blueprint-guides', { opacity: 0.45, duration: 0.08, ease: 'power1.out' }, 0.2)
+      .to('#damaged-wires', { opacity: 0, duration: 0.1, ease: 'power2.inOut' }, 0.22)
+      .to('#damaged-roof', { opacity: 0, y: -12, duration: 0.12, ease: 'power2.in' }, 0.24)
+      .to('#layer-structure', { opacity: 1, duration: 0.08, ease: 'power1.out' }, 0.26)
+      .to('#new-roof', { y: 0, duration: 0.14, ease: 'power3.out' }, 0.26)
+      .to('#storm-clouds', { opacity: 0.25, x: -38, duration: 0.16, ease: 'none' }, 0.28)
+      .to('#blueprint-guides', { opacity: 0, duration: 0.08, ease: 'power1.in' }, 0.4);
+
+    // Stage 3: Facade painting & finishing
+    masterTl
+      .to('#paint-wave-edge', { opacity: 0.7, duration: 0.03 }, 0.48)
+      .to('#paint-clip-rect', { attr: { width: 645 }, duration: 0.22, ease: 'power1.inOut' }, 0.48)
+      .to('#paint-wave-edge', { attr: { x1: 800, x2: 800 }, duration: 0.22, ease: 'power1.inOut' }, 0.48)
+      .to('#paint-wave-edge', { opacity: 0, duration: 0.04 }, 0.69)
+      .to('#damaged-ground', { opacity: 0, duration: 0.12 }, 0.56)
+      .to('#clean-ground', { opacity: 1, duration: 0.14 }, 0.58)
+      .to('#storm-clouds', { opacity: 0, duration: 0.12 }, 0.58);
+
+    // Stage 4: Photovoltaic panels, solar rays, energy flow & house lighting
+    masterTl
+      .to('#solar-rails', { opacity: 1, duration: 0.05 }, 0.74)
+      .to(
+        '.solar-panel-unit',
+        { opacity: 1, y: 0, duration: 0.08, stagger: 0.014, ease: 'power2.out' },
+        0.75
+      )
+      .to('#layer-sun', { opacity: 1, scale: 1, duration: 0.09, ease: 'power2.out' }, 0.8)
+      .to('#solar-sky-bloom', { opacity: 1, duration: 0.1 }, 0.8)
+      .to('#solar-beams-group', { opacity: 1, duration: 0.08 }, 0.83)
+      .to('#solar-inverter', { opacity: 1, duration: 0.06 }, 0.85)
+      .to('#energy-flow', { opacity: 1, duration: 0.08 }, 0.87)
+      .to('#layer-lights', { opacity: 1, duration: 0.1, ease: 'power2.out' }, 0.9);
+
+    const syncProgress = (rawProgress) => {
+      const p = Math.max(0, Math.min(1, Number(rawProgress) || 0));
+      houseState.progress = p;
+      masterTl.progress(p);
+
+      const pct = Math.round(p * 100);
+      if (scrubRange) {
+        scrubRange.value = String(pct);
+        scrubRange.style.setProperty('--eco-pct', `${pct}%`);
+      }
+      if (scrubPct) scrubPct.textContent = `${pct}%`;
+
+      let idx = 0;
+      if (p >= 0.74) idx = 3;
+      else if (p >= 0.48) idx = 2;
+      else if (p >= 0.22) idx = 1;
+
+      if (idx === houseState.activeStage) return;
+      houseState.activeStage = idx;
+
+      stageBtns.forEach((btn, i) => {
+        btn.classList.toggle('is-active', i === idx);
+        btn.classList.toggle('is-completed', i < idx);
+        btn.setAttribute('aria-selected', String(i === idx));
+      });
+
+      const current = stages[idx];
+      if (stepCodeEl) stepCodeEl.textContent = current.code;
+      if (titleEl) titleEl.textContent = current.title;
+      if (descEl) descEl.textContent = current.desc;
+    };
+
+    // Smooth autoplay controller (runs only while visible on screen)
+    const driver = { p: 0 };
+    let isAutoplaying = !prefersReducedMotion;
+    let isInView = false;
+    let activeTween = null;
+
+    const updateAutoplayButton = () => {
+      if (!autoplayBtn) return;
+      autoplayBtn.setAttribute('aria-pressed', String(isAutoplaying));
+      if (autoplayLabel) {
+        autoplayLabel.textContent = isAutoplaying ? 'Pausar animação' : 'Reproduzir animação';
+      }
+      if (autoplayDot) {
+        autoplayDot.classList.toggle('bg-solar', isAutoplaying);
+        autoplayDot.classList.toggle('bg-zinc-500', !isAutoplaying);
+      }
+    };
+
+    const stopMotion = () => {
+      if (activeTween) {
+        activeTween.kill();
+        activeTween = null;
+      }
+    };
+
+    const startAutoplayLoop = () => {
+      stopMotion();
+      if (!isAutoplaying || !isInView) return;
+
+      const remaining = Math.max(0.05, 1 - driver.p);
+      activeTween = gsap.to(driver, {
+        p: 1,
+        duration: remaining * 9.5,
+        ease: 'none',
+        onUpdate: () => syncProgress(driver.p),
+        onComplete: () => {
+          if (!isAutoplaying || !isInView) return;
+          // Hold illuminated Stage 4 briefly, then smoothly reset to Stage 1
+          activeTween = gsap.delayedCall(2.6, () => {
+            if (!isAutoplaying || !isInView) return;
+            driver.p = 0;
+            syncProgress(0);
+            activeTween = gsap.delayedCall(0.9, startAutoplayLoop);
+          });
+        },
+      });
+    };
+
+    // Click any of the 4 stage cards to smoothly morph to that stage
+    stageBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-stage-target'));
+        if (!Number.isInteger(idx) || idx < 0 || idx >= stages.length) return;
+        isAutoplaying = false;
+        updateAutoplayButton();
+        stopMotion();
+        activeTween = gsap.to(driver, {
+          p: stages[idx].stop,
+          duration: prefersReducedMotion ? 0 : 0.75,
+          ease: 'power2.inOut',
+          onUpdate: () => syncProgress(driver.p),
+        });
+      });
+    });
+
+    // Manual slider scrub
+    if (scrubRange) {
+      scrubRange.addEventListener('input', (e) => {
+        isAutoplaying = false;
+        updateAutoplayButton();
+        stopMotion();
+        driver.p = Math.max(0, Math.min(100, Number(e.target.value) || 0)) / 100;
+        syncProgress(driver.p);
+      });
+    }
+
+    // Play / Pause button
+    if (autoplayBtn) {
+      autoplayBtn.addEventListener('click', () => {
+        isAutoplaying = !isAutoplaying;
+        updateAutoplayButton();
+        if (isAutoplaying) {
+          if (driver.p >= 0.99) {
+            driver.p = 0;
+            syncProgress(0);
+          }
+          startAutoplayLoop();
+        } else {
+          stopMotion();
+        }
+      });
+    }
+
+    // Start autoplay automatically when the section enters viewport
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isInView = entry.isIntersecting;
+          if (isInView && isAutoplaying) {
+            startAutoplayLoop();
+          } else if (!isInView) {
+            stopMotion();
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(section);
+    updateAutoplayButton();
+    syncProgress(0);
   }
 
   /* ========================================================================
@@ -572,6 +901,8 @@
     initLogoFallback();
     initNavigation();
     initHeroSolarCanvas();
+    initSceneParticlesCanvas();
+    initHouseTransformation();
     initEconomiaSimulator();
     initPreloaderAndHero();
   });

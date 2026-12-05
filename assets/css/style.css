@@ -53,6 +53,123 @@ body.preloading {
 }
 
 /* ==========================================================================
+   INTERACTIVE HOUSE TRANSFORMATION CONTROLS & SVG FLOW
+   ========================================================================== */
+.stage-card-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: #a1a1aa;
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+  cursor: pointer;
+}
+
+.stage-card-btn:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #f4f4f5;
+}
+
+.stage-card-btn.is-active {
+  background-color: rgba(249, 115, 22, 0.1);
+  border-color: var(--accent-solar);
+  color: #ffffff;
+}
+
+.stage-card-btn.is-completed {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #e4e4e7;
+}
+
+.stage-card-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #71717a;
+}
+
+.stage-card-btn.is-active .stage-card-num {
+  color: var(--accent-solar);
+}
+
+.stage-card-title {
+  margin-top: 0.25rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.stage-card-sub {
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  color: #71717a;
+}
+
+#wire-sparks {
+  animation: sparkFlicker 1.6s infinite steps(2, end);
+}
+
+@keyframes sparkFlicker {
+  0%, 100% { opacity: 0.15; }
+  25% { opacity: 0.9; }
+  40% { opacity: 0.2; }
+  65% { opacity: 0.85; }
+}
+
+.solar-ray-line {
+  animation: solarRayFlow 2s linear infinite;
+}
+
+@keyframes solarRayFlow {
+  from { stroke-dashoffset: 60; }
+  to { stroke-dashoffset: 0; }
+}
+
+.energy-pulse-dc {
+  animation: energyFlowDC 1.6s linear infinite;
+}
+
+@keyframes energyFlowDC {
+  from { stroke-dashoffset: 56; }
+  to { stroke-dashoffset: 0; }
+}
+
+.energy-pulse-ac {
+  animation: energyFlowAC 1.7s linear infinite;
+}
+
+@keyframes energyFlowAC {
+  from { stroke-dashoffset: 60; }
+  to { stroke-dashoffset: 0; }
+}
+
+#sun-corona-rays {
+  transform-origin: 792px 92px;
+  animation: sunCoronaSpin 32s linear infinite;
+}
+
+@keyframes sunCoronaSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #wire-sparks,
+  .solar-ray-line,
+  .energy-pulse-dc,
+  .energy-pulse-ac,
+  #sun-corona-rays {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
    SERVICES CARD HOVER RESTRAINT
    ========================================================================== */
 .service-item {

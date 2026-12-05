@@ -1,15 +1,14 @@
 /* ==========================================================================
-   KETEC INSTALAÇÕES E MANUTENÇÃO — EXECUTIVE DARK & SOLAR STYLESHEET
-   Palette: #09090B | #111318 | #1F242D | #F97316 | #38BDF8 | #1E3A5F
+   KETEC INSTALAÇÕES E MANUTENÇÃO — EDITORIAL DARK & SOLAR
+   Palette: #09090B | #111318 | rgba(255,255,255,0.08) | #F97316 | #38BDF8
    ========================================================================== */
 
 :root {
   --bg-obsidian: #09090b;
   --bg-surface: #111318;
-  --border-subtle: #1f242d;
+  --border-hairline: rgba(255, 255, 255, 0.08);
   --accent-solar: #f97316;
   --accent-cyan: #38bdf8;
-  --accent-pv: #1e3a5f;
 }
 
 /* Base Safety & Overflow Control */
@@ -25,9 +24,9 @@ body.preloading {
   overflow: hidden;
 }
 
-/* Custom Dark Scrollbar */
+/* Discreet Dark Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -35,274 +34,85 @@ body.preloading {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1f242d;
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #f97316;
-}
-
-/* ==========================================================================
-   PRELOADER
-   ========================================================================== */
-.preloader-ambient {
-  position: absolute;
-  width: min(520px, 90vw);
-  height: min(520px, 90vw);
-  border-radius: 9999px;
-  background: radial-gradient(
-    circle,
-    rgba(249, 115, 22, 0.16) 0%,
-    rgba(30, 58, 95, 0.14) 42%,
-    rgba(9, 9, 11, 0) 72%
-  );
-  filter: blur(28px);
-  pointer-events: none;
+  background: var(--accent-solar);
 }
 
 /* ==========================================================================
    HEADER SCROLL STATE
    ========================================================================== */
 #site-header.is-scrolled {
-  background-color: rgba(9, 9, 11, 0.84);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom-color: rgba(31, 36, 45, 0.85);
-}
-
-.nav-link {
-  position: relative;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent-solar), var(--accent-cyan));
-  border-radius: 999px;
-  transition: width 0.25s ease;
-}
-
-.nav-link:hover::after {
-  width: 100%;
+  background-color: rgba(9, 9, 11, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: var(--border-hairline);
 }
 
 /* ==========================================================================
-   HERO VISUAL EFFECTS
+   SCROLLYTELLING STAGE CONTROLS & SUBTLE SVG MOTION
    ========================================================================== */
-.hero-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(31, 36, 45, 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(31, 36, 45, 0.35) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 78% 65% at 50% 34%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 78% 65% at 50% 34%, #000 35%, transparent 100%);
-}
-
-.hero-orbit-ring {
-  animation: ketecOrbitSpin 26s linear infinite;
-}
-
-@keyframes ketecOrbitSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Solar Shine Button Sweep */
-.btn-solar-shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-solar-shine::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.42) 50%,
-    transparent 100%
-  );
-  transform: skewX(-20deg);
-  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.btn-solar-shine:hover::before {
-  left: 145%;
-}
-
-/* ==========================================================================
-   SCROLLYTELLING STAGE CONTROLS & SVG ANIMATIONS
-   ========================================================================== */
-#scrolly-ambient-glow {
-  background: radial-gradient(
-    circle at 74% 28%,
-    rgba(249, 115, 22, 0.14) 0%,
-    rgba(56, 189, 248, 0.08) 38%,
-    rgba(9, 9, 11, 0) 70%
-  );
-}
-
-.stage-step-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  text-align: left;
-  padding: 0.65rem 0.75rem;
-  border-radius: 0.9rem;
-  background-color: rgba(17, 19, 24, 0.78);
-  border: 1px solid var(--border-subtle);
-  color: #a1a1aa;
-  transition: all 0.28s ease;
-  cursor: pointer;
-}
-
-.stage-step-btn:hover {
-  border-color: rgba(249, 115, 22, 0.45);
-  color: #f4f4f5;
-}
-
-.stage-step-btn.is-active {
-  background: linear-gradient(
-    135deg,
-    rgba(249, 115, 22, 0.14) 0%,
-    rgba(17, 19, 24, 0.96) 65%
-  );
-  border-color: rgba(249, 115, 22, 0.65);
-  color: #ffffff;
-  box-shadow: 0 0 24px -8px rgba(249, 115, 22, 0.45);
-}
-
-.stage-step-btn.is-completed {
-  border-color: rgba(56, 189, 248, 0.45);
-  color: #e4e4e7;
-}
-
-.stage-step-num {
+.stage-pill {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.55rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: #71717a;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.85rem;
-  height: 1.85rem;
-  border-radius: 0.55rem;
-  background-color: #09090b;
-  border: 1px solid var(--border-subtle);
-  font-family: 'Plus Jakarta Sans', monospace;
-  font-size: 0.72rem;
-  font-weight: 700;
-  flex-shrink: 0;
-  transition: all 0.28s ease;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+  cursor: pointer;
 }
 
-.stage-step-btn.is-active .stage-step-num {
+.stage-pill:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #e4e4e7;
+}
+
+.stage-pill.is-completed {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #d4d4d8;
+}
+
+.stage-pill.is-active {
   background-color: var(--accent-solar);
   border-color: var(--accent-solar);
   color: #09090b;
 }
 
-.stage-step-btn.is-completed .stage-step-num {
-  background-color: rgba(56, 189, 248, 0.18);
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
-}
-
-.stage-step-meta {
-  min-width: 0;
-}
-
-.stage-step-label {
-  display: block;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.stage-step-sub {
-  font-size: 0.72rem;
-  color: #9ca3af;
-  margin-top: 0.15rem;
-}
-
-/* Mobile Compact Stepper Adjustments (320px - 1023px) */
-@media (max-width: 1023px) {
-  .stage-step-btn {
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
-    gap: 0.3rem;
-    padding: 0.45rem 0.35rem;
-  }
-
-  .stage-step-num {
-    width: 1.5rem;
-    height: 1.5rem;
-    font-size: 0.65rem;
-  }
-
-  .stage-step-label {
-    font-size: 0.65rem;
-  }
-}
-
-/* SVG Animated Energy Flow & Sparks */
+/* Subtle Architectural SVG Animations */
 #wire-sparks {
-  animation: sparkFlicker 1.35s infinite steps(2, end);
+  animation: sparkFlicker 1.6s infinite steps(2, end);
 }
 
 @keyframes sparkFlicker {
   0%, 100% {
     opacity: 0.15;
   }
-  20% {
-    opacity: 1;
+  25% {
+    opacity: 0.9;
   }
-  30% {
-    opacity: 0.25;
+  40% {
+    opacity: 0.2;
   }
-  58% {
-    opacity: 0.95;
-  }
-  70% {
-    opacity: 0.1;
+  65% {
+    opacity: 0.85;
   }
 }
 
 .solar-ray-line {
-  animation: solarRayFlow 1.6s linear infinite;
+  animation: solarRayFlow 2s linear infinite;
 }
 
 @keyframes solarRayFlow {
-  from {
-    stroke-dashoffset: 64;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.energy-pulse-dc {
-  animation: energyFlowDC 1.4s linear infinite;
-}
-
-@keyframes energyFlowDC {
   from {
     stroke-dashoffset: 60;
   }
@@ -311,13 +121,26 @@ body.preloading {
   }
 }
 
+.energy-pulse-dc {
+  animation: energyFlowDC 1.6s linear infinite;
+}
+
+@keyframes energyFlowDC {
+  from {
+    stroke-dashoffset: 56;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .energy-pulse-ac {
-  animation: energyFlowAC 1.5s linear infinite;
+  animation: energyFlowAC 1.7s linear infinite;
 }
 
 @keyframes energyFlowAC {
   from {
-    stroke-dashoffset: 64;
+    stroke-dashoffset: 60;
   }
   to {
     stroke-dashoffset: 0;
@@ -326,7 +149,7 @@ body.preloading {
 
 #sun-corona-rays {
   transform-origin: 792px 92px;
-  animation: sunCoronaSpin 24s linear infinite;
+  animation: sunCoronaSpin 32s linear infinite;
 }
 
 @keyframes sunCoronaSpin {
@@ -339,305 +162,26 @@ body.preloading {
 }
 
 /* ==========================================================================
-   INTERACTIVE SERVICE CARDS (SPOTLIGHT HOVER)
+   SERVICES CARD HOVER RESTRAINT
    ========================================================================== */
-.service-card {
-  --mx: 50%;
-  --my: 50%;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+.service-item {
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
-.service-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    420px circle at var(--mx) var(--my),
-    rgba(249, 115, 22, 0.11),
-    rgba(56, 189, 248, 0.05) 40%,
-    transparent 72%
-  );
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
-
-.service-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(249, 115, 22, 0.42);
-  box-shadow: 0 20px 50px -22px rgba(0, 0, 0, 0.9), 0 0 32px -18px rgba(249, 115, 22, 0.35);
-}
-
-.service-card:hover::before {
-  opacity: 1;
-}
-
-/* ==========================================================================
-   SOLAR SIMULATOR CONTROLS
-   ========================================================================== */
-.sim-chip {
-  padding: 0.65rem 0.75rem;
-  border-radius: 0.85rem;
-  background-color: #09090b;
-  border: 1px solid var(--border-subtle);
-  color: #a1a1aa;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-align: center;
-  transition: all 0.22s ease;
-  cursor: pointer;
-}
-
-.sim-chip:hover {
-  border-color: rgba(249, 115, 22, 0.45);
-  color: #f4f4f5;
-}
-
-.sim-chip.is-selected {
-  background: linear-gradient(135deg, rgba(249, 115, 22, 0.2) 0%, rgba(249, 115, 22, 0.08) 100%);
-  border-color: var(--accent-solar);
-  color: #ffffff;
-  box-shadow: 0 0 20px -8px rgba(249, 115, 22, 0.55);
-}
-
-.sim-preset-btn {
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  background-color: #09090b;
-  border: 1px solid var(--border-subtle);
-  color: #a1a1aa;
-  font-family: 'Inter', monospace;
-  font-size: 0.72rem;
-  font-weight: 600;
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-
-.sim-preset-btn:hover,
-.sim-preset-btn.is-active {
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
-  background-color: rgba(56, 189, 248, 0.1);
-}
-
-.sim-extra-chip {
-  padding: 0.5rem 0.85rem;
-  border-radius: 999px;
-  background-color: #09090b;
-  border: 1px solid var(--border-subtle);
-  color: #a1a1aa;
-  font-size: 0.76rem;
-  font-weight: 600;
-  transition: all 0.22s ease;
-  cursor: pointer;
-}
-
-.sim-extra-chip:hover {
-  border-color: rgba(56, 189, 248, 0.45);
-  color: #e4e4e7;
-}
-
-.sim-extra-chip.is-selected {
-  background-color: rgba(56, 189, 248, 0.14);
-  border-color: var(--accent-cyan);
-  color: #e0f2fe;
-}
-
-/* Custom Solar Range Slider */
-.ketec-range {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 8px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    var(--accent-solar) 0%,
-    var(--accent-solar) var(--range-pct, 5%),
-    #1f242d var(--range-pct, 5%),
-    #1f242d 100%
-  );
-  outline: none;
-  cursor: pointer;
-}
-
-.ketec-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 999px;
-  background: #f97316;
-  border: 3px solid #09090b;
-  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.55), 0 4px 14px rgba(249, 115, 22, 0.6);
-  transition: transform 0.15s ease;
-}
-
-.ketec-range::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-}
-
-.ketec-range::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
-  border-radius: 999px;
-  background: #f97316;
-  border: 3px solid #09090b;
-  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.55), 0 4px 14px rgba(249, 115, 22, 0.6);
-  cursor: pointer;
-}
-
-/* ==========================================================================
-   BEFORE & AFTER DRAGGABLE CURTAIN COMPARATOR
-   ========================================================================== */
-.ba-tab-btn {
-  padding: 0.55rem 1rem;
-  border-radius: 0.9rem;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #a1a1aa;
-  transition: all 0.25s ease;
-  cursor: pointer;
-}
-
-.ba-tab-btn:hover {
-  color: #ffffff;
-}
-
-.ba-tab-btn.is-active {
-  background-color: var(--accent-solar);
-  color: #09090b;
-  box-shadow: 0 0 24px -6px rgba(249, 115, 22, 0.55);
-}
-
-.ba-comparator {
-  --ba-pos: 50%;
-  touch-action: pan-y;
-}
-
-.ba-scenario {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s ease;
-}
-
-.ba-scenario.is-active {
-  opacity: 1;
-}
-
-.ba-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.ba-before {
-  clip-path: inset(0 calc(100% - var(--ba-pos)) 0 0);
-  -webkit-clip-path: inset(0 calc(100% - var(--ba-pos)) 0 0);
-}
-
-.ba-divider {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--ba-pos);
-  width: 2.5px;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, #38bdf8 0%, #f97316 50%, #38bdf8 100%);
-  box-shadow: 0 0 18px rgba(249, 115, 22, 0.75);
-  z-index: 20;
-  pointer-events: none;
-}
-
-.ba-handle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 44px;
-  height: 44px;
-  border-radius: 9999px;
-  background-color: #f97316;
-  border: 3px solid #09090b;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.35), 0 8px 25px rgba(0, 0, 0, 0.65);
-}
-
-.ba-range-overlay {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
-  z-index: 30;
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-@media (max-width: 430px) {
-  .ba-tab-btn {
-    padding: 0.5rem 0.75rem;
-    font-size: 0.72rem;
-  }
-
-  .ba-handle {
-    width: 38px;
-    height: 38px;
-  }
-
-  #whatsapp-float {
-    bottom: 1rem;
-    right: 1rem;
-    padding: 0.8rem;
-  }
-}
-
-/* ==========================================================================
-   FORM & FLOATING WHATSAPP
-   ========================================================================== */
-.form-input:focus {
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
-}
-
-select.form-input option {
-  background-color: #111318;
-  color: #f4f4f5;
-}
-
-.whatsapp-ping {
-  animation: whatsappPulse 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-@keyframes whatsappPulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.42;
-  }
-  75%, 100% {
-    transform: scale(1.24);
-    opacity: 0;
-  }
+.service-item:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
 }
 
 /* ==========================================================================
    ACCESSIBILITY: REDUCED MOTION
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .hero-orbit-ring,
   #wire-sparks,
   .solar-ray-line,
   .energy-pulse-dc,
   .energy-pulse-ac,
-  #sun-corona-rays,
-  .whatsapp-ping {
+  #sun-corona-rays {
     animation: none !important;
   }
 }

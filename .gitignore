@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+.vercel/
+carcara-scaffold-tmp/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment
+.env
+.env.*
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

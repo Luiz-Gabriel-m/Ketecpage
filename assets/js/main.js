@@ -500,13 +500,13 @@
       .to('#energy-flow', { opacity: 1, duration: 0.08 }, 0.87)
       .to('#layer-lights', { opacity: 1, duration: 0.1, ease: 'power2.out' }, 0.9);
 
-    // Click-to-jump stage buttons
-    const stops = [0.04, 0.36, 0.64, 0.98];
+    // Click-to-jump stage buttons (validated bounds)
+    const stops = Object.freeze([0.04, 0.36, 0.64, 0.98]);
     stageBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.getAttribute('data-stage-target'));
         const st = ScrollTrigger.getById('ketec-scrolly');
-        if (!st || Number.isNaN(idx)) return;
+        if (!st || !Number.isInteger(idx) || idx < 0 || idx >= stops.length) return;
         const target = st.start + (st.end - st.start) * stops[idx];
         window.scrollTo({
           top: target,
@@ -563,15 +563,21 @@
     if (!billRange || !waBtn) return;
 
     const WHATSAPP_NUMBER = '553597507875';
+    const WHATSAPP_ORIGIN_PATTERN = /^https:\/\/wa\.me\/553597507875\?text=/;
     const TARIFF_BRL_KWH = 0.95;
     const KWH_PER_KWP_MONTH = 130;
     const PANEL_KWP = 0.55;
-    const MIN_FEE = {
+    const BILL_MIN = 250;
+    const BILL_MAX = 10000;
+    const MIN_FEE = Object.freeze({
       Residencial: 65,
       Comercial: 95,
       Predial: 110,
       Usina: 100,
-    };
+    });
+    const VALID_ROOFS = new Set(['Cerâmico', 'Metálico', 'Fibrocimento', 'Laje / Solo']);
+    const VALID_HORIZONS = new Set([1, 5, 10, 25]);
+    let lastWaOpenAt = 0;
 
     const state = {
       profile: 'Residencial',
@@ -624,8 +630,7 @@
         badge.textContent = `+${overflow}`;
         frag.appendChild(badge);
       }
-      panelsVisual.innerHTML = '';
-      panelsVisual.appendChild(frag);
+      panelsVisual.replaceChildren(frag);
     };
 
     const animateSavings = (targetValue) => {
@@ -702,12 +707,16 @@
       animateSavings(projectedSavings);
     };
 
+    const clampBill = (val) => {
+      const numeric = Number(val);
+      if (!Number.isFinite(numeric)) return 800;
+      return Math.max(BILL_MIN, Math.min(BILL_MAX, Math.round(numeric)));
+    };
+
     billRange.addEventListener('input', (e) => {
-      state.bill = Number(e.target.value);
+      state.bill = clampBill(e.target.value);
       update();
     });
-
-    const clampBill = (val) => Math.max(250, Math.min(10000, val));
 
     if (minusBtn) {
       minusBtn.addEventListener('click', () => {
@@ -726,7 +735,7 @@
     presetBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const val = Number(btn.getAttribute('data-eco-preset'));
-        if (!Number.isNaN(val)) {
+        if (Number.isFinite(val)) {
           state.bill = clampBill(val);
           update();
         }
@@ -736,7 +745,7 @@
     profileBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const val = btn.getAttribute('data-eco-profile');
-        if (!val) return;
+        if (!val || !Object.prototype.hasOwnProperty.call(MIN_FEE, val)) return;
         state.profile = val;
         profileBtns.forEach((b) => {
           const active = b === btn;
@@ -750,7 +759,7 @@
     roofBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const val = btn.getAttribute('data-eco-roof');
-        if (!val) return;
+        if (!val || !VALID_ROOFS.has(val)) return;
         state.roof = val;
         roofBtns.forEach((b) => {
           const active = b === btn;
@@ -764,7 +773,7 @@
     horizonBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const yrs = Number(btn.getAttribute('data-eco-years'));
-        if (Number.isNaN(yrs)) return;
+        if (!VALID_HORIZONS.has(yrs)) return;
         state.years = yrs;
         horizonBtns.forEach((b) => {
           const active = b === btn;
@@ -776,6 +785,10 @@
     });
 
     waBtn.addEventListener('click', () => {
+      const now = Date.now();
+      if (now - lastWaOpenAt < 800) return;
+      lastWaOpenAt = now;
+
       const { panels, kwp, monthlyGen, projectedSavings } = state.result;
       const horizonText = state.years === 1 ? '1 ano' : `${state.years} anos`;
       const lines = [
@@ -790,11 +803,10 @@
         'Gostaria de agendar uma visita técnica com hora marcada.',
       ];
 
-      window.open(
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`,
-        '_blank',
-        'noopener,noreferrer'
-      );
+      const safeUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      if (!WHATSAPP_ORIGIN_PATTERN.test(safeUrl)) return;
+
+      window.open(safeUrl, '_blank', 'noopener,noreferrer');
     });
 
     // Initial render without initial tween delay

@@ -53,115 +53,6 @@ body.preloading {
 }
 
 /* ==========================================================================
-   SCROLLYTELLING STAGE CONTROLS & SUBTLE SVG MOTION
-   ========================================================================== */
-.stage-pill {
-  width: 2.15rem;
-  height: 2.15rem;
-  border-radius: 0.55rem;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  color: #71717a;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
-  cursor: pointer;
-}
-
-.stage-pill:hover {
-  border-color: rgba(255, 255, 255, 0.22);
-  color: #e4e4e7;
-}
-
-.stage-pill.is-completed {
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #d4d4d8;
-}
-
-.stage-pill.is-active {
-  background-color: var(--accent-solar);
-  border-color: var(--accent-solar);
-  color: #09090b;
-}
-
-/* Subtle Architectural SVG Animations */
-#wire-sparks {
-  animation: sparkFlicker 1.6s infinite steps(2, end);
-}
-
-@keyframes sparkFlicker {
-  0%, 100% {
-    opacity: 0.15;
-  }
-  25% {
-    opacity: 0.9;
-  }
-  40% {
-    opacity: 0.2;
-  }
-  65% {
-    opacity: 0.85;
-  }
-}
-
-.solar-ray-line {
-  animation: solarRayFlow 2s linear infinite;
-}
-
-@keyframes solarRayFlow {
-  from {
-    stroke-dashoffset: 60;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.energy-pulse-dc {
-  animation: energyFlowDC 1.6s linear infinite;
-}
-
-@keyframes energyFlowDC {
-  from {
-    stroke-dashoffset: 56;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.energy-pulse-ac {
-  animation: energyFlowAC 1.7s linear infinite;
-}
-
-@keyframes energyFlowAC {
-  from {
-    stroke-dashoffset: 60;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-#sun-corona-rays {
-  transform-origin: 792px 92px;
-  animation: sunCoronaSpin 32s linear infinite;
-}
-
-@keyframes sunCoronaSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* ==========================================================================
    SERVICES CARD HOVER RESTRAINT
    ========================================================================== */
 .service-item {
@@ -370,26 +261,10 @@ body.preloading {
 }
 
 /* ==========================================================================
-   VL TECH AGENCY CREDIT SIGNATURE BAR
+   VL TECH AGENCY CREDIT SIGNATURE (CENTERED IN FOOTER)
    ========================================================================== */
-.vl-tech-credit-bar {
-  width: 100%;
-  padding: 20px 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  background-color: transparent;
+.vl-tech-credit-center {
   color: rgba(250, 250, 250, 0.78);
-}
-
-@media (prefers-color-scheme: light) {
-  html:not(.dark) .vl-tech-credit-bar {
-    border-top-color: rgba(9, 9, 11, 0.08);
-    color: rgba(9, 9, 11, 0.78);
-  }
 }
 
 .vl-tech-credit-link {
@@ -398,10 +273,10 @@ body.preloading {
   align-items: center;
   justify-content: center;
   margin: 0 auto;
-  gap: 4px;
+  gap: 2px;
   color: inherit;
   text-decoration: none;
-  opacity: 0.72;
+  opacity: 0.78;
   transition: opacity 0.25s ease, filter 0.25s ease;
 }
 
@@ -428,8 +303,8 @@ body.preloading {
 .vl-tech-signature-svg {
   display: block;
   margin: 0 auto;
-  width: 126px;
-  height: 46px;
+  width: 116px;
+  height: 42px;
   overflow: visible;
 }
 
@@ -441,17 +316,4 @@ body.preloading {
 .vl-tech-credit-link:focus-visible .vl-tech-monogram {
   color: #ff2a2a;
   filter: drop-shadow(0 0 8px rgba(255, 42, 42, 0.35));
-}
-
-/* ==========================================================================
-   ACCESSIBILITY: REDUCED MOTION
-   ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  #wire-sparks,
-  .solar-ray-line,
-  .energy-pulse-dc,
-  .energy-pulse-ac,
-  #sun-corona-rays {
-    animation: none !important;
-  }
 }

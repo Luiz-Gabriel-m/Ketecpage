@@ -1,5 +1,5 @@
 /**
- * Ketec Instalações e Manutenção — Site Institucional & Scrollytelling
+ * Ketec Instalações e Manutenção — Site Institucional
  * Stack: ES6, GSAP 3 + ScrollTrigger, Canvas 2D
  */
 
@@ -7,12 +7,6 @@
 
 (() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const scrollyState = {
-    progress: 0,
-    activeStage: -1,
-    sceneVisible: false,
-  };
 
   /* ========================================================================
      1. LOGO FALLBACK (./assets/ketec-logo.png)
@@ -113,7 +107,7 @@
 
     tl.to(counter, {
       value: 100,
-      duration: 1.35,
+      duration: 1.2,
       ease: 'power2.inOut',
       onUpdate: () => {
         const pct = Math.round(counter.value);
@@ -123,7 +117,7 @@
     })
       .to(preloader, {
         opacity: 0,
-        duration: 0.5,
+        duration: 0.45,
         ease: 'power2.inOut',
       })
       .add(() => {
@@ -135,7 +129,7 @@
           opacity: 1,
           scale: 1,
           y: 0,
-          duration: 0.75,
+          duration: 0.7,
           ease: 'power3.out',
         },
         '-=0.3'
@@ -145,7 +139,7 @@
         {
           opacity: 1,
           y: 0,
-          duration: 0.65,
+          duration: 0.6,
           stagger: 0.08,
           ease: 'power3.out',
         },
@@ -157,11 +151,11 @@
         unlockPage();
         gsap.set([heroLogo, ...heroStaggers], { clearProps: 'all' });
       }
-    }, 4000);
+    }, 3500);
   }
 
   /* ========================================================================
-     4. HERO SOLAR RAYS CANVAS (RESTRAINED ATMOSPHERIC SUNBEAMS)
+     4. HERO SOLAR RAYS CANVAS & SCROLL BRIDGE
      ======================================================================== */
   function initHeroSolarCanvas() {
     const canvas = document.getElementById('hero-solar-canvas');
@@ -210,7 +204,6 @@
       const sunX = width * 0.5;
       const sunY = Math.min(195, height * 0.22);
 
-      // Warm restrained solar radial glow
       const glow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, Math.max(width * 0.42, 280));
       glow.addColorStop(0, 'rgba(249, 115, 22, 0.16)');
       glow.addColorStop(0.45, 'rgba(249, 115, 22, 0.05)');
@@ -218,7 +211,6 @@
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
 
-      // Gentle descending volumetric solar rays
       const rayAngles = [-0.42, -0.18, 0.0, 0.18, 0.42];
       rayAngles.forEach((base, idx) => {
         const angle = Math.PI / 2 + base + Math.sin(t + idx) * 0.02;
@@ -239,7 +231,6 @@
         ctx.fill();
       });
 
-      // Subtle floating solar dust particles
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.y += p.vy;
@@ -275,268 +266,29 @@
     observer.observe(hero);
     window.addEventListener('resize', resize, { passive: true });
     render();
-  }
 
-  /* ========================================================================
-     5. SCENE PHOTONS OVERLAY (SYNCHRONIZED WITH STAGE 4)
-     ======================================================================== */
-  function initSceneParticlesCanvas() {
-    const canvas = document.getElementById('scene-particles-canvas');
-    const frame = document.getElementById('scene-frame');
-    if (!canvas || !frame || prefersReducedMotion) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = 0;
-    let height = 0;
-    let rafId = null;
-
-    const panelTargets = [
-      { x: 300 / 960, y: 206 / 580 },
-      { x: 410 / 960, y: 206 / 580 },
-      { x: 520 / 960, y: 206 / 580 },
-      { x: 285 / 960, y: 242 / 580 },
-      { x: 400 / 960, y: 242 / 580 },
-      { x: 520 / 960, y: 242 / 580 },
-    ];
-    const sunOrigin = { x: 785 / 960, y: 98 / 580 };
-
-    const photons = Array.from({ length: 16 }, () => ({
-      t: Math.random(),
-      speed: 0.007 + Math.random() * 0.008,
-      targetIdx: Math.floor(Math.random() * panelTargets.length),
-      size: 1.2 + Math.random() * 1.5,
-    }));
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = frame.clientWidth;
-      height = frame.clientHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    resize();
-
-    const draw = () => {
-      if (!scrollyState.sceneVisible) return;
-      ctx.clearRect(0, 0, width, height);
-
-      const p = scrollyState.progress;
-
-      if (p > 0.74) {
-        const intensity = Math.min(1, (p - 0.74) / 0.18);
-        photons.forEach((ph) => {
-          ph.t += ph.speed;
-          if (ph.t >= 1) {
-            ph.t = 0;
-            ph.targetIdx = Math.floor(Math.random() * panelTargets.length);
-          }
-          const target = panelTargets[ph.targetIdx];
-          const x = (sunOrigin.x + (target.x - sunOrigin.x) * ph.t) * width;
-          const y = (sunOrigin.y + (target.y - sunOrigin.y) * ph.t) * height;
-
-          ctx.beginPath();
-          ctx.arc(x, y, ph.size, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(253, 230, 138, ${(0.72 * intensity).toFixed(3)})`;
-          ctx.fill();
-        });
-      }
-
-      rafId = window.requestAnimationFrame(draw);
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          scrollyState.sceneVisible = entry.isIntersecting;
-          if (scrollyState.sceneVisible && !rafId) draw();
-          else if (!scrollyState.sceneVisible && rafId) {
-            window.cancelAnimationFrame(rafId);
-            rafId = null;
-          }
-        });
-      },
-      { threshold: 0.05 }
-    );
-
-    observer.observe(frame);
-    window.addEventListener('resize', resize, { passive: true });
-  }
-
-  /* ========================================================================
-     6. SCROLLYTELLING DA CASA (4 ESTÁGIOS)
-     ======================================================================== */
-  function initScrollytelling() {
-    if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Subtle downward solar ray extension while leaving Hero
-    const heroBridge = document.getElementById('hero-solar-bridge');
-    if (heroBridge && !prefersReducedMotion) {
-      gsap.to(heroBridge, {
-        y: 48,
-        scaleY: 1.18,
-        transformOrigin: '50% 0%',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.7,
-        },
-      });
-    }
-
-    const stages = [
-      {
-        code: 'Etapa 01',
-        title: 'Estado inicial',
-        desc: 'Imóvel desgastado, fachada manchada, telhado desalinhado e fiação exposta.',
-      },
-      {
-        code: 'Etapa 02',
-        title: 'Telhado e estrutura',
-        desc: 'Telhado reconstruído e alinhado, com infraestrutura elétrica organizada.',
-      },
-      {
-        code: 'Etapa 03',
-        title: 'Pintura e acabamento',
-        desc: 'Preparo de superfície e pintura contemporânea renovando toda a fachada.',
-      },
-      {
-        code: 'Etapa 04',
-        title: 'Energia solar ativa',
-        desc: 'Placas solares instaladas, raios solares carregando o sistema e casa iluminada.',
-      },
-    ];
-
-    const stageBtns = document.querySelectorAll('.stage-pill');
-    const progressFill = document.getElementById('scrolly-progress-fill');
-    const stepCodeEl = document.getElementById('stage-step-code');
-    const titleEl = document.getElementById('stage-title');
-    const descEl = document.getElementById('stage-desc');
-
-    const updateUI = (progress) => {
-      scrollyState.progress = progress;
-      if (progressFill) progressFill.style.width = `${Math.round(progress * 100)}%`;
-
-      let idx = 0;
-      if (progress >= 0.74) idx = 3;
-      else if (progress >= 0.48) idx = 2;
-      else if (progress >= 0.22) idx = 1;
-
-      if (idx === scrollyState.activeStage) return;
-      scrollyState.activeStage = idx;
-
-      stageBtns.forEach((btn, i) => {
-        btn.classList.toggle('is-active', i === idx);
-        btn.classList.toggle('is-completed', i < idx);
-        btn.setAttribute('aria-selected', String(i === idx));
-      });
-
-      const current = stages[idx];
-      if (stepCodeEl) stepCodeEl.textContent = current.code;
-      if (titleEl) titleEl.textContent = current.title;
-      if (descEl) descEl.textContent = current.desc;
-    };
-
-    gsap.set('#new-roof', { y: -24 });
-    gsap.set('.solar-panel-unit', { y: -24 });
-    gsap.set('#layer-sun', { scale: 0.78, transformOrigin: '792px 92px' });
-
-    const masterTl = gsap.timeline({
-      scrollTrigger: {
-        id: 'ketec-scrolly',
-        trigger: '#transformacao',
-        start: 'top top',
-        end: '+=320%',
-        pin: '#scrolly-pin',
-        scrub: 0.85,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => updateUI(self.progress),
-      },
-    });
-
-    // Stage 1 hold
-    masterTl.to('#storm-clouds', { x: -16, duration: 0.18, ease: 'none' }, 0);
-
-    // Stage 2: Roof & structural alignment
-    masterTl
-      .to('#blueprint-guides', { opacity: 0.45, duration: 0.08, ease: 'power1.out' }, 0.2)
-      .to('#damaged-wires', { opacity: 0, duration: 0.1, ease: 'power2.inOut' }, 0.22)
-      .to('#damaged-roof', { opacity: 0, y: -12, duration: 0.12, ease: 'power2.in' }, 0.24)
-      .to('#layer-structure', { opacity: 1, duration: 0.08, ease: 'power1.out' }, 0.26)
-      .to('#new-roof', { y: 0, duration: 0.14, ease: 'power3.out' }, 0.26)
-      .to('#storm-clouds', { opacity: 0.25, x: -38, duration: 0.16, ease: 'none' }, 0.28)
-      .to('#blueprint-guides', { opacity: 0, duration: 0.08, ease: 'power1.in' }, 0.4);
-
-    // Stage 3: Facade painting & finishing
-    masterTl
-      .to('#paint-wave-edge', { opacity: 0.7, duration: 0.03 }, 0.48)
-      .to('#paint-clip-rect', { attr: { width: 645 }, duration: 0.22, ease: 'power1.inOut' }, 0.48)
-      .to('#paint-wave-edge', { attr: { x1: 800, x2: 800 }, duration: 0.22, ease: 'power1.inOut' }, 0.48)
-      .to('#paint-wave-edge', { opacity: 0, duration: 0.04 }, 0.69)
-      .to('#damaged-ground', { opacity: 0, duration: 0.12 }, 0.56)
-      .to('#clean-ground', { opacity: 1, duration: 0.14 }, 0.58)
-      .to('#storm-clouds', { opacity: 0, duration: 0.12 }, 0.58);
-
-    // Stage 4: Photovoltaic panels, solar rays, energy flow & house lighting
-    masterTl
-      .to('#solar-rails', { opacity: 1, duration: 0.05 }, 0.74)
-      .to(
-        '.solar-panel-unit',
-        { opacity: 1, y: 0, duration: 0.08, stagger: 0.014, ease: 'power2.out' },
-        0.75
-      )
-      .to('#layer-sun', { opacity: 1, scale: 1, duration: 0.09, ease: 'power2.out' }, 0.8)
-      .to('#solar-sky-bloom', { opacity: 1, duration: 0.1 }, 0.8)
-      .to('#solar-beams-group', { opacity: 1, duration: 0.08 }, 0.83)
-      .to('#solar-inverter', { opacity: 1, duration: 0.06 }, 0.85)
-      .to('#energy-flow', { opacity: 1, duration: 0.08 }, 0.87)
-      .to('#layer-lights', { opacity: 1, duration: 0.1, ease: 'power2.out' }, 0.9);
-
-    // Click-to-jump stage buttons (validated bounds)
-    const stops = Object.freeze([0.04, 0.36, 0.64, 0.98]);
-    stageBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.getAttribute('data-stage-target'));
-        const st = ScrollTrigger.getById('ketec-scrolly');
-        if (!st || !Number.isInteger(idx) || idx < 0 || idx >= stops.length) return;
-        const target = st.start + (st.end - st.start) * stops[idx];
-        window.scrollTo({
-          top: target,
-          behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        });
-      });
-    });
-
-    updateUI(0);
-
-    // Subtle section reveals
-    if (!prefersReducedMotion) {
-      gsap.utils.toArray('.reveal-up').forEach((el) => {
-        gsap.from(el, {
-          y: 20,
-          opacity: 0,
-          duration: 0.65,
-          ease: 'power2.out',
+    if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      const heroBridge = document.getElementById('hero-solar-bridge');
+      if (heroBridge) {
+        gsap.to(heroBridge, {
+          y: 42,
+          scaleY: 1.15,
+          transformOrigin: '50% 0%',
+          ease: 'none',
           scrollTrigger: {
-            trigger: el,
-            start: 'top 88%',
-            once: true,
+            trigger: '#hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.7,
           },
         });
-      });
+      }
     }
   }
 
   /* ========================================================================
-     7. INTERACTIVE ECONOMIA SOLAR SIMULATOR
+     5. INTERACTIVE ECONOMIA SOLAR SIMULATOR
      ======================================================================== */
   function initEconomiaSimulator() {
     const billRange = document.getElementById('eco-bill-range');
@@ -653,8 +405,8 @@
 
     const update = () => {
       const bill = state.bill;
-      const minVal = Number(billRange.min) || 250;
-      const maxVal = Number(billRange.max) || 10000;
+      const minVal = Number(billRange.min) || BILL_MIN;
+      const maxVal = Number(billRange.max) || BILL_MAX;
       const pct = ((bill - minVal) / (maxVal - minVal)) * 100;
       billRange.style.setProperty('--eco-pct', `${Math.max(0, Math.min(100, pct))}%`);
       billRange.value = String(bill);
@@ -809,7 +561,6 @@
       window.open(safeUrl, '_blank', 'noopener,noreferrer');
     });
 
-    // Initial render without initial tween delay
     state.displayedSavings = 8460;
     update();
   }
@@ -821,8 +572,6 @@
     initLogoFallback();
     initNavigation();
     initHeroSolarCanvas();
-    initSceneParticlesCanvas();
-    initScrollytelling();
     initEconomiaSimulator();
     initPreloaderAndHero();
   });

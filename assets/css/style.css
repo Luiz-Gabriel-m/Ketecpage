@@ -370,6 +370,73 @@ body.preloading {
 }
 
 /* ==========================================================================
+   VL TECH AGENCY CREDIT SIGNATURE BAR
+   ========================================================================== */
+.vl-tech-credit-bar {
+  width: 100%;
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: transparent;
+  color: rgba(250, 250, 250, 0.78);
+}
+
+@media (prefers-color-scheme: light) {
+  html:not(.dark) .vl-tech-credit-bar {
+    border-top-color: rgba(9, 9, 11, 0.08);
+    color: rgba(9, 9, 11, 0.78);
+  }
+}
+
+.vl-tech-credit-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.72;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.vl-tech-credit-link:hover,
+.vl-tech-credit-link:focus-visible {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.14));
+  outline: none;
+}
+
+.vl-tech-credit-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+.vl-tech-signature-svg {
+  display: block;
+  width: 126px;
+  height: 38px;
+  overflow: visible;
+}
+
+.vl-tech-monogram {
+  transition: color 0.25s ease, stroke 0.25s ease, filter 0.25s ease;
+}
+
+.vl-tech-credit-link:hover .vl-tech-monogram,
+.vl-tech-credit-link:focus-visible .vl-tech-monogram {
+  color: #ff2a2a;
+  filter: drop-shadow(0 0 8px rgba(255, 42, 42, 0.35));
+}
+
+/* ==========================================================================
    ACCESSIBILITY: REDUCED MOTION
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

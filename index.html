@@ -50,7 +50,7 @@
   </script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=6" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=7" />
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-solar/25 selection:text-white preloading">
 
@@ -108,11 +108,12 @@
         </a>
 
         <!-- Desktop Nav -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm text-zinc-400" aria-label="Navegação principal">
+        <nav class="hidden lg:flex items-center gap-6 text-sm text-zinc-400" aria-label="Navegação principal">
           <a href="#transformacao" class="hover:text-white transition-colors whitespace-nowrap">Transformação</a>
           <a href="#servicos" class="hover:text-white transition-colors whitespace-nowrap">Serviços</a>
           <a href="#caixa-dagua" class="hover:text-white transition-colors whitespace-nowrap">Caixa d'Água</a>
           <a href="#sistemas-solares" class="hover:text-white transition-colors whitespace-nowrap">Energia Solar</a>
+          <a href="#pintura" class="hover:text-white transition-colors whitespace-nowrap">Pintura</a>
           <a href="#economia" class="hover:text-white transition-colors whitespace-nowrap">Economia</a>
           <a href="#contato" class="hover:text-white transition-colors whitespace-nowrap">Contato</a>
         </nav>
@@ -154,6 +155,7 @@
         <a href="#servicos" class="mobile-nav-link block py-2.5 text-sm text-zinc-300 hover:text-white">Serviços</a>
         <a href="#caixa-dagua" class="mobile-nav-link block py-2.5 text-sm text-zinc-300 hover:text-white">Caixa d'Água</a>
         <a href="#sistemas-solares" class="mobile-nav-link block py-2.5 text-sm text-zinc-300 hover:text-white">Energia Solar</a>
+        <a href="#pintura" class="mobile-nav-link block py-2.5 text-sm text-zinc-300 hover:text-white">Pintura</a>
         <a href="#processo" class="mobile-nav-link block py-2.5 text-sm text-zinc-300 hover:text-white">Processo</a>
         <a href="#economia" class="mobile-nav-link block py-2.5 text-sm text-zinc-300 hover:text-white">Economia</a>
         <a href="#contato" class="mobile-nav-link block py-2.5 text-sm text-zinc-300 hover:text-white">Contato</a>
@@ -818,7 +820,7 @@
           </article>
 
           <!-- 05 -->
-          <article class="service-item reveal-up rounded-2xl bg-surface border border-white/[0.08] p-6 sm:p-7 flex flex-col justify-between">
+          <article class="service-item reveal-up rounded-2xl bg-surface border border-white/[0.08] p-6 sm:p-7 flex flex-col justify-between gap-5">
             <div>
               <span class="text-xs font-medium tracking-[0.14em] text-solar">05</span>
               <h3 class="mt-4 font-display font-semibold text-lg text-white">Pintura e Acabamento</h3>
@@ -826,6 +828,13 @@
                 Preparo criterioso de superfície, pintura interna e externa e acabamento fino para valorizar e proteger o imóvel.
               </p>
             </div>
+            <a
+              href="#pintura"
+              class="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-solar hover:text-white transition-colors self-start"
+            >
+              <span>Ver processo de pintura</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
           </article>
 
           <!-- 06 -->
@@ -1339,6 +1348,237 @@
     </section>
 
     <!-- ===================================================================== -->
+    <!-- 5.18 PINTURA & ACABAMENTO (PISTOLA DE TINTA NA ROLAGEM GSAP)          -->
+    <!-- ===================================================================== -->
+    <section id="pintura" class="relative border-t border-white/[0.08] bg-obsidian">
+      <div id="paint-scroll-track" class="relative">
+        <div id="paint-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
+          <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
+            <!-- Header + Color Palette Switcher + Progress -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-solar">
+                  Pintura &amp; acabamento &middot; Role a página
+                </p>
+                <h2 class="mt-1 font-display font-bold text-xl sm:text-2xl lg:text-3xl tracking-tight text-white">
+                  Aplicação uniforme do preparo ao acabamento fino.
+                </h2>
+              </div>
+
+              <!-- Live Paint Color Swatches + Progress -->
+              <div class="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-surface border border-white/[0.08]" role="radiogroup" aria-label="Escolher cor da tinta">
+                  <span class="text-[10px] uppercase tracking-[0.12em] text-zinc-500 mr-1">Cor</span>
+                  <button type="button" class="paint-swatch is-selected" data-paint-color="terracota" style="--swatch:#E06D3B" title="Terracota Solar" aria-label="Cor Terracota Solar" aria-pressed="true"></button>
+                  <button type="button" class="paint-swatch" data-paint-color="areia" style="--swatch:#D6CFC2" title="Areia Executiva" aria-label="Cor Areia Executiva" aria-pressed="false"></button>
+                  <button type="button" class="paint-swatch" data-paint-color="petroleo" style="--swatch:#1F4E6E" title="Azul Petróleo" aria-label="Cor Azul Petróleo" aria-pressed="false"></button>
+                  <button type="button" class="paint-swatch" data-paint-color="grafite" style="--swatch:#3A424E" title="Grafite Arquitetônico" aria-label="Cor Grafite Arquitetônico" aria-pressed="false"></button>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                  <div class="w-16 sm:w-24 h-[3px] bg-white/10 rounded-full overflow-hidden">
+                    <div id="paint-progress-fill" class="h-full w-0 bg-solar"></div>
+                  </div>
+                  <span id="paint-progress-pct" class="text-xs font-semibold text-solar tabular-nums w-9 text-right">0%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Scroll-Synced Stage Pills -->
+            <div class="grid grid-cols-4 gap-2 sm:gap-3" role="tablist" aria-label="Etapas da pintura profissional">
+              <button type="button" class="stage-card-btn paint-pill is-active" data-paint-target="0" aria-selected="true">
+                <span class="stage-card-num">01</span>
+                <span class="stage-card-title">Preparo</span>
+              </button>
+              <button type="button" class="stage-card-btn paint-pill" data-paint-target="1" aria-selected="false">
+                <span class="stage-card-num">02</span>
+                <span class="stage-card-title">1ª Demão</span>
+              </button>
+              <button type="button" class="stage-card-btn paint-pill" data-paint-target="2" aria-selected="false">
+                <span class="stage-card-num">03</span>
+                <span class="stage-card-title">Cobertura</span>
+              </button>
+              <button type="button" class="stage-card-btn paint-pill" data-paint-target="3" aria-selected="false">
+                <span class="stage-card-num">04</span>
+                <span class="stage-card-title">Acabamento</span>
+              </button>
+            </div>
+
+            <!-- Spray Gun Painting Wall SVG + Live Mist Canvas -->
+            <div id="paint-scene-frame" class="relative mx-auto rounded-2xl bg-surface border border-white/[0.08] overflow-hidden">
+              <svg id="paint-svg" class="w-full h-full block" viewBox="0 0 960 520" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animação na rolagem de pistola de pintura colorindo a parede em faixas até o acabamento fino">
+                <defs>
+                  <!-- Painted Wall Dynamic Gradient (Updated live by selected color swatch) -->
+                  <linearGradient id="painted-wall-grad" x1="0" y1="48" x2="960" y2="452" gradientUnits="userSpaceOnUse">
+                    <stop id="pw-stop-1" offset="0%" stop-color="#E06D3B" />
+                    <stop id="pw-stop-2" offset="55%" stop-color="#C85A2B" />
+                    <stop id="pw-stop-3" offset="100%" stop-color="#A6461E" />
+                  </linearGradient>
+
+                  <!-- Pressurized Spray Fan Cone Gradient -->
+                  <linearGradient id="spray-fan-grad" x1="0" y1="0.5" x2="1" y2="0.5">
+                    <stop id="sf-stop-1" offset="0%" stop-color="#FDBA74" stop-opacity="0.88" />
+                    <stop id="sf-stop-2" offset="55%" stop-color="#E06D3B" stop-opacity="0.38" />
+                    <stop id="sf-stop-3" offset="100%" stop-color="#E06D3B" stop-opacity="0" />
+                  </linearGradient>
+
+                  <!-- Architectural Satin Sheen Sweep -->
+                  <linearGradient id="satin-sheen-grad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+                    <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                  </linearGradient>
+
+                  <!-- Warm Architectural Wall Uplight Cones -->
+                  <linearGradient id="paint-sconce-glow" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.55" />
+                    <stop offset="100%" stop-color="#FEF3C7" stop-opacity="0" />
+                  </linearGradient>
+
+                  <!-- 3 Sweeping Spray-Gun Pass ClipPath -->
+                  <clipPath id="spray-paint-clip">
+                    <rect id="paint-band-1" x="0" y="46" width="0" height="140" />
+                    <rect id="paint-band-2" x="960" y="182" width="0" height="140" />
+                    <rect id="paint-band-3" x="0" y="318" width="0" height="140" />
+                  </clipPath>
+                </defs>
+
+                <!-- ================= BASE RAW WEATHERED WALL (STAGE 1) ================= -->
+                <rect x="0" y="48" width="960" height="404" fill="#2A2E37" />
+                <!-- Weathered stains, rough putty patches & hairline cracks -->
+                <g id="paint-raw-defects">
+                  <path d="M0 48 H960 V86 Q820 112 660 80 T320 96 T0 82 Z" fill="#1C1F27" opacity="0.72" />
+                  <path d="M0 412 Q210 392 420 420 T820 404 L960 416 V452 H0 Z" fill="#1B1E25" opacity="0.76" />
+                  <!-- Rough cement / old plaster patches -->
+                  <path d="M118 168 L194 156 L212 214 L132 224 Z" fill="#3F4450" opacity="0.85" />
+                  <path d="M684 260 L782 248 L796 318 L698 328 Z" fill="#3C414D" opacity="0.8" />
+                  <path d="M396 332 L492 324 L506 378 L410 388 Z" fill="#464C59" opacity="0.78" />
+                  <!-- Hairline cracks -->
+                  <path d="M276 102 L294 148 L278 198 L302 252 L288 310" stroke="#14171E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M618 124 L602 174 L622 220" stroke="#14171E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M824 316 L806 364 L820 412" stroke="#14171E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+
+                <!-- Sealed Smooth Primer Layer (Reveals smoothly during Stage 1 prep) -->
+                <rect id="paint-primer-layer" x="0" y="48" width="960" height="404" fill="#475161" opacity="0" />
+
+                <!-- ================= COLORED PAINTED WALL (REVEALED BY SPRAY GUN PASSES!) ================= -->
+                <g clip-path="url(#spray-paint-clip)">
+                  <rect id="paint-color-rect" x="0" y="48" width="960" height="404" fill="url(#painted-wall-grad)" />
+                  <!-- Subtle modern vertical shadow-gap architectural paneling lines -->
+                  <g stroke="#09090B" stroke-opacity="0.14" stroke-width="1.5">
+                    <line x1="240" y1="48" x2="240" y2="452" />
+                    <line x1="480" y1="48" x2="480" y2="452" />
+                    <line x1="720" y1="48" x2="720" y2="452" />
+                  </g>
+                  <!-- Subtle matte-satin surface texture vignette -->
+                  <rect x="0" y="48" width="960" height="24" fill="#09090B" opacity="0.18" />
+                  <rect x="0" y="428" width="960" height="24" fill="#09090B" opacity="0.22" />
+                </g>
+
+                <!-- Subtle Satin Finish Sheen Sweep (Stage 4) -->
+                <rect id="paint-satin-sheen" x="-260" y="48" width="220" height="404" fill="url(#satin-sheen-grad)" opacity="0" />
+
+                <!-- ================= ARCHITECTURAL TRIM, CEILING, BASEBOARD & FLOOR ================= -->
+                <!-- Ceiling Cornice -->
+                <rect x="0" y="0" width="960" height="48" fill="#0E1118" />
+                <line x1="0" y1="48" x2="960" y2="48" stroke="#334155" stroke-width="2" />
+
+                <!-- Crisp Dark Baseboard & Protected Floor -->
+                <rect x="0" y="452" width="960" height="22" fill="#131720" stroke="#273040" stroke-width="1" />
+                <rect x="0" y="474" width="960" height="46" fill="#0B0D12" />
+
+                <!-- Protective Blue Painter's Masking Tape (Applied Stage 1, Peels off Stage 4) -->
+                <g id="paint-masking-tape" opacity="0">
+                  <rect x="0" y="42" width="960" height="9" fill="#2563EB" opacity="0.88" />
+                  <rect x="0" y="449" width="960" height="9" fill="#2563EB" opacity="0.88" />
+                  <!-- Floor protective drop cloth -->
+                  <rect x="0" y="474" width="960" height="46" fill="#1E293B" opacity="0.45" />
+                </g>
+
+                <!-- Architectural Wall Sconce Lights (Illuminate finished wall in Stage 4) -->
+                <g id="paint-finish-lights" opacity="0">
+                  <polygon points="240,264 176,58 304,58" fill="url(#paint-sconce-glow)" />
+                  <polygon points="720,264 656,58 784,58" fill="url(#paint-sconce-glow)" />
+                  <rect x="228" y="258" width="24" height="12" rx="3" fill="#0F172A" stroke="#FDBA74" stroke-width="1.2" />
+                  <rect x="708" y="258" width="24" height="12" rx="3" fill="#0F172A" stroke="#FDBA74" stroke-width="1.2" />
+                </g>
+
+                <!-- ================= AIRLESS / HVLP PAINT SPRAY GUN ================= -->
+                <!-- Origin (0,0) of #spray-gun is placed near nozzle tip so GSAP x,y maps straight onto the wall -->
+                <g id="spray-gun" opacity="0">
+                  <!-- Pressurized Spray Mist Fan Cone firing from nozzle (x = 0, y = 0) -->
+                  <polygon id="spray-fan-cone" points="4,0 135,-72 135,72" fill="url(#spray-fan-grad)" opacity="0" />
+
+                  <!-- Detailed HVLP Gun Body (centered behind nozzle x = -98..4) -->
+                  <g id="spray-gun-body">
+                    <!-- Air Hose trailing smoothly downward -->
+                    <path d="M-74 68 C-74 96 -96 112 -118 124" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.8" />
+                    <!-- Top Gravity Paint Cup -->
+                    <path d="M-44 -14 L-52 -66 H-12 L-20 -14 Z" fill="#1E293B" stroke="#94A3B8" stroke-width="1.8" />
+                    <!-- Live Paint Level Inside Cup -->
+                    <path id="gun-cup-fill" d="M-46 -22 L-50 -52 H-14 L-18 -22 Z" fill="#E06D3B" />
+                    <rect x="-56" y="-72" width="48" height="8" rx="3" fill="#0F172A" stroke="#94A3B8" stroke-width="1.4" />
+                    <!-- Main Gun Barrel -->
+                    <rect x="-94" y="-14" width="84" height="24" rx="5" fill="#CBD5E1" stroke="#0F172A" stroke-width="2" />
+                    <rect x="-86" y="-8" width="52" height="10" rx="2" fill="#1E293B" />
+                    <!-- Precision Nozzle Air Cap -->
+                    <rect x="-10" y="-11" width="12" height="18" rx="2" fill="#F97316" stroke="#09090B" stroke-width="1.4" />
+                    <circle cx="3" cy="-2" r="2.8" fill="#FEF3C7" />
+                    <!-- Ergonomic Grip Handle -->
+                    <path d="M-86 10 L-62 10 L-56 66 L-78 68 Z" fill="#111318" stroke="#64748B" stroke-width="1.8" stroke-linejoin="round" />
+                    <!-- Trigger -->
+                    <path d="M-54 10 L-44 10 L-48 34 L-58 32 Z" fill="#F97316" />
+                  </g>
+                </g>
+
+                <!-- STAGE 4: Fine Finish Badge -->
+                <g id="paint-finish-badge" opacity="0">
+                  <rect x="386" y="76" width="188" height="36" rx="18" fill="#0B1320" stroke="#F97316" stroke-width="1.5" />
+                  <circle cx="408" cy="94" r="8.5" fill="#F97316" />
+                  <path d="M404 94 L407 97 L413 90" stroke="#09090B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="488" y="98" text-anchor="middle" fill="#FEF3C7" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">ACABAMENTO FINO</text>
+                </g>
+              </svg>
+
+              <!-- Live Atomized Paint Mist Canvas Overlay -->
+              <canvas id="paint-mist-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+            </div>
+
+            <!-- Discreet Active Stage Caption -->
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 pt-1">
+              <div class="flex items-baseline gap-2.5">
+                <span id="paint-step-code" class="text-xs font-semibold tracking-[0.14em] uppercase text-solar shrink-0">Etapa 01</span>
+                <h3 id="paint-step-title" class="font-display font-semibold text-sm sm:text-base text-white">Preparo e proteção da superfície</h3>
+              </div>
+              <p id="paint-step-desc" class="text-xs sm:text-sm text-zinc-400 sm:text-right max-w-xl">
+                Correção de fissuras, lixamento, aplicação de selador e isolamento limpo com fita em rodapés e molduras.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Painting CTA Strip -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pb-20 sm:pb-24">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-surface/70 border border-white/[0.08] px-6 py-4">
+          <p class="text-xs sm:text-sm text-zinc-400">
+            Pintura residencial, comercial e predial com preparo criterioso de superfície e obra limpa em Toledo - MG.
+          </p>
+          <a
+            href="https://wa.me/553597507875?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ketec%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20pintura%20e%20acabamento."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-display font-semibold text-solar hover:text-white transition-colors shrink-0"
+          >
+            <span>Solicitar orçamento de pintura</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
     <!-- 5.2 COMO A KETEC TRABALHA (PROCESSO ANIMADO NA ROLAGEM)               -->
     <!-- ===================================================================== -->
     <section id="processo" class="py-24 sm:py-32 border-t border-white/[0.08]">
@@ -1785,6 +2025,6 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   ></script>
-  <script src="./assets/js/main.js?v=6" defer></script>
+  <script src="./assets/js/main.js?v=7" defer></script>
 </body>
 </html>

@@ -862,6 +862,326 @@
   }
 
   /* ========================================================================
+     4.85 PINTURA & ACABAMENTO — PISTOLA DE TINTA NA ROLAGEM (GSAP + MIST)
+     ======================================================================== */
+  function initPaintSprayAnimation() {
+    const track = document.getElementById('paint-scroll-track');
+    const frame = document.getElementById('paint-scene-frame');
+    const mistCanvas = document.getElementById('paint-mist-canvas');
+    const progressFill = document.getElementById('paint-progress-fill');
+    const progressPct = document.getElementById('paint-progress-pct');
+    const pills = document.querySelectorAll('[data-paint-target]');
+    const swatches = document.querySelectorAll('[data-paint-color]');
+    const stepCodeEl = document.getElementById('paint-step-code');
+    const titleEl = document.getElementById('paint-step-title');
+    const descEl = document.getElementById('paint-step-desc');
+
+    if (!track || typeof window.gsap === 'undefined') return;
+
+    const PALETTES = Object.freeze({
+      terracota: {
+        stops: ['#E06D3B', '#C85A2B', '#A6461E'],
+        fanLight: '#FDBA74',
+        fanMid: '#E06D3B',
+        rgb: '224, 109, 59',
+      },
+      areia: {
+        stops: ['#DDD6C9', '#C8BFAF', '#B0A694'],
+        fanLight: '#F5F0E6',
+        fanMid: '#D6CFC2',
+        rgb: '221, 214, 201',
+      },
+      petroleo: {
+        stops: ['#235B7D', '#1B4965', '#13354A'],
+        fanLight: '#7DD3FC',
+        fanMid: '#235B7D',
+        rgb: '56, 189, 248',
+      },
+      grafite: {
+        stops: ['#4B5563', '#374151', '#262E3A'],
+        fanLight: '#CBD5E1',
+        fanMid: '#4B5563',
+        rgb: '148, 163, 184',
+      },
+    });
+
+    const stages = Object.freeze([
+      {
+        stop: 0.04,
+        code: 'Etapa 01',
+        title: 'Preparo e proteção da superfície',
+        desc: 'Correção de fissuras, lixamento, aplicação de selador e isolamento limpo com fita em rodapés e molduras.',
+      },
+      {
+        stop: 0.36,
+        code: 'Etapa 02',
+        title: 'Aplicação uniforme com pistola',
+        desc: 'Passadas cruzadas com pulverização controlada garantem camada lisa, sem marcas de rolo ou respingos.',
+      },
+      {
+        stop: 0.68,
+        code: 'Etapa 03',
+        title: 'Cobertura total e homogênea',
+        desc: 'Fechamento completo de toda a parede com cor intensa, nivelamento perfeito e alto rendimento.',
+      },
+      {
+        stop: 0.98,
+        code: 'Etapa 04',
+        title: 'Remoção da fita e acabamento fino',
+        desc: 'Recortes limpos, ambiente protegido e entrega impecável pronta para uso residencial ou comercial.',
+      },
+    ]);
+
+    let activePalette = PALETTES.terracota;
+    let activeStage = -1;
+    let paintProgress = 0;
+    let targetP = 0;
+    let currentP = 0;
+    let rafId = null;
+
+    // Color swatch switcher (strict allowlist)
+    const applyPalette = (key) => {
+      if (!Object.prototype.hasOwnProperty.call(PALETTES, key)) return;
+      const pal = PALETTES[key];
+      activePalette = pal;
+
+      const s1 = document.getElementById('pw-stop-1');
+      const s2 = document.getElementById('pw-stop-2');
+      const s3 = document.getElementById('pw-stop-3');
+      const f1 = document.getElementById('sf-stop-1');
+      const f2 = document.getElementById('sf-stop-2');
+      const f3 = document.getElementById('sf-stop-3');
+      const cup = document.getElementById('gun-cup-fill');
+
+      if (s1) s1.setAttribute('stop-color', pal.stops[0]);
+      if (s2) s2.setAttribute('stop-color', pal.stops[1]);
+      if (s3) s3.setAttribute('stop-color', pal.stops[2]);
+      if (f1) f1.setAttribute('stop-color', pal.fanLight);
+      if (f2) f2.setAttribute('stop-color', pal.fanMid);
+      if (f3) f3.setAttribute('stop-color', pal.fanMid);
+      if (cup) cup.setAttribute('fill', pal.stops[0]);
+
+      swatches.forEach((btn) => {
+        const selected = btn.getAttribute('data-paint-color') === key;
+        btn.classList.toggle('is-selected', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
+    };
+
+    swatches.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-paint-color');
+        if (key) applyPalette(key);
+      });
+    });
+
+    // Initial GSAP states
+    gsap.set('#spray-gun', { x: -45, y: 116, scaleX: 1, opacity: 0, transformOrigin: '0px 0px' });
+    gsap.set('#paint-finish-badge', { y: 10, opacity: 0 });
+
+    const paintTl = gsap.timeline({ paused: true });
+
+    // Stage 1 (0.00 -> 0.22): Masking tape & sealed primer prep
+    paintTl
+      .to('#paint-masking-tape', { opacity: 1, duration: 0.08, ease: 'power1.out' }, 0.04)
+      .to('#paint-primer-layer', { opacity: 0.92, duration: 0.14, ease: 'power1.inOut' }, 0.08);
+
+    // Stage 2 (0.22 -> 0.58): Gun enters + Pass 1 (L->R) + Flip + Pass 2 (R->L)
+    paintTl
+      .to('#spray-gun', { opacity: 1, x: -10, duration: 0.03, ease: 'power1.out' }, 0.22)
+      .to('#spray-fan-cone', { opacity: 1, duration: 0.02 }, 0.23)
+      // Pass 1: Top band Left -> Right
+      .to('#spray-gun', { x: 965, duration: 0.16, ease: 'none' }, 0.24)
+      .to('#paint-band-1', { attr: { width: 960 }, duration: 0.16, ease: 'none' }, 0.24)
+      // Turnaround to Middle Band
+      .to('#spray-fan-cone', { opacity: 0, duration: 0.01 }, 0.4)
+      .to('#spray-gun', { y: 252, scaleX: -1, x: 970, duration: 0.02, ease: 'power1.inOut' }, 0.4)
+      .to('#spray-fan-cone', { opacity: 1, duration: 0.01 }, 0.42)
+      // Pass 2: Middle band Right -> Left
+      .to('#spray-gun', { x: -5, duration: 0.16, ease: 'none' }, 0.42)
+      .to('#paint-band-2', { attr: { x: 0, width: 960 }, duration: 0.16, ease: 'none' }, 0.42);
+
+    // Stage 3 (0.58 -> 0.80): Flip + Pass 3 (L->R) completing 100% coverage
+    paintTl
+      .to('#spray-fan-cone', { opacity: 0, duration: 0.01 }, 0.58)
+      .to('#spray-gun', { y: 388, scaleX: 1, x: -10, duration: 0.02, ease: 'power1.inOut' }, 0.58)
+      .to('#spray-fan-cone', { opacity: 1, duration: 0.01 }, 0.6)
+      // Pass 3: Bottom band Left -> Right
+      .to('#spray-gun', { x: 1010, duration: 0.17, ease: 'none' }, 0.6)
+      .to('#paint-band-3', { attr: { width: 960 }, duration: 0.17, ease: 'none' }, 0.6)
+      .to('#spray-fan-cone', { opacity: 0, duration: 0.02 }, 0.77)
+      .to('#spray-gun', { opacity: 0, duration: 0.03 }, 0.78);
+
+    // Stage 4 (0.80 -> 1.00): Peel masking tape, uplights, satin sheen & badge
+    paintTl
+      .to('#paint-masking-tape', { opacity: 0, y: -10, duration: 0.07, ease: 'power2.in' }, 0.81)
+      .to('#paint-finish-lights', { opacity: 1, duration: 0.09, ease: 'power2.out' }, 0.83)
+      .to('#paint-satin-sheen', { opacity: 0.9, duration: 0.03 }, 0.84)
+      .to('#paint-satin-sheen', { attr: { x: 1020 }, duration: 0.12, ease: 'power1.inOut' }, 0.84)
+      .to('#paint-satin-sheen', { opacity: 0, duration: 0.03 }, 0.94)
+      .to('#paint-finish-badge', { opacity: 1, y: 0, duration: 0.06, ease: 'power2.out' }, 0.87);
+
+    // Live atomized spray mist particle overlay on Canvas 2D
+    let mistVisible = false;
+    let mistRaf = null;
+    if (mistCanvas && frame && !prefersReducedMotion) {
+      const ctx = mistCanvas.getContext('2d');
+      let cw = 0;
+      let ch = 0;
+      const drops = [];
+
+      const resizeMist = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = frame.clientWidth;
+        ch = frame.clientHeight;
+        mistCanvas.width = Math.floor(cw * dpr);
+        mistCanvas.height = Math.floor(ch * dpr);
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resizeMist();
+      window.addEventListener('resize', resizeMist, { passive: true });
+
+      const renderMist = () => {
+        if (!mistVisible || !ctx) return;
+        ctx.clearRect(0, 0, cw, ch);
+
+        const isSpraying =
+          (paintProgress >= 0.24 && paintProgress <= 0.395) ||
+          (paintProgress >= 0.425 && paintProgress <= 0.575) ||
+          (paintProgress >= 0.605 && paintProgress <= 0.765);
+
+        if (isSpraying && cw > 0 && ch > 0) {
+          const gx = Number(gsap.getProperty('#spray-gun', 'x')) || 0;
+          const gy = Number(gsap.getProperty('#spray-gun', 'y')) || 0;
+          const dir = (Number(gsap.getProperty('#spray-gun', 'scaleX')) || 1) >= 0 ? 1 : -1;
+          const nx = (gx / 960) * cw;
+          const ny = (gy / 520) * ch;
+
+          for (let k = 0; k < 4; k++) {
+            drops.push({
+              x: nx,
+              y: ny + (Math.random() - 0.5) * 10,
+              vx: dir * (2.2 + Math.random() * 4.5),
+              vy: (Math.random() - 0.5) * 3.8,
+              r: 1.1 + Math.random() * 2.2,
+              life: 1,
+              rgb: activePalette.rgb,
+            });
+          }
+        }
+
+        for (let i = drops.length - 1; i >= 0; i--) {
+          const d = drops[i];
+          d.x += d.vx;
+          d.y += d.vy;
+          d.vx *= 0.94;
+          d.vy *= 0.94;
+          d.life -= 0.045;
+          if (d.life <= 0) {
+            drops.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${d.rgb}, ${(d.life * 0.72).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        mistRaf = window.requestAnimationFrame(renderMist);
+      };
+
+      const mistObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            mistVisible = entry.isIntersecting;
+            if (mistVisible && !mistRaf) renderMist();
+            else if (!mistVisible && mistRaf) {
+              window.cancelAnimationFrame(mistRaf);
+              mistRaf = null;
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
+      mistObs.observe(frame);
+    }
+
+    const applyProgress = (raw) => {
+      const p = Math.max(0, Math.min(1, Number(raw) || 0));
+      paintProgress = p;
+      paintTl.progress(p);
+
+      const pct = Math.round(p * 100);
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (progressPct) progressPct.textContent = `${pct}%`;
+
+      let idx = 0;
+      if (p >= 0.8) idx = 3;
+      else if (p >= 0.58) idx = 2;
+      else if (p >= 0.22) idx = 1;
+
+      if (idx === activeStage) return;
+      activeStage = idx;
+
+      pills.forEach((btn, i) => {
+        btn.classList.toggle('is-active', i === idx);
+        btn.classList.toggle('is-completed', i < idx);
+        btn.setAttribute('aria-selected', String(i === idx));
+      });
+
+      const current = stages[idx];
+      if (stepCodeEl) stepCodeEl.textContent = current.code;
+      if (titleEl) titleEl.textContent = current.title;
+      if (descEl) descEl.textContent = current.desc;
+    };
+
+    const readTarget = () => {
+      const rect = track.getBoundingClientRect();
+      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      return Math.max(0, Math.min(1, -rect.top / scrollable));
+    };
+
+    const tick = () => {
+      const diff = targetP - currentP;
+      if (prefersReducedMotion || Math.abs(diff) < 0.0008) {
+        currentP = targetP;
+        applyProgress(currentP);
+        rafId = null;
+        return;
+      }
+      currentP += diff * 0.22;
+      applyProgress(currentP);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      targetP = readTarget();
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    pills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-paint-target'));
+        if (!Number.isInteger(idx) || idx < 0 || idx >= stages.length) return;
+        const top = track.getBoundingClientRect().top + window.scrollY;
+        const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+        window.scrollTo({
+          top: top + scrollable * stages[idx].stop,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+      });
+    });
+
+    applyPalette('terracota');
+    targetP = readTarget();
+    currentP = targetP;
+    applyProgress(currentP);
+  }
+
+  /* ========================================================================
      4.9 PROCESSO EM 4 PASSOS — PROGRESSO GSAP NA ROLAGEM
      ======================================================================== */
   function initProcessTimelineAnimation() {
@@ -1180,6 +1500,7 @@
     initHouseTransformation();
     initWaterTankAnimation();
     initSolarSystemsGuide();
+    initPaintSprayAnimation();
     initProcessTimelineAnimation();
     initEconomiaSimulator();
     initPreloaderAndHero();

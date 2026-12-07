@@ -50,7 +50,7 @@
   </script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=7" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=8" />
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-solar/25 selection:text-white preloading">
 
@@ -1770,7 +1770,8 @@
           </div>
 
           <!-- Right: Live Interactive Visual Result -->
-          <div class="lg:col-span-6 rounded-2xl bg-surface border border-white/[0.08] p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div id="eco-result-card" class="relative lg:col-span-6 rounded-2xl bg-surface border border-white/[0.08] p-6 sm:p-8 flex flex-col justify-between gap-6 overflow-hidden">
+            <div id="eco-card-shimmer" class="eco-card-shimmer pointer-events-none" aria-hidden="true"></div>
             <div>
               <!-- Headline Projected Savings -->
               <div class="flex items-baseline justify-between gap-3">
@@ -1785,15 +1786,81 @@
                 R$ 8.460
               </p>
 
+              <!-- GSAP Animated Economy Visual (Radial Reduction Gauge + Cumulative Curve) -->
+              <div class="mt-5 rounded-xl bg-obsidian/90 border border-white/[0.08] p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                <!-- Circular Reduction Gauge -->
+                <div class="sm:col-span-4 flex flex-col items-center justify-center">
+                  <div class="relative w-24 h-24 flex items-center justify-center">
+                    <svg id="eco-ring-svg" class="w-full h-full -rotate-90" viewBox="0 0 92 92" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="eco-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#F97316" />
+                          <stop offset="100%" stop-color="#38BDF8" />
+                        </linearGradient>
+                      </defs>
+                      <circle cx="46" cy="46" r="38" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6" />
+                      <circle
+                        id="eco-ring-progress"
+                        cx="46"
+                        cy="46"
+                        r="38"
+                        fill="none"
+                        stroke="url(#eco-ring-grad)"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                        stroke-dasharray="238.76"
+                        stroke-dashoffset="238.76"
+                      />
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                      <span id="eco-ring-pct" class="font-display font-bold text-lg text-white tabular-nums leading-none">88%</span>
+                      <span class="mt-1 text-[9px] uppercase tracking-[0.12em] text-zinc-500">Economia</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Cumulative Savings Area Chart (Sem Solar vs Com Ketec Solar) -->
+                <div class="sm:col-span-8 min-w-0">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.12em] text-zinc-500 mb-2">
+                    <span id="eco-chart-caption">Projeção acumulada (1 ano)</span>
+                    <span class="inline-flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>Sem solar</span>
+                      <span class="inline-flex items-center gap-1 text-solar"><span class="w-1.5 h-1.5 rounded-full bg-solar"></span>Ketec</span>
+                    </span>
+                  </div>
+                  <svg id="eco-chart-svg" class="w-full h-24 block" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="eco-area-grad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#F97316" stop-opacity="0.34" />
+                        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02" />
+                      </linearGradient>
+                    </defs>
+                    <!-- Subtle Horizontal Grid -->
+                    <line x1="6" y1="22" x2="314" y2="22" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                    <line x1="6" y1="54" x2="314" y2="54" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                    <line x1="6" y1="84" x2="314" y2="84" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                    <!-- Shaded Savings Gap Area -->
+                    <path id="eco-savings-area" d="M8 82 Q155 56 308 14 L308 74 Q160 77 8 82 Z" fill="url(#eco-area-grad)" opacity="0" />
+                    <!-- Steep Dashed Curve: Without Solar -->
+                    <path id="eco-curve-before" d="M8 82 Q155 56 308 14" stroke="#71717A" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" fill="none" />
+                    <!-- Low Glowing Curve: With Ketec Solar -->
+                    <path id="eco-curve-after" d="M8 82 Q160 77 308 74" stroke="#F97316" stroke-width="2.6" stroke-linecap="round" fill="none" />
+                    <!-- Highlight Endpoint Dots -->
+                    <circle id="eco-dot-before" cx="308" cy="14" r="3.5" fill="#A1A1AA" opacity="0" />
+                    <circle id="eco-dot-after" cx="308" cy="74" r="4" fill="#F97316" stroke="#09090B" stroke-width="1.5" opacity="0" />
+                  </svg>
+                </div>
+              </div>
+
               <!-- Live Visual Comparison Bars (Sem Solar vs. Com Ketec Solar) -->
-              <div class="mt-6 space-y-3">
+              <div class="mt-5 space-y-3">
                 <div>
                   <div class="flex items-center justify-between text-xs text-zinc-400 mb-1.5">
                     <span>Conta mensal atual</span>
                     <span id="eco-bar-before-val" class="tabular-nums text-zinc-300">R$ 800/mês</span>
                   </div>
                   <div class="h-2 w-full rounded-full bg-white/[0.06] overflow-hidden">
-                    <div class="h-full w-full rounded-full bg-zinc-600/70"></div>
+                    <div id="eco-bar-before-fill" class="h-full w-full rounded-full bg-zinc-600/70 origin-left"></div>
                   </div>
                 </div>
 
@@ -1803,7 +1870,7 @@
                     <span id="eco-bar-after-val" class="tabular-nums text-solar font-semibold">~R$ 95/mês</span>
                   </div>
                   <div class="h-2 w-full rounded-full bg-white/[0.06] overflow-hidden">
-                    <div id="eco-bar-after-fill" class="h-full rounded-full bg-solar transition-all duration-300" style="width: 12%"></div>
+                    <div id="eco-bar-after-fill" class="h-full rounded-full bg-solar" style="width: 12%"></div>
                   </div>
                 </div>
               </div>
@@ -2025,6 +2092,6 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   ></script>
-  <script src="./assets/js/main.js?v=7" defer></script>
+  <script src="./assets/js/main.js?v=8" defer></script>
 </body>
 </html>

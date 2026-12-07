@@ -1212,9 +1212,10 @@
   }
 
   /* ========================================================================
-     5. INTERACTIVE ECONOMIA SOLAR SIMULATOR
+     5. INTERACTIVE ECONOMIA SOLAR SIMULATOR (WITH GSAP VISUAL ANIMATIONS)
      ======================================================================== */
   function initEconomiaSimulator() {
+    const ecoSection = document.getElementById('economia');
     const billRange = document.getElementById('eco-bill-range');
     const billDisplay = document.getElementById('eco-bill-display');
     const minusBtn = document.getElementById('eco-bill-minus');
@@ -1227,6 +1228,7 @@
     const totalSavingsEl = document.getElementById('eco-total-savings');
     const reductionBadge = document.getElementById('eco-reduction-badge');
     const barBeforeVal = document.getElementById('eco-bar-before-val');
+    const barBeforeFill = document.getElementById('eco-bar-before-fill');
     const barAfterVal = document.getElementById('eco-bar-after-val');
     const barAfterFill = document.getElementById('eco-bar-after-fill');
     const panelCountLabel = document.getElementById('eco-panel-count-label');
@@ -1235,6 +1237,16 @@
     const outGen = document.getElementById('eco-out-gen');
     const outMonthly = document.getElementById('eco-out-monthly');
     const waBtn = document.getElementById('eco-whatsapp-btn');
+
+    const shimmerEl = document.getElementById('eco-card-shimmer');
+    const ringProgress = document.getElementById('eco-ring-progress');
+    const ringPctEl = document.getElementById('eco-ring-pct');
+    const chartCaption = document.getElementById('eco-chart-caption');
+    const savingsArea = document.getElementById('eco-savings-area');
+    const curveBefore = document.getElementById('eco-curve-before');
+    const curveAfter = document.getElementById('eco-curve-after');
+    const dotBefore = document.getElementById('eco-dot-before');
+    const dotAfter = document.getElementById('eco-dot-after');
 
     if (!billRange || !waBtn) return;
 
@@ -1245,6 +1257,7 @@
     const PANEL_KWP = 0.55;
     const BILL_MIN = 250;
     const BILL_MAX = 10000;
+    const RING_CIRCUMFERENCE = 238.76;
     const MIN_FEE = Object.freeze({
       Residencial: 65,
       Comercial: 95,
@@ -1253,14 +1266,15 @@
     });
     const VALID_ROOFS = new Set(['Cerâmico', 'Metálico', 'Fibrocimento', 'Laje / Solo']);
     const VALID_HORIZONS = new Set([1, 5, 10, 25]);
+    const canAnimate = !prefersReducedMotion && typeof window.gsap !== 'undefined';
     let lastWaOpenAt = 0;
+    let hasEntered = !canAnimate;
 
     const state = {
       profile: 'Residencial',
       roof: 'Cerâmico',
       bill: Number(billRange.value) || 800,
       years: 1,
-      displayedSavings: 0,
       lastRenderedTiles: -1,
       result: {
         panels: 12,
@@ -1270,7 +1284,16 @@
         residualBill: 95,
         reductionPct: 88,
         projectedSavings: 8460,
+        afterPct: 12,
       },
+    };
+
+    const animNums = {
+      savings: 0,
+      monthly: 0,
+      kwp: 0,
+      gen: 0,
+      reduction: 0,
     };
 
     const formatBRL = (val) =>
@@ -1286,7 +1309,135 @@
         maximumFractionDigits: 2,
       }).format(val);
 
-    const renderPanelTiles = (totalPanels) => {
+    const updateChartGeometry = (reductionPct, years) => {
+      if (chartCaption) {
+        chartCaption.textContent =
+          years === 1 ? 'Projeção acumulada (1 ano)' : `Projeção acumulada (${years} anos)`;
+      }
+
+      const horizonBoost = years === 1 ? 0 : years === 5 ? 0.35 : years === 10 ? 0.7 : 1;
+      const beforeMidY = Math.round(56 - horizonBoost * 10);
+      const beforeEndY = Math.round(18 - horizonBoost * 6);
+      const afterEndY = Math.max(54, Math.min(77, Math.round(82 - (100 - reductionPct) * 0.62)));
+      const afterMidY = Math.round((82 + afterEndY) / 2 + 2);
+
+      if (curveBefore) {
+        curveBefore.setAttribute('d', `M8 82 Q155 ${beforeMidY} 308 ${beforeEndY}`);
+      }
+      if (curveAfter) {
+        curveAfter.setAttribute('d', `M8 82 Q160 ${afterMidY} 308 ${afterEndY}`);
+      }
+      if (savingsArea) {
+        savingsArea.setAttribute(
+          'd',
+          `M8 82 Q155 ${beforeMidY} 308 ${beforeEndY} L308 ${afterEndY} Q160 ${afterMidY} 8 82 Z`
+        );
+      }
+      if (dotBefore) {
+        dotBefore.setAttribute('cy', String(beforeEndY));
+      }
+      if (dotAfter) {
+        dotAfter.setAttribute('cy', String(afterEndY));
+      }
+    };
+
+    const playShimmerSweep = () => {
+      if (!canAnimate || !shimmerEl) return;
+      gsap.killTweensOf(shimmerEl);
+      gsap.fromTo(
+        shimmerEl,
+        { x: '-110%', opacity: 0 },
+        {
+          x: '125%',
+          opacity: 0.9,
+          duration: 0.72,
+          ease: 'power2.inOut',
+          onComplete: () => {
+            gsap.set(shimmerEl, { opacity: 0, x: '-110%' });
+          },
+        }
+      );
+    };
+
+    const animateChartReveal = () => {
+      if (!canAnimate) {
+        if (savingsArea) savingsArea.setAttribute('opacity', '1');
+        if (dotBefore) dotBefore.setAttribute('opacity', '1');
+        if (dotAfter) dotAfter.setAttribute('opacity', '1');
+        return;
+      }
+
+      if (curveBefore) {
+        gsap.killTweensOf(curveBefore);
+        gsap.fromTo(curveBefore, { opacity: 0.25 }, { opacity: 1, duration: 0.5, ease: 'power2.out' });
+      }
+
+      if (curveAfter) {
+        gsap.killTweensOf(curveAfter);
+        const len = typeof curveAfter.getTotalLength === 'function' ? curveAfter.getTotalLength() : 320;
+        gsap.fromTo(
+          curveAfter,
+          { strokeDasharray: len, strokeDashoffset: len },
+          {
+            strokeDasharray: len,
+            strokeDashoffset: 0,
+            duration: 0.85,
+            ease: 'power2.out',
+            onComplete: () => {
+              curveAfter.style.strokeDasharray = '';
+              curveAfter.style.strokeDashoffset = '';
+            },
+          }
+        );
+      }
+
+      if (savingsArea) {
+        gsap.killTweensOf(savingsArea);
+        gsap.fromTo(
+          savingsArea,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.65, delay: 0.18, ease: 'power2.out' }
+        );
+      }
+
+      const dots = [dotBefore, dotAfter].filter(Boolean);
+      if (dots.length) {
+        gsap.killTweensOf(dots);
+        gsap.fromTo(
+          dots,
+          { opacity: 0, scale: 0.35, transformOrigin: 'center center' },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.42,
+            stagger: 0.1,
+            delay: 0.32,
+            ease: 'back.out(2)',
+          }
+        );
+      }
+    };
+
+    const animatePanelTiles = () => {
+      if (!canAnimate || !panelsVisual) return;
+      const tiles = panelsVisual.querySelectorAll('.eco-pv-tile, .eco-pv-more');
+      if (!tiles.length) return;
+      gsap.killTweensOf(tiles);
+      gsap.fromTo(
+        tiles,
+        { opacity: 0, y: 6, scale: 0.88 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.26,
+          stagger: 0.018,
+          ease: 'power2.out',
+        }
+      );
+    };
+
+    const renderPanelTiles = (totalPanels, animate = false) => {
       if (!panelsVisual || totalPanels === state.lastRenderedTiles) return;
       state.lastRenderedTiles = totalPanels;
 
@@ -1307,27 +1458,95 @@
         frag.appendChild(badge);
       }
       panelsVisual.replaceChildren(frag);
+      if (animate) animatePanelTiles();
     };
 
-    const animateSavings = (targetValue) => {
-      if (!totalSavingsEl) return;
-      if (prefersReducedMotion || typeof window.gsap === 'undefined') {
-        state.displayedSavings = targetValue;
-        totalSavingsEl.textContent = formatBRL(targetValue);
+    const applyNumericDisplay = () => {
+      if (totalSavingsEl) totalSavingsEl.textContent = formatBRL(Math.round(animNums.savings));
+      if (outMonthly) outMonthly.textContent = formatBRL(Math.round(animNums.monthly));
+      if (outKwp) outKwp.textContent = `${formatDec(animNums.kwp)} kWp`;
+      if (outGen) outGen.textContent = `${Math.round(animNums.gen).toLocaleString('pt-BR')} kWh`;
+      const roundedPct = Math.round(animNums.reduction);
+      if (ringPctEl) ringPctEl.textContent = `${roundedPct}%`;
+      if (reductionBadge) reductionBadge.textContent = `−${roundedPct}% na conta`;
+    };
+
+    const animateMetrics = (res, duration = 0.42) => {
+      const targetOffset = RING_CIRCUMFERENCE * (1 - Math.max(0, Math.min(100, res.reductionPct)) / 100);
+
+      if (!canAnimate) {
+        animNums.savings = res.projectedSavings;
+        animNums.monthly = res.monthlySavings;
+        animNums.kwp = res.kwp;
+        animNums.gen = res.monthlyGen;
+        animNums.reduction = res.reductionPct;
+        applyNumericDisplay();
+        if (ringProgress) ringProgress.style.strokeDashoffset = String(targetOffset);
+        if (barBeforeFill) barBeforeFill.style.transform = 'scaleX(1)';
+        if (barAfterFill) barAfterFill.style.width = `${res.afterPct}%`;
         return;
       }
-      gsap.killTweensOf(state);
-      gsap.to(state, {
-        displayedSavings: targetValue,
-        duration: 0.35,
+
+      gsap.killTweensOf(animNums);
+      gsap.to(animNums, {
+        savings: res.projectedSavings,
+        monthly: res.monthlySavings,
+        kwp: res.kwp,
+        gen: res.monthlyGen,
+        reduction: res.reductionPct,
+        duration,
         ease: 'power2.out',
-        onUpdate: () => {
-          totalSavingsEl.textContent = formatBRL(Math.round(state.displayedSavings));
-        },
+        onUpdate: applyNumericDisplay,
       });
+
+      if (ringProgress) {
+        gsap.killTweensOf(ringProgress);
+        gsap.to(ringProgress, {
+          strokeDashoffset: targetOffset,
+          duration: Math.max(duration, 0.55),
+          ease: 'power3.out',
+        });
+      }
+
+      if (barAfterFill) {
+        gsap.killTweensOf(barAfterFill);
+        gsap.to(barAfterFill, {
+          width: `${res.afterPct}%`,
+          duration: Math.max(duration, 0.45),
+          ease: 'power2.out',
+        });
+      }
     };
 
-    const update = () => {
+    const playEntranceAnimation = () => {
+      if (!canAnimate) return;
+      hasEntered = true;
+
+      animNums.savings = 0;
+      animNums.monthly = 0;
+      animNums.kwp = 0;
+      animNums.gen = 0;
+      animNums.reduction = 0;
+      applyNumericDisplay();
+
+      if (ringProgress) gsap.set(ringProgress, { strokeDashoffset: RING_CIRCUMFERENCE });
+      if (barBeforeFill) {
+        gsap.fromTo(
+          barBeforeFill,
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.65, ease: 'power2.out' }
+        );
+      }
+      if (barAfterFill) gsap.set(barAfterFill, { width: '0%' });
+
+      animateMetrics(state.result, 0.9);
+      animateChartReveal();
+      animatePanelTiles();
+      playShimmerSweep();
+    };
+
+    const update = (options = {}) => {
+      const { fromInteraction = false, redrawChart = false, sweep = false } = options;
       const bill = state.bill;
       const minVal = Number(billRange.min) || BILL_MIN;
       const maxVal = Number(billRange.max) || BILL_MAX;
@@ -1347,6 +1566,7 @@
       const residualBill = Math.max(minFee, bill - monthlySavings);
       const reductionPct = Math.round((monthlySavings / bill) * 100);
       const projectedSavings = monthlySavings * 12 * state.years;
+      const afterPct = Math.max(6, Math.min(35, Math.round((residualBill / bill) * 100)));
 
       state.result = {
         panels,
@@ -1356,6 +1576,7 @@
         residualBill,
         reductionPct,
         projectedSavings,
+        afterPct,
       };
 
       if (billDisplay) billDisplay.textContent = formatBRL(bill);
@@ -1363,24 +1584,37 @@
         horizonLabel.textContent =
           state.years === 1 ? 'Economia estimada em 1 ano' : `Economia estimada em ${state.years} anos`;
       }
-      if (reductionBadge) reductionBadge.textContent = `−${reductionPct}% na conta`;
       if (barBeforeVal) barBeforeVal.textContent = `${formatBRL(bill)}/mês`;
       if (barAfterVal) barAfterVal.textContent = `~${formatBRL(residualBill)}/mês`;
-      if (barAfterFill) {
-        const afterPct = Math.max(6, Math.min(35, Math.round((residualBill / bill) * 100)));
-        barAfterFill.style.width = `${afterPct}%`;
-      }
       if (panelCountLabel) panelCountLabel.textContent = `${panels} placas`;
-      if (outKwp) outKwp.textContent = `${formatDec(kwp)} kWp`;
-      if (outGen) outGen.textContent = `${monthlyGen.toLocaleString('pt-BR')} kWh`;
-      if (outMonthly) outMonthly.textContent = formatBRL(monthlySavings);
 
       presetBtns.forEach((btn) => {
         btn.classList.toggle('is-active', Number(btn.getAttribute('data-eco-preset')) === bill);
       });
 
-      renderPanelTiles(panels);
-      animateSavings(projectedSavings);
+      updateChartGeometry(reductionPct, state.years);
+
+      if (fromInteraction && !hasEntered) {
+        renderPanelTiles(panels, false);
+        playEntranceAnimation();
+        return;
+      }
+
+      renderPanelTiles(panels, hasEntered);
+
+      if (hasEntered) {
+        animateMetrics(state.result, 0.42);
+        if (redrawChart) animateChartReveal();
+        if (sweep) playShimmerSweep();
+      } else {
+        animNums.savings = projectedSavings;
+        animNums.monthly = monthlySavings;
+        animNums.kwp = kwp;
+        animNums.gen = monthlyGen;
+        animNums.reduction = reductionPct;
+        applyNumericDisplay();
+        if (barAfterFill) barAfterFill.style.width = `${afterPct}%`;
+      }
     };
 
     const clampBill = (val) => {
@@ -1391,20 +1625,20 @@
 
     billRange.addEventListener('input', (e) => {
       state.bill = clampBill(e.target.value);
-      update();
+      update({ fromInteraction: true });
     });
 
     if (minusBtn) {
       minusBtn.addEventListener('click', () => {
         state.bill = clampBill(state.bill - 100);
-        update();
+        update({ fromInteraction: true });
       });
     }
 
     if (plusBtn) {
       plusBtn.addEventListener('click', () => {
         state.bill = clampBill(state.bill + 100);
-        update();
+        update({ fromInteraction: true });
       });
     }
 
@@ -1413,7 +1647,7 @@
         const val = Number(btn.getAttribute('data-eco-preset'));
         if (Number.isFinite(val)) {
           state.bill = clampBill(val);
-          update();
+          update({ fromInteraction: true, sweep: true });
         }
       });
     });
@@ -1428,7 +1662,7 @@
           b.classList.toggle('is-selected', active);
           b.setAttribute('aria-pressed', String(active));
         });
-        update();
+        update({ fromInteraction: true, sweep: true });
       });
     });
 
@@ -1442,7 +1676,7 @@
           b.classList.toggle('is-selected', active);
           b.setAttribute('aria-pressed', String(active));
         });
-        update();
+        update({ fromInteraction: true, sweep: true });
       });
     });
 
@@ -1456,7 +1690,7 @@
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-selected', String(active));
         });
-        update();
+        update({ fromInteraction: true, redrawChart: true, sweep: true });
       });
     });
 
@@ -1485,8 +1719,28 @@
       window.open(safeUrl, '_blank', 'noopener,noreferrer');
     });
 
-    state.displayedSavings = 8460;
+    if (canAnimate && barBeforeFill) {
+      gsap.set(barBeforeFill, { scaleX: 0 });
+    }
+
     update();
+
+    if (canAnimate && ecoSection && 'IntersectionObserver' in window) {
+      const ecoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !hasEntered) {
+              playEntranceAnimation();
+              ecoObserver.disconnect();
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      ecoObserver.observe(ecoSection);
+    } else if (canAnimate && !hasEntered) {
+      playEntranceAnimation();
+    }
   }
 
   /* ========================================================================

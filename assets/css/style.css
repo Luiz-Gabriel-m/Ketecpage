@@ -398,6 +398,20 @@ body.preloading {
 /* ==========================================================================
    INTERACTIVE ECONOMIA SIMULATOR (CLEAN EDITORIAL)
    ========================================================================== */
+.eco-card-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(249, 115, 22, 0.12) 48%,
+    rgba(56, 189, 248, 0.08) 56%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  opacity: 0;
+}
+
 .eco-horizon-btn {
   padding: 0.42rem 0.78rem;
   border-radius: 0.55rem;

@@ -1744,11 +1744,58 @@
   }
 
   /* ========================================================================
+     HERO BACKGROUND VIDEO AUTOPLAY & VIEWPORT GUARD
+     ======================================================================== */
+  function initHeroBackgroundVideo() {
+    const heroSection = document.getElementById('hero');
+    const video = document.getElementById('hero-bg-video');
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+
+    if (prefersReducedMotion) {
+      video.pause();
+      return;
+    }
+
+    const safePlay = () => {
+      const p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          // Poster fallback remains visible if browser blocks autoplay
+        });
+      }
+    };
+
+    safePlay();
+
+    if (heroSection && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              safePlay();
+            } else if (!video.paused) {
+              video.pause();
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(heroSection);
+    }
+  }
+
+  /* ========================================================================
      BOOTSTRAP
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
     initLogoFallback();
     initNavigation();
+    initHeroBackgroundVideo();
     initHeroSolarCanvas();
     initSceneParticlesCanvas();
     initHouseTransformation();

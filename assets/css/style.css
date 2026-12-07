@@ -43,6 +43,23 @@ body.preloading {
 }
 
 /* ==========================================================================
+   HERO BACKGROUND VIDEO & EDITORIAL SCRIM
+   ========================================================================== */
+.hero-bg-video {
+  opacity: 0.84;
+  transform: scale(1.015);
+  filter: saturate(1.06) contrast(1.04);
+  transition: opacity 0.6s ease;
+  will-change: opacity;
+}
+
+.hero-video-scrim {
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 44%, rgba(9, 9, 11, 0.42) 0%, rgba(9, 9, 11, 0.22) 55%, rgba(9, 9, 11, 0.72) 100%),
+    linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.16) 28%, rgba(9, 9, 11, 0.18) 70%, #09090b 100%);
+}
+
+/* ==========================================================================
    HEADER SCROLL STATE
    ========================================================================== */
 #site-header.is-scrolled {

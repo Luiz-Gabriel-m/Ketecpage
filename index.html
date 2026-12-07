@@ -50,7 +50,7 @@
   </script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=5" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=6" />
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-solar/25 selection:text-white preloading">
 
@@ -852,147 +852,277 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 5.1 LIMPEZA DE CAIXA D'ÁGUA (PASSO A PASSO VISUAL)                    -->
+    <!-- 5.1 LIMPEZA DE CAIXA D'ÁGUA (SCROLLYTELLING GSAP PASSO A PASSO)       -->
     <!-- ===================================================================== -->
-    <section id="caixa-dagua" class="py-24 sm:py-32 border-t border-white/[0.08]">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <!-- Intro + Why Clean Periodically -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          <div class="lg:col-span-6 reveal-up">
-            <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-cyanvolt">
-              Higienização hidráulica
-            </p>
-            <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight text-white">
-              Limpeza de caixa d'água feita com critério técnico.
-            </h2>
-            <p class="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
-              A água que abastece chuveiros, torneiras e cozinha passa pelo reservatório todos os dias. A higienização periódica — recomendada a cada 6 meses — evita contaminações silenciosas e conserva toda a parte hidráulica.
-            </p>
-          </div>
+    <section id="caixa-dagua" class="relative border-t border-white/[0.08] bg-obsidian">
+      <!-- Sticky GSAP Scroll Animation Track -->
+      <div id="water-scroll-track" class="relative">
+        <div id="water-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
+          <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
+            <!-- Header + Progress -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-cyanvolt">
+                  Limpeza de caixa d'água &middot; Role a página
+                </p>
+                <h2 class="mt-1 font-display font-bold text-xl sm:text-2xl lg:text-3xl tracking-tight text-white">
+                  Do reservatório contaminado à água cristalina.
+                </h2>
+              </div>
 
-          <div class="lg:col-span-6 reveal-up rounded-2xl bg-surface border border-white/[0.08] p-6 sm:p-7">
-            <div class="flex items-center justify-between gap-3">
-              <p class="text-xs font-display font-semibold uppercase tracking-[0.14em] text-cyanvolt">
-                Por que fazer a limpeza periódica?
-              </p>
-              <span class="px-2.5 py-1 rounded-full bg-cyanvolt/10 border border-cyanvolt/25 text-[11px] font-medium text-cyanvolt whitespace-nowrap">
-                A cada 6 meses
-              </span>
+              <div class="flex items-center gap-3 self-start sm:self-auto">
+                <div class="w-24 sm:w-32 h-[3px] bg-white/10 rounded-full overflow-hidden">
+                  <div id="water-progress-fill" class="h-full w-0 bg-cyanvolt"></div>
+                </div>
+                <span id="water-progress-pct" class="text-xs font-semibold text-cyanvolt tabular-nums w-9 text-right">0%</span>
+              </div>
             </div>
-            <ul class="mt-4 space-y-3 text-sm text-zinc-300">
-              <li class="flex items-start gap-3">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyanvolt shrink-0" aria-hidden="true"></span>
-                <span><strong class="text-white font-medium">Acúmulo de lodo e sedimentos:</strong> partículas finas trazidas pela rede se depositam no fundo e formam camadas de sujeira.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyanvolt shrink-0" aria-hidden="true"></span>
-                <span><strong class="text-white font-medium">Microrganismos e biofilme:</strong> sem limpeza regular, paredes úmidas favorecem bactérias, fungos e odor na água.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyanvolt shrink-0" aria-hidden="true"></span>
-                <span><strong class="text-white font-medium">Qualidade da água em risco:</strong> mesmo quando parece limpa na torneira, a água pode carregar resíduos invisíveis.</span>
-              </li>
-            </ul>
+
+            <!-- 4 Scroll-Synced Stage Pills -->
+            <div class="grid grid-cols-4 gap-2 sm:gap-3" role="tablist" aria-label="Etapas da limpeza de caixa d'água">
+              <button type="button" class="stage-card-btn water-pill is-active" data-water-target="0" aria-selected="true">
+                <span class="stage-card-num">01</span>
+                <span class="stage-card-title">Caixa suja</span>
+              </button>
+              <button type="button" class="stage-card-btn water-pill" data-water-target="1" aria-selected="false">
+                <span class="stage-card-num">02</span>
+                <span class="stage-card-title">Esvaziamento</span>
+              </button>
+              <button type="button" class="stage-card-btn water-pill" data-water-target="2" aria-selected="false">
+                <span class="stage-card-num">03</span>
+                <span class="stage-card-title">Escovação</span>
+              </button>
+              <button type="button" class="stage-card-btn water-pill" data-water-target="3" aria-selected="false">
+                <span class="stage-card-num">04</span>
+                <span class="stage-card-title">Água limpa</span>
+              </button>
+            </div>
+
+            <!-- Cutaway Water Tank SVG Stage -->
+            <div id="water-scene-frame" class="relative mx-auto rounded-2xl bg-surface border border-white/[0.08] overflow-hidden">
+              <svg id="water-svg" class="w-full h-full block" viewBox="0 0 960 520" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animação passo a passo da limpeza de caixa d'água: reservatório sujo com lodo e odor, esvaziamento controlado, escovação e higienização, enxágue com água limpa e vedação segura">
+                <defs>
+                  <linearGradient id="water-bg-grad" x1="480" y1="0" x2="480" y2="520" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0A0D14" />
+                    <stop offset="100%" stop-color="#111622" />
+                  </linearGradient>
+                  <linearGradient id="tank-outer-grad" x1="230" y1="160" x2="730" y2="445" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1E3A5F" />
+                    <stop offset="50%" stop-color="#162E4D" />
+                    <stop offset="100%" stop-color="#0F2138" />
+                  </linearGradient>
+                  <linearGradient id="tank-inner-clean" x1="480" y1="175" x2="480" y2="440" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1A3556" />
+                    <stop offset="100%" stop-color="#11243C" />
+                  </linearGradient>
+                  <linearGradient id="dirty-water-grad" x1="480" y1="225" x2="480" y2="438" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#657A2E" stop-opacity="0.88" />
+                    <stop offset="55%" stop-color="#485722" stop-opacity="0.94" />
+                    <stop offset="100%" stop-color="#2D3615" stop-opacity="0.98" />
+                  </linearGradient>
+                  <linearGradient id="clean-water-grad" x1="480" y1="225" x2="480" y2="438" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.72" />
+                    <stop offset="50%" stop-color="#0EA5E9" stop-opacity="0.82" />
+                    <stop offset="100%" stop-color="#0369A1" stop-opacity="0.92" />
+                  </linearGradient>
+                  <clipPath id="tank-interior-clip">
+                    <polygon points="278,180 682,180 658,438 302,438" />
+                  </clipPath>
+                </defs>
+
+                <!-- Background & Slab Base -->
+                <rect width="960" height="520" fill="url(#water-bg-grad)" />
+                <rect x="0" y="446" width="960" height="74" fill="#0B0E14" />
+                <line x1="0" y1="446" x2="960" y2="446" stroke="#1F2633" stroke-width="2" />
+                <!-- Concrete Support Pedestal -->
+                <rect x="266" y="440" width="428" height="16" rx="3" fill="#1E2430" stroke="#334155" stroke-width="1.2" />
+
+                <!-- Inlet Pipe (Left) & Valve -->
+                <g id="water-inlet-pipe">
+                  <path d="M70 198 H292" stroke="#334155" stroke-width="14" stroke-linecap="round" />
+                  <path d="M70 198 H292" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+                  <rect x="148" y="182" width="32" height="32" rx="5" fill="#111318" stroke="#64748B" stroke-width="2" />
+                  <g id="water-valve-handle">
+                    <rect x="144" y="166" width="40" height="8" rx="4" fill="#38BDF8" />
+                    <circle cx="164" cy="198" r="5" fill="#E2E8F0" />
+                  </g>
+                  <text x="164" y="236" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="11" font-weight="600">REGISTRO</text>
+                </g>
+
+                <!-- Drain Outlet Pipe (Bottom Right) -->
+                <g id="water-drain-pipe">
+                  <path d="M656 426 H842 V480" stroke="#334155" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  <path d="M656 426 H842 V480" stroke="#1E293B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  <path id="dirty-drain-flow" class="water-drain-pulse" d="M664 426 H842 V480" stroke="#7A8F36" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round" fill="none" opacity="0" />
+                  <path id="rinse-drain-flow" class="water-drain-pulse" d="M664 426 H842 V480" stroke="#7DD3FC" stroke-width="5" stroke-dasharray="12 12" stroke-linecap="round" fill="none" opacity="0" />
+                  <text x="772" y="408" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="11" font-weight="600">DRENO</text>
+                </g>
+
+                <!-- Cutaway Tank Outer Rim & Interior Wall -->
+                <g id="tank-shell">
+                  <polygon points="246,166 714,166 682,442 278,442" fill="url(#tank-outer-grad)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2" />
+                  <line x1="254" y1="242" x2="282" y2="242" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round" />
+                  <line x1="262" y1="330" x2="290" y2="330" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round" />
+                  <line x1="678" y1="242" x2="706" y2="242" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round" />
+                  <line x1="670" y1="330" x2="698" y2="330" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round" />
+                  <polygon points="278,180 682,180 658,438 302,438" fill="url(#tank-inner-clean)" stroke="#0B1320" stroke-width="3" />
+                </g>
+
+                <!-- ================= INTERIOR CONTENTS (CLIPPED TO TANK) ================= -->
+                <g clip-path="url(#tank-interior-clip)">
+                  <!-- Wall Biofilm & Algae Stains (Stage 1 -> dissolves in Stage 3) -->
+                  <g id="tank-biofilm">
+                    <path d="M278 215 Q306 238 294 275 T312 348 T302 438 H278 Z" fill="#546624" opacity="0.82" />
+                    <path d="M682 215 Q654 242 666 286 T646 362 T658 438 H682 Z" fill="#4B5B20" opacity="0.82" />
+                    <rect x="276" y="232" width="408" height="16" fill="#4E5E22" opacity="0.72" />
+                    <ellipse cx="385" cy="312" rx="34" ry="20" fill="#3E4B1B" opacity="0.6" />
+                    <ellipse cx="565" cy="296" rx="42" ry="24" fill="#3B471A" opacity="0.58" />
+                    <ellipse cx="478" cy="368" rx="54" ry="22" fill="#354016" opacity="0.62" />
+                  </g>
+
+                  <!-- STAGE 1/2: Murky Greenish-Brown Stagnant Water (Drains down in Stage 2) -->
+                  <g id="dirty-water-body">
+                    <rect x="274" y="238" width="412" height="205" fill="url(#dirty-water-grad)" />
+                    <path d="M274 238 Q350 230 430 238 T590 238 T686 238 V250 H274 Z" fill="#7D943B" opacity="0.5" />
+                    <g id="tank-microbes" opacity="0.9">
+                      <circle cx="352" cy="285" r="4.5" fill="#A3E635" opacity="0.65" />
+                      <circle cx="445" cy="322" r="3.5" fill="#BEF264" opacity="0.55" />
+                      <circle cx="534" cy="276" r="5" fill="#84CC16" opacity="0.6" />
+                      <circle cx="602" cy="336" r="4" fill="#A3E635" opacity="0.55" />
+                      <circle cx="412" cy="378" r="4.2" fill="#65A30D" opacity="0.65" />
+                      <circle cx="564" cy="382" r="3.8" fill="#84CC16" opacity="0.6" />
+                      <ellipse cx="486" cy="260" rx="10" ry="3.5" fill="#3F4D1B" opacity="0.75" />
+                      <ellipse cx="380" cy="348" rx="9" ry="3" fill="#3F4D1B" opacity="0.7" />
+                    </g>
+                  </g>
+
+                  <!-- Thick Bottom Sludge & Sediment Mound (Exposed in Stage 2, scrubbed away in Stage 3) -->
+                  <g id="tank-sludge">
+                    <path d="M296 438 L296 410 Q360 395 432 406 T564 398 T664 412 L664 438 Z" fill="#3A2E1B" />
+                    <path d="M300 438 L300 420 Q395 408 482 418 T660 416 L660 438 Z" fill="#2A2012" />
+                    <circle cx="345" cy="422" r="3" fill="#5C492C" />
+                    <circle cx="415" cy="426" r="3.5" fill="#4E3E24" />
+                    <circle cx="512" cy="420" r="3" fill="#5C492C" />
+                    <circle cx="608" cy="425" r="3.2" fill="#4E3E24" />
+                  </g>
+
+                  <!-- STAGE 3: Disinfecting Sanitizing Foam Bubbles -->
+                  <g id="scrub-bubbles" opacity="0">
+                    <circle cx="355" cy="395" r="10" fill="#E0F2FE" fill-opacity="0.35" stroke="#7DD3FC" stroke-width="1.4" />
+                    <circle cx="388" cy="375" r="7" fill="#E0F2FE" fill-opacity="0.4" stroke="#7DD3FC" stroke-width="1.2" />
+                    <circle cx="442" cy="402" r="12" fill="#E0F2FE" fill-opacity="0.32" stroke="#38BDF8" stroke-width="1.4" />
+                    <circle cx="496" cy="366" r="8" fill="#E0F2FE" fill-opacity="0.38" stroke="#7DD3FC" stroke-width="1.2" />
+                    <circle cx="548" cy="396" r="11" fill="#E0F2FE" fill-opacity="0.35" stroke="#38BDF8" stroke-width="1.4" />
+                    <circle cx="595" cy="372" r="7" fill="#E0F2FE" fill-opacity="0.4" stroke="#7DD3FC" stroke-width="1.2" />
+                    <circle cx="472" cy="328" r="6" fill="#E0F2FE" fill-opacity="0.35" stroke="#7DD3FC" stroke-width="1.2" />
+                    <circle cx="520" cy="312" r="5" fill="#E0F2FE" fill-opacity="0.35" stroke="#7DD3FC" stroke-width="1.2" />
+                  </g>
+
+                  <!-- STAGE 4: Clean Inlet Pouring Stream -->
+                  <path id="water-inlet-stream" class="water-drain-pulse" d="M312 204 V438" stroke="#7DD3FC" stroke-width="7" stroke-dasharray="16 10" stroke-linecap="round" opacity="0" />
+
+                  <!-- STAGE 4: Pure Crystal-Clear Blue Water (Fills up cleanly!) -->
+                  <g id="clean-water-body">
+                    <rect x="274" y="232" width="412" height="210" fill="url(#clean-water-grad)" />
+                    <path d="M274 232 Q355 224 440 232 T610 232 T686 232 V242 H274 Z" fill="#BAE6FD" opacity="0.62" />
+                    <line x1="305" y1="268" x2="410" y2="268" stroke="#E0F2FE" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round" />
+                    <line x1="515" y1="296" x2="625" y2="296" stroke="#E0F2FE" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round" />
+                  </g>
+
+                  <!-- STAGE 4: Purity Sparkle Stars -->
+                  <g id="clean-sparkles" opacity="0">
+                    <path d="M368 272 L372 282 L382 286 L372 290 L368 300 L364 290 L354 286 L364 282 Z" fill="#E0F2FE" />
+                    <path d="M582 260 L585 268 L593 271 L585 274 L582 282 L579 274 L571 271 L579 268 Z" fill="#BAE6FD" />
+                    <path d="M476 340 L479 348 L487 351 L479 354 L476 362 L473 354 L465 351 L473 348 Z" fill="#E0F2FE" />
+                  </g>
+
+                  <!-- Float Ball Valve (Boia) inside Tank -->
+                  <g id="water-float-ball">
+                    <line x1="292" y1="198" x2="348" y2="222" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" />
+                    <circle cx="354" cy="225" r="11" fill="#F97316" stroke="#09090B" stroke-width="1.5" />
+                  </g>
+                </g>
+
+                <!-- STAGE 3: Telescopic Scrubbing Brush (Sweeps inside open tank) -->
+                <g id="water-brush-group" opacity="0">
+                  <line x1="480" y1="95" x2="480" y2="380" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round" />
+                  <rect x="444" y="378" width="72" height="16" rx="4" fill="#38BDF8" stroke="#0B1320" stroke-width="1.5" />
+                  <g stroke="#E0F2FE" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="452" y1="394" x2="450" y2="408" />
+                    <line x1="464" y1="394" x2="463" y2="408" />
+                    <line x1="476" y1="394" x2="476" y2="408" />
+                    <line x1="488" y1="394" x2="489" y2="408" />
+                    <line x1="500" y1="394" x2="502" y2="408" />
+                    <line x1="508" y1="394" x2="511" y2="408" />
+                  </g>
+                </g>
+
+                <!-- STAGE 1: Animated Stink Odor Waves & Flies ("Caixa Fedorenta") -->
+                <g id="tank-stink-group">
+                  <path class="stink-wave" d="M368 152 C354 128 384 106 368 80 C358 64 374 52 378 44" stroke="#A3E635" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.72" />
+                  <path class="stink-wave stink-wave-delay" d="M482 146 C468 118 498 94 480 66 C470 50 486 38 490 30" stroke="#84CC16" stroke-width="3.4" stroke-linecap="round" fill="none" opacity="0.82" />
+                  <path class="stink-wave" d="M594 152 C580 128 608 106 592 80 C582 64 598 52 602 44" stroke="#A3E635" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.72" />
+                  <g class="stink-fly">
+                    <circle cx="426" cy="96" r="2.6" fill="#D9F99D" />
+                    <ellipse cx="423" cy="93" rx="4" ry="1.8" fill="#E2E8F0" opacity="0.55" />
+                  </g>
+                  <g class="stink-fly stink-fly-delay">
+                    <circle cx="548" cy="84" r="2.6" fill="#D9F99D" />
+                    <ellipse cx="551" cy="81" rx="4" ry="1.8" fill="#E2E8F0" opacity="0.55" />
+                  </g>
+                </g>
+
+                <!-- Tank Lid (Crooked in Stage 1 -> Lifted in Stage 2/3 -> Sealed Tight in Stage 4) -->
+                <g id="water-lid">
+                  <path d="M234 168 L256 146 H704 L726 168 Z" fill="#1E3A5F" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="2" />
+                  <rect x="230" y="164" width="500" height="12" rx="4" fill="#152C49" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.5" />
+                  <rect x="442" y="138" width="76" height="10" rx="4" fill="#254B7A" />
+                </g>
+
+                <!-- STAGE 4: Sealed Security Check Badge -->
+                <g id="water-seal-badge" opacity="0">
+                  <rect x="394" y="80" width="172" height="36" rx="18" fill="#0B1320" stroke="#38BDF8" stroke-width="1.6" />
+                  <circle cx="416" cy="98" r="9" fill="#38BDF8" />
+                  <path d="M412 98 L415 101 L421 94" stroke="#09090B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="492" y="102" text-anchor="middle" fill="#E0F2FE" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">VEDAÇÃO SEGURA</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Discreet Active Stage Caption -->
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 pt-1">
+              <div class="flex items-baseline gap-2.5">
+                <span id="water-step-code" class="text-xs font-semibold tracking-[0.14em] uppercase text-cyanvolt shrink-0">Etapa 01</span>
+                <h3 id="water-step-title" class="font-display font-semibold text-sm sm:text-base text-white">Reservatório sujo e com odor</h3>
+              </div>
+              <p id="water-step-desc" class="text-xs sm:text-sm text-zinc-400 sm:text-right max-w-xl">
+                Acúmulo de lodo, sedimentos, biofilme nas paredes e tampa mal vedada comprometem a qualidade da água.
+              </p>
+            </div>
           </div>
         </div>
+      </div>
 
-        <!-- 4-Step Visual Process -->
-        <div class="relative mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          <div class="hidden lg:block absolute top-11 left-[12%] right-[12%] h-px bg-gradient-to-r from-cyanvolt/30 via-white/[0.12] to-cyanvolt/30 pointer-events-none" aria-hidden="true"></div>
-
-          <!-- Etapa 01 -->
-          <article class="water-step-card reveal-up relative rounded-2xl bg-surface border border-white/[0.08] p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-5">
-                <span class="water-step-badge relative z-10 w-10 h-10 rounded-xl bg-obsidian border border-cyanvolt/40 text-cyanvolt inline-flex items-center justify-center" aria-hidden="true">
-                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17.5c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 2-.5 2.5-1" />
-                  </svg>
-                </span>
-                <span class="text-[11px] font-display font-semibold tracking-[0.14em] uppercase text-cyanvolt">Etapa 01</span>
-              </div>
-              <h3 class="font-display font-semibold text-base text-white">Esvaziamento controlado</h3>
-              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                Fechamento do registro de entrada e escoamento planejado para evitar desperdício e expor todo o interior do reservatório.
-              </p>
-            </div>
-          </article>
-
-          <!-- Etapa 02 -->
-          <article class="water-step-card reveal-up relative rounded-2xl bg-surface border border-white/[0.08] p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-5">
-                <span class="water-step-badge relative z-10 w-10 h-10 rounded-xl bg-obsidian border border-cyanvolt/40 text-cyanvolt inline-flex items-center justify-center" aria-hidden="true">
-                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
-                  </svg>
-                </span>
-                <span class="text-[11px] font-display font-semibold tracking-[0.14em] uppercase text-cyanvolt">Etapa 02</span>
-              </div>
-              <h3 class="font-display font-semibold text-base text-white">Escovação e higienização</h3>
-              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                Escovação cuidadosa das paredes e do fundo sem danificar o material, seguida de desinfecção técnica na dosagem correta.
-              </p>
-            </div>
-          </article>
-
-          <!-- Etapa 03 -->
-          <article class="water-step-card reveal-up relative rounded-2xl bg-surface border border-white/[0.08] p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-5">
-                <span class="water-step-badge relative z-10 w-10 h-10 rounded-xl bg-obsidian border border-cyanvolt/40 text-cyanvolt inline-flex items-center justify-center" aria-hidden="true">
-                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.75C12 2.75 6 9.5 6 14a6 6 0 1012 0c0-4.5-6-11.25-6-11.25z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 14.5a2.5 2.5 0 002.5 2.5" />
-                  </svg>
-                </span>
-                <span class="text-[11px] font-display font-semibold tracking-[0.14em] uppercase text-cyanvolt">Etapa 03</span>
-              </div>
-              <h3 class="font-display font-semibold text-base text-white">Enxágue completo</h3>
-              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                Retirada total dos sedimentos soltos e do excesso de solução higienizadora até a renovação limpa da água no reservatório.
-              </p>
-            </div>
-          </article>
-
-          <!-- Etapa 04 -->
-          <article class="water-step-card reveal-up relative rounded-2xl bg-surface border border-white/[0.08] p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-5">
-                <span class="water-step-badge relative z-10 w-10 h-10 rounded-xl bg-obsidian border border-cyanvolt/40 text-cyanvolt inline-flex items-center justify-center" aria-hidden="true">
-                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-                  </svg>
-                </span>
-                <span class="text-[11px] font-display font-semibold tracking-[0.14em] uppercase text-cyanvolt">Etapa 04</span>
-              </div>
-              <h3 class="font-display font-semibold text-base text-white">Fechamento seguro</h3>
-              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                Inspeção da boia, conferência das conexões e travamento vedado da tampa contra entrada de poeira, insetos e luz solar.
-              </p>
-            </div>
-          </article>
-        </div>
-
-        <!-- Benefits + Direct CTA -->
-        <div class="mt-6 reveal-up rounded-2xl bg-surface border border-white/[0.08] p-6 sm:p-7">
+      <!-- Compact Benefits + Direct CTA Strip right below the sticky animation -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pb-20 sm:pb-24">
+        <div class="rounded-2xl bg-surface border border-white/[0.08] p-6 sm:p-7">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-white/[0.08]">
             <div>
               <p class="text-xs font-display font-semibold uppercase tracking-[0.14em] text-cyanvolt">Saúde da família</p>
               <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                Água mais segura para o banho, higiene pessoal e preparo de alimentos no dia a dia.
+                Água limpa e segura para banho, higiene e cozinha — recomendação técnica a cada 6 meses.
               </p>
             </div>
             <div>
               <p class="text-xs font-display font-semibold uppercase tracking-[0.14em] text-cyanvolt">Proteção hidráulica</p>
               <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                Reduz o acúmulo de sujeira que entope chuveiros, misturadores, registros e tubulações.
+                Evita que sedimentos entupam chuveiros, registros, válvulas e tubulações do imóvel.
               </p>
             </div>
             <div>
-              <p class="text-xs font-display font-semibold uppercase tracking-[0.14em] text-cyanvolt">Conservação do sistema</p>
+              <p class="text-xs font-display font-semibold uppercase tracking-[0.14em] text-cyanvolt">Conservação completa</p>
               <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                Permite identificar precocemente vazamentos, trincas na tampa ou desgaste na boia.
+                Inspeção da boia, conexões e vedação da tampa contra insetos, poeira e luz solar.
               </p>
             </div>
           </div>
@@ -1016,246 +1146,180 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 5.15 COMO FUNCIONA A ENERGIA SOLAR (ON-GRID, OFF-GRID E HÍBRIDO)      -->
+    <!-- 5.15 COMO FUNCIONA A ENERGIA SOLAR (SCROLLYTELLING GSAP 3 MODELOS)    -->
     <!-- ===================================================================== -->
-    <section id="sistemas-solares" class="py-24 sm:py-32 border-t border-white/[0.08]">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <!-- Header + Mode Switcher -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 reveal-up">
-          <div class="max-w-2xl">
-            <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-solar">
-              Sistemas fotovoltaicos
-            </p>
-            <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight text-white">
-              Como funciona a energia solar: On-Grid, Off-Grid e Híbrido.
-            </h2>
-            <p class="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
-              As placas captam a luz do sol e o inversor transforma essa energia para o uso no imóvel. O que muda entre os três modelos é como a energia é compensada ou armazenada.
-            </p>
-          </div>
+    <section id="sistemas-solares" class="relative border-t border-white/[0.08] bg-obsidian">
+      <div id="solar-scroll-track" class="relative">
+        <div id="solar-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
+          <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
+            <!-- Header + Mode Progress -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-solar">
+                  Sistemas fotovoltaicos &middot; Role a página
+                </p>
+                <h2 class="mt-1 font-display font-bold text-xl sm:text-2xl lg:text-3xl tracking-tight text-white">
+                  Como funciona: On-Grid, Off-Grid e Híbrido.
+                </h2>
+              </div>
 
-          <div
-            class="inline-flex items-center p-1 rounded-xl bg-surface border border-white/[0.08] self-start md:self-auto shrink-0"
-            role="tablist"
-            aria-label="Selecionar modelo de sistema solar"
-          >
-            <button type="button" class="solar-mode-btn is-active" data-solar-mode="ongrid" role="tab" aria-selected="true">
-              On-Grid
-            </button>
-            <button type="button" class="solar-mode-btn" data-solar-mode="offgrid" role="tab" aria-selected="false">
-              Off-Grid
-            </button>
-            <button type="button" class="solar-mode-btn" data-solar-mode="hibrido" role="tab" aria-selected="false">
-              Híbrido
-            </button>
+              <div class="flex items-center gap-3 self-start sm:self-auto">
+                <div class="w-24 sm:w-32 h-[3px] bg-white/10 rounded-full overflow-hidden">
+                  <div id="solar-progress-fill" class="h-full w-0 bg-solar"></div>
+                </div>
+                <span id="solar-progress-pct" class="text-xs font-semibold text-solar tabular-nums w-9 text-right">0%</span>
+              </div>
+            </div>
+
+            <!-- 3 Clickable Scroll-Synced System Tabs -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-3" role="tablist" aria-label="Sistemas de energia solar">
+              <button type="button" class="stage-card-btn solar-pill is-active" data-solar-target="0" aria-selected="true">
+                <span class="stage-card-num">01</span>
+                <span class="stage-card-title">On-Grid</span>
+              </button>
+              <button type="button" class="stage-card-btn solar-pill" data-solar-target="1" aria-selected="false">
+                <span class="stage-card-num">02</span>
+                <span class="stage-card-title">Off-Grid</span>
+              </button>
+              <button type="button" class="stage-card-btn solar-pill" data-solar-target="2" aria-selected="false">
+                <span class="stage-card-num">03</span>
+                <span class="stage-card-title">Híbrido</span>
+              </button>
+            </div>
+
+            <!-- Animated SVG Energy Architecture Schematic -->
+            <div id="solar-scene-frame" class="relative mx-auto rounded-2xl bg-surface border border-white/[0.08] overflow-hidden">
+              <svg id="solar-diagram-svg" class="w-full h-full block" viewBox="0 0 960 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama animado comparando sistemas solares On-Grid, Off-Grid e Híbrido">
+                <defs>
+                  <linearGradient id="sd-bg" x1="480" y1="0" x2="480" y2="400" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0A0D14" />
+                    <stop offset="100%" stop-color="#111520" />
+                  </linearGradient>
+                  <radialGradient id="sd-sun" cx="0.5" cy="0.5" r="0.5">
+                    <stop offset="0%" stop-color="#FEF3C7" />
+                    <stop offset="55%" stop-color="#F97316" />
+                    <stop offset="100%" stop-color="#EA580C" />
+                  </radialGradient>
+                </defs>
+
+                <rect width="960" height="400" fill="url(#sd-bg)" />
+
+                <g stroke="#1E2430" stroke-width="1" opacity="0.45">
+                  <line x1="0" y1="100" x2="960" y2="100" />
+                  <line x1="0" y1="200" x2="960" y2="200" />
+                  <line x1="0" y1="300" x2="960" y2="300" />
+                  <line x1="240" y1="0" x2="240" y2="400" />
+                  <line x1="480" y1="0" x2="480" y2="400" />
+                  <line x1="720" y1="0" x2="720" y2="400" />
+                </g>
+
+                <!-- 1. SUN + SOLAR PANELS (ALWAYS ACTIVE) -->
+                <g id="sd-panels-node">
+                  <circle cx="115" cy="72" r="24" fill="url(#sd-sun)" />
+                  <line class="solar-ray-line" x1="132" y1="90" x2="174" y2="148" stroke="#FDBA74" stroke-width="2" stroke-dasharray="10 10" />
+                  <line class="solar-ray-line" x1="115" y1="96" x2="142" y2="148" stroke="#F97316" stroke-width="2" stroke-dasharray="10 10" />
+
+                  <rect x="64" y="152" width="166" height="92" rx="12" fill="#0F172A" stroke="#F97316" stroke-opacity="0.55" stroke-width="1.6" />
+                  <polygon points="94,174 200,174 190,214 84,214" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.3" />
+                  <line x1="129" y1="174" x2="119" y2="214" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1" />
+                  <line x1="164" y1="174" x2="154" y2="214" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1" />
+                  <line x1="89" y1="194" x2="195" y2="194" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1" />
+                  <text x="147" y="234" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">PLACAS SOLARES</text>
+                </g>
+
+                <!-- Flow: Panels -> Inverter -->
+                <path d="M230 198 H392" stroke="#F97316" stroke-width="3" fill="none" opacity="0.5" />
+                <path class="energy-pulse-dc" d="M230 198 H392" stroke="#FEF08A" stroke-width="2.2" stroke-dasharray="12 16" stroke-linecap="round" fill="none" />
+
+                <!-- 2. SMART INVERTER (CENTER) -->
+                <g id="sd-inverter-node">
+                  <rect x="394" y="144" width="172" height="108" rx="14" fill="#111318" stroke="#F97316" stroke-width="2" />
+                  <rect x="424" y="162" width="112" height="32" rx="6" fill="#090D16" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.2" />
+                  <text id="sd-inverter-label" x="480" y="182" text-anchor="middle" fill="#38BDF8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">ON-GRID</text>
+                  <circle cx="464" cy="212" r="4" fill="#F97316" />
+                  <circle cx="496" cy="212" r="4" fill="#38BDF8" />
+                  <text x="480" y="236" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">INVERSOR SOLAR</text>
+                </g>
+
+                <!-- Flow: Inverter -> House -->
+                <path d="M566 172 H730" stroke="#38BDF8" stroke-width="3" fill="none" opacity="0.55" />
+                <path class="energy-pulse-ac" d="M566 172 H730" stroke="#E0F2FE" stroke-width="2.2" stroke-dasharray="12 16" stroke-linecap="round" fill="none" />
+
+                <!-- 3. HOUSE / LOADS (TOP RIGHT) -->
+                <g id="sd-house-node">
+                  <rect x="730" y="76" width="166" height="122" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.6" />
+                  <polygon points="776,126 813,98 850,126" fill="#1E293B" stroke="#94A3B8" stroke-width="1.4" />
+                  <rect x="784" y="126" width="58" height="40" fill="#CBD5E1" />
+                  <rect x="794" y="136" width="14" height="14" fill="#F97316" />
+                  <rect x="818" y="136" width="14" height="14" fill="#F97316" />
+                  <text x="813" y="186" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">IMÓVEL ENERGIZADO</text>
+                </g>
+
+                <!-- Flow: Inverter <-> Utility Grid Pole -->
+                <g id="sd-flow-grid">
+                  <path d="M566 226 H648 V314 H730" stroke="#38BDF8" stroke-width="3" fill="none" opacity="0.55" />
+                  <path class="energy-pulse-ac" d="M566 226 H648 V314 H730" stroke="#E0F2FE" stroke-width="2.2" stroke-dasharray="12 16" stroke-linecap="round" fill="none" />
+                </g>
+
+                <!-- 4. UTILITY GRID POLE (BOTTOM RIGHT) -->
+                <g id="sd-grid-node">
+                  <rect x="730" y="256" width="166" height="110" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.6" />
+                  <path d="M813 272 V332 M791 286 H835 M797 302 H829 M801 286 L795 332 M825 286 L831 332" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+                  <text x="813" y="352" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">REDE ELÉTRICA</text>
+                </g>
+
+                <!-- Flow: Inverter <-> Battery Bank -->
+                <g id="sd-flow-battery" opacity="0.18">
+                  <path d="M480 252 V314 H392" stroke="#F97316" stroke-width="3" fill="none" opacity="0.6" />
+                  <path class="energy-pulse-dc" d="M480 252 V314 H392" stroke="#FEF08A" stroke-width="2.2" stroke-dasharray="12 16" stroke-linecap="round" fill="none" />
+                </g>
+
+                <!-- 5. LITHIUM BATTERY BANK (BOTTOM CENTER-LEFT) -->
+                <g id="sd-battery-node" opacity="0.22">
+                  <rect x="226" y="264" width="166" height="102" rx="12" fill="#0F172A" stroke="#F97316" stroke-opacity="0.6" stroke-width="1.6" />
+                  <rect x="266" y="284" width="84" height="44" rx="6" fill="#090D16" stroke="#94A3B8" stroke-width="1.8" />
+                  <rect x="350" y="298" width="7" height="16" rx="2" fill="#94A3B8" />
+                  <rect id="sd-bat-1" x="274" y="292" width="13" height="28" rx="2" fill="#38BDF8" opacity="0.25" />
+                  <rect id="sd-bat-2" x="292" y="292" width="13" height="28" rx="2" fill="#38BDF8" opacity="0.25" />
+                  <rect id="sd-bat-3" x="310" y="292" width="13" height="28" rx="2" fill="#38BDF8" opacity="0.25" />
+                  <rect id="sd-bat-4" x="328" y="292" width="13" height="28" rx="2" fill="#F97316" opacity="0.25" />
+                  <text x="309" y="350" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">BATERIAS</text>
+                </g>
+
+                <!-- Dynamic Backup Active Indicator (Hybrid Only) -->
+                <g id="sd-hybrid-badge" opacity="0">
+                  <rect x="386" y="42" width="188" height="32" rx="16" fill="#111318" stroke="#F97316" stroke-width="1.5" />
+                  <text x="480" y="62" text-anchor="middle" fill="#FDBA74" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">REDE + BACKUP AUTOMÁTICO</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Concise Active Solar Mode Details Strip -->
+            <div class="rounded-xl bg-surface border border-white/[0.08] px-4 py-3.5 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+              <div class="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3">
+                <span id="solar-mode-title" class="font-display font-semibold text-sm sm:text-base text-white shrink-0">Sistema On-Grid</span>
+                <p id="solar-mode-desc" class="text-xs sm:text-sm text-zinc-400">
+                  Conectado à rede elétrica: o excedente vira créditos para abater a conta mensal com o melhor custo-benefício.
+                </p>
+              </div>
+              <div class="flex items-center gap-3 text-[11px] text-zinc-400 shrink-0">
+                <span>Rede: <strong id="solar-meta-grid" class="text-zinc-100">Sim</strong></span>
+                <span class="text-white/15">&middot;</span>
+                <span>Baterias: <strong id="solar-meta-bat" class="text-zinc-100">Não</strong></span>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
 
-        <!-- Visual Energy Flow Panel -->
-        <div id="solar-flow-panel" data-active-mode="ongrid" class="mt-10 reveal-up rounded-2xl bg-surface border border-white/[0.08] p-5 sm:p-7">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-white/[0.08]">
-            <div class="flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full bg-solar" aria-hidden="true"></span>
-              <span id="solar-flow-title" class="font-display font-semibold text-sm sm:text-base text-white">
-                Fluxo do Sistema On-Grid
-              </span>
-            </div>
-            <span id="solar-flow-outage" class="text-xs text-zinc-400">
-              Em queda de energia: desliga por segurança da rede
-            </span>
-          </div>
-
-          <!-- 4 Architectural Nodes -->
-          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <!-- Node 1: Placas -->
-            <div class="solar-flow-node is-lit" data-flow-node="panels">
-              <div class="flex items-center justify-between gap-2">
-                <span class="solar-node-icon text-solar" aria-hidden="true">
-                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
-                  </svg>
-                </span>
-                <span class="solar-node-tag">Ativo</span>
-              </div>
-              <p class="mt-3 font-display font-semibold text-sm text-white">1. Placas Solares</p>
-              <p class="mt-1 text-xs text-zinc-400 leading-relaxed">Captam a irradiação solar e geram energia limpa durante o dia.</p>
-            </div>
-
-            <!-- Node 2: Inversor + Imóvel -->
-            <div class="solar-flow-node is-lit" data-flow-node="inverter">
-              <div class="flex items-center justify-between gap-2">
-                <span class="solar-node-icon text-solar" aria-hidden="true">
-                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
-                  </svg>
-                </span>
-                <span class="solar-node-tag">Ativo</span>
-              </div>
-              <p class="mt-3 font-display font-semibold text-sm text-white">2. Inversor e Imóvel</p>
-              <p class="mt-1 text-xs text-zinc-400 leading-relaxed">Converte a energia para alimentar tomadas, iluminação e equipamentos.</p>
-            </div>
-
-            <!-- Node 3: Rede Elétrica -->
-            <div class="solar-flow-node is-lit" data-flow-node="grid">
-              <div class="flex items-center justify-between gap-2">
-                <span class="solar-node-icon text-cyanvolt" aria-hidden="true">
-                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-5-14h10M6 11h12M8.5 7L6 21m9.5-14L18 21" />
-                  </svg>
-                </span>
-                <span class="solar-node-tag" data-flow-status="grid">Conectado</span>
-              </div>
-              <p class="mt-3 font-display font-semibold text-sm text-white">3. Rede Elétrica</p>
-              <p class="mt-1 text-xs text-zinc-400 leading-relaxed" data-flow-desc="grid">Recebe o excedente e devolve em créditos para abater sua conta de luz.</p>
-            </div>
-
-            <!-- Node 4: Banco de Baterias -->
-            <div class="solar-flow-node is-muted" data-flow-node="battery">
-              <div class="flex items-center justify-between gap-2">
-                <span class="solar-node-icon text-cyanvolt" aria-hidden="true">
-                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 7.5h13a1.5 1.5 0 011.5 1.5v6a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 013 15V9a1.5 1.5 0 011.5-1.5zm14.5 3h1.5v3H19m-11.5-2.5v2m3-2v2" />
-                  </svg>
-                </span>
-                <span class="solar-node-tag" data-flow-status="battery">Não utiliza</span>
-              </div>
-              <p class="mt-3 font-display font-semibold text-sm text-white">4. Banco de Baterias</p>
-              <p class="mt-1 text-xs text-zinc-400 leading-relaxed" data-flow-desc="battery">Armazena energia no local para uso noturno ou backup em quedas da rede.</p>
-            </div>
-          </div>
-
-          <p id="solar-flow-summary" class="mt-5 pt-4 border-t border-white/[0.08] text-xs sm:text-sm text-zinc-300 leading-relaxed">
-            No <strong class="text-white">On-Grid</strong>, toda energia que sobra durante o dia é injetada na rede da concessionária e vira créditos para abater o consumo à noite — garantindo o melhor custo-benefício mensal.
-          </p>
-        </div>
-
-        <!-- 3 System Cards -->
-        <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
-          <!-- On-Grid -->
-          <article
-            class="solar-system-card is-active reveal-up rounded-2xl bg-surface border border-white/[0.08] p-6 sm:p-7 flex flex-col justify-between gap-6"
-            data-solar-card="ongrid"
-            tabindex="0"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-display font-semibold tracking-[0.14em] uppercase text-solar">01 &middot; On-Grid</span>
-                <span class="px-2.5 py-1 rounded-full bg-solar/10 border border-solar/25 text-[11px] font-medium text-solar">Mais econômico</span>
-              </div>
-              <h3 class="mt-4 font-display font-semibold text-xl text-white">Sistema On-Grid</h3>
-              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                Conectado diretamente à rede elétrica da concessionária. O excedente gerado durante o dia gera créditos que abatem o consumo na fatura mensal.
-              </p>
-
-              <ul class="mt-5 pt-5 border-t border-white/[0.08] space-y-2.5 text-xs sm:text-sm text-zinc-300">
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-solar shrink-0" aria-hidden="true"></span>
-                  <span>Sistema de compensação de créditos de energia</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-solar shrink-0" aria-hidden="true"></span>
-                  <span>Menor investimento inicial e retorno mais rápido</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-solar shrink-0" aria-hidden="true"></span>
-                  <span>Indicado para casas, comércios e empresas na cidade</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs text-zinc-500">
-              <span>Rede elétrica: <strong class="text-zinc-200 font-medium">Sim</strong></span>
-              <span>Baterias: <strong class="text-zinc-200 font-medium">Não</strong></span>
-            </div>
-          </article>
-
-          <!-- Off-Grid -->
-          <article
-            class="solar-system-card reveal-up rounded-2xl bg-surface border border-white/[0.08] p-6 sm:p-7 flex flex-col justify-between gap-6"
-            data-solar-card="offgrid"
-            tabindex="0"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-display font-semibold tracking-[0.14em] uppercase text-cyanvolt">02 &middot; Off-Grid</span>
-                <span class="px-2.5 py-1 rounded-full bg-cyanvolt/10 border border-cyanvolt/25 text-[11px] font-medium text-cyanvolt">Autônomo</span>
-              </div>
-              <h3 class="mt-4 font-display font-semibold text-xl text-white">Sistema Off-Grid</h3>
-              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                Opera totalmente separado da concessionária, armazenando a energia solar em banco de baterias para abastecer o local em qualquer horário.
-              </p>
-
-              <ul class="mt-5 pt-5 border-t border-white/[0.08] space-y-2.5 text-xs sm:text-sm text-zinc-300">
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyanvolt shrink-0" aria-hidden="true"></span>
-                  <span>Independência total da rede pública de energia</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyanvolt shrink-0" aria-hidden="true"></span>
-                  <span>Armazenamento local em baterias dimensionadas</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyanvolt shrink-0" aria-hidden="true"></span>
-                  <span>Indicado para sítios, fazendas e áreas rurais isoladas</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs text-zinc-500">
-              <span>Rede elétrica: <strong class="text-zinc-200 font-medium">Não</strong></span>
-              <span>Baterias: <strong class="text-zinc-200 font-medium">Sim</strong></span>
-            </div>
-          </article>
-
-          <!-- Híbrido -->
-          <article
-            class="solar-system-card reveal-up rounded-2xl bg-surface border border-white/[0.08] p-6 sm:p-7 flex flex-col justify-between gap-6"
-            data-solar-card="hibrido"
-            tabindex="0"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-display font-semibold tracking-[0.14em] uppercase text-solar">03 &middot; Híbrido</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/[0.14] text-[11px] font-medium text-zinc-200">Economia + Backup</span>
-              </div>
-              <h3 class="mt-4 font-display font-semibold text-xl text-white">Sistema Híbrido</h3>
-              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                Combina conexão à rede elétrica com banco de baterias: gera créditos para reduzir a conta e mantém a energia ativa automaticamente se faltar luz.
-              </p>
-
-              <ul class="mt-5 pt-5 border-t border-white/[0.08] space-y-2.5 text-xs sm:text-sm text-zinc-300">
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-solar shrink-0" aria-hidden="true"></span>
-                  <span>Compensação de créditos na rede + energia reserva</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-solar shrink-0" aria-hidden="true"></span>
-                  <span>Continuidade imediata para cargas essenciais em quedas</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-solar shrink-0" aria-hidden="true"></span>
-                  <span>Indicado para residências e comércios que não podem parar</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs text-zinc-500">
-              <span>Rede elétrica: <strong class="text-zinc-200 font-medium">Sim</strong></span>
-              <span>Baterias: <strong class="text-zinc-200 font-medium">Sim</strong></span>
-            </div>
-          </article>
-        </div>
-
-        <!-- Compact Decision Strip -->
-        <div class="mt-6 reveal-up flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-surface/60 border border-white/[0.08] px-6 py-4">
+      <!-- Compact Decision Strip below sticky solar guide -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pb-20 sm:pb-24">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-surface/70 border border-white/[0.08] px-6 py-4">
           <p class="text-xs sm:text-sm text-zinc-400">
-            Não sabe qual modelo se encaixa no seu imóvel? A Ketec avalia consumo, telhado e estabilidade da rede na visita técnica.
+            Não sabe qual modelo escolher? Avaliamos consumo, telhado e estabilidade da rede na visita técnica.
           </p>
           <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <a
-              href="#economia"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-display font-semibold text-zinc-200 hover:text-solar transition-colors"
-            >
+            <a href="#economia" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-display font-semibold text-zinc-200 hover:text-solar transition-colors">
               <span>Simular economia</span>
               <span aria-hidden="true">&darr;</span>
             </a>
@@ -1275,7 +1339,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 5.2 COMO A KETEC TRABALHA (PROCESSO EM 4 ETAPAS)                      -->
+    <!-- 5.2 COMO A KETEC TRABALHA (PROCESSO ANIMADO NA ROLAGEM)               -->
     <!-- ===================================================================== -->
     <section id="processo" class="py-24 sm:py-32 border-t border-white/[0.08]">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -1292,14 +1356,16 @@
         </div>
 
         <div class="relative mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          <!-- Connecting Desktop Hairline -->
-          <div class="hidden lg:block absolute top-10 left-[12%] right-[12%] h-px bg-white/[0.08] pointer-events-none" aria-hidden="true"></div>
+          <!-- Connecting Desktop Hairline + GSAP Scroll Progress Beam -->
+          <div class="hidden lg:block absolute top-10 left-[12%] right-[12%] h-[2px] bg-white/[0.08] pointer-events-none overflow-hidden" aria-hidden="true">
+            <div id="process-line-fill" class="h-full w-full bg-gradient-to-r from-solar via-amber-300 to-solar origin-left scale-x-0"></div>
+          </div>
 
           <!-- Passo 01 -->
-          <article class="service-item relative rounded-2xl bg-surface border border-white/[0.08] p-6 flex flex-col justify-between">
+          <article class="process-step-card service-item relative rounded-2xl bg-surface border border-white/[0.08] p-6 flex flex-col justify-between" data-process-step="0">
             <div>
               <div class="flex items-center justify-between gap-2 mb-5">
-                <span class="relative z-10 w-9 h-9 rounded-lg bg-solar text-obsidian font-display font-bold text-xs inline-flex items-center justify-center">
+                <span class="process-step-num relative z-10 w-9 h-9 rounded-lg bg-obsidian border border-white/[0.14] text-zinc-300 font-display font-bold text-xs inline-flex items-center justify-center">
                   01
                 </span>
                 <span class="text-[10px] uppercase tracking-[0.14em] text-zinc-500">Hora marcada</span>
@@ -1314,10 +1380,10 @@
           </article>
 
           <!-- Passo 02 -->
-          <article class="service-item relative rounded-2xl bg-surface border border-white/[0.08] p-6 flex flex-col justify-between">
+          <article class="process-step-card service-item relative rounded-2xl bg-surface border border-white/[0.08] p-6 flex flex-col justify-between" data-process-step="1">
             <div>
               <div class="flex items-center justify-between gap-2 mb-5">
-                <span class="relative z-10 w-9 h-9 rounded-lg bg-obsidian border border-white/[0.14] text-zinc-200 font-display font-bold text-xs inline-flex items-center justify-center">
+                <span class="process-step-num relative z-10 w-9 h-9 rounded-lg bg-obsidian border border-white/[0.14] text-zinc-300 font-display font-bold text-xs inline-flex items-center justify-center">
                   02
                 </span>
                 <span class="text-[10px] uppercase tracking-[0.14em] text-zinc-500">Planejamento</span>
@@ -1332,10 +1398,10 @@
           </article>
 
           <!-- Passo 03 -->
-          <article class="service-item relative rounded-2xl bg-surface border border-white/[0.08] p-6 flex flex-col justify-between">
+          <article class="process-step-card service-item relative rounded-2xl bg-surface border border-white/[0.08] p-6 flex flex-col justify-between" data-process-step="2">
             <div>
               <div class="flex items-center justify-between gap-2 mb-5">
-                <span class="relative z-10 w-9 h-9 rounded-lg bg-obsidian border border-white/[0.14] text-zinc-200 font-display font-bold text-xs inline-flex items-center justify-center">
+                <span class="process-step-num relative z-10 w-9 h-9 rounded-lg bg-obsidian border border-white/[0.14] text-zinc-300 font-display font-bold text-xs inline-flex items-center justify-center">
                   03
                 </span>
                 <span class="text-[10px] uppercase tracking-[0.14em] text-zinc-500">Execução</span>
@@ -1344,16 +1410,16 @@
                 Execução Limpa &amp; Segura
               </h3>
               <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-                Instalação elétrica, energia solar e acabamento executados dentro das normas e prazos.
+                Instalação elétrica, energia solar, higienização e acabamento executados dentro das normas e prazos.
               </p>
             </div>
           </article>
 
           <!-- Passo 04 -->
-          <article class="service-item relative rounded-2xl bg-surface border border-white/[0.08] p-6 flex flex-col justify-between">
+          <article class="process-step-card service-item relative rounded-2xl bg-surface border border-white/[0.08] p-6 flex flex-col justify-between" data-process-step="3">
             <div>
               <div class="flex items-center justify-between gap-2 mb-5">
-                <span class="relative z-10 w-9 h-9 rounded-lg bg-obsidian border border-solar/60 text-solar font-display font-bold text-xs inline-flex items-center justify-center">
+                <span class="process-step-num relative z-10 w-9 h-9 rounded-lg bg-obsidian border border-white/[0.14] text-zinc-300 font-display font-bold text-xs inline-flex items-center justify-center">
                   04
                 </span>
                 <span class="text-[10px] uppercase tracking-[0.14em] text-zinc-500">Entrega</span>
@@ -1719,6 +1785,6 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   ></script>
-  <script src="./assets/js/main.js?v=5" defer></script>
+  <script src="./assets/js/main.js?v=6" defer></script>
 </body>
 </html>

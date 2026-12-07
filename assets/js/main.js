@@ -553,119 +553,342 @@
   }
 
   /* ========================================================================
-     4.8 COMO FUNCIONA A ENERGIA SOLAR (ON-GRID, OFF-GRID E HÍBRIDO)
+     4.7 LIMPEZA DE CAIXA D'ÁGUA — SCROLLYTELLING GSAP (NATIVE STICKY)
      ======================================================================== */
-  function initSolarSystemsGuide() {
-    const panel = document.getElementById('solar-flow-panel');
-    const modeBtns = document.querySelectorAll('[data-solar-mode]');
-    const cards = document.querySelectorAll('[data-solar-card]');
-    if (!panel || modeBtns.length === 0) return;
+  function initWaterTankAnimation() {
+    const track = document.getElementById('water-scroll-track');
+    const progressFill = document.getElementById('water-progress-fill');
+    const progressPct = document.getElementById('water-progress-pct');
+    const pills = document.querySelectorAll('[data-water-target]');
+    const stepCodeEl = document.getElementById('water-step-code');
+    const titleEl = document.getElementById('water-step-title');
+    const descEl = document.getElementById('water-step-desc');
 
-    const titleEl = document.getElementById('solar-flow-title');
-    const outageEl = document.getElementById('solar-flow-outage');
-    const summaryEl = document.getElementById('solar-flow-summary');
-    const gridNode = panel.querySelector('[data-flow-node="grid"]');
-    const batteryNode = panel.querySelector('[data-flow-node="battery"]');
-    const gridStatus = panel.querySelector('[data-flow-status="grid"]');
-    const batteryStatus = panel.querySelector('[data-flow-status="battery"]');
-    const gridDesc = panel.querySelector('[data-flow-desc="grid"]');
-    const batteryDesc = panel.querySelector('[data-flow-desc="battery"]');
+    if (!track || typeof window.gsap === 'undefined') return;
 
-    const MODES = Object.freeze({
-      ongrid: {
-        title: 'Fluxo do Sistema On-Grid',
-        outage: 'Em queda de energia: desliga por segurança da rede',
-        gridLit: true,
-        gridStatus: 'Conectado',
-        gridDesc: 'Recebe o excedente e devolve em créditos para abater sua conta de luz.',
-        batteryLit: false,
-        batteryStatus: 'Não utiliza',
-        batteryDesc: 'Não usa baterias; a própria rede elétrica funciona como compensação.',
-        summary:
-          'No On-Grid, toda energia que sobra durante o dia é injetada na rede da concessionária e vira créditos para abater o consumo à noite — garantindo o melhor custo-benefício mensal.',
+    const stages = Object.freeze([
+      {
+        stop: 0.02,
+        code: 'Etapa 01',
+        title: 'Reservatório sujo e com odor',
+        desc: 'Acúmulo de lodo, sedimentos, biofilme nas paredes e tampa mal vedada comprometem a qualidade da água.',
       },
-      offgrid: {
-        title: 'Fluxo do Sistema Off-Grid',
-        outage: 'Sem vínculo com a rede: funciona de forma autônoma 24h',
-        gridLit: false,
-        gridStatus: 'Sem rede',
-        gridDesc: 'Não depende da concessionária; ideal onde não há rede elétrica.',
-        batteryLit: true,
-        batteryStatus: 'Armazenando',
-        batteryDesc: 'Guarda a energia gerada de dia para alimentar o imóvel à noite e em dias nublados.',
-        summary:
-          'No Off-Grid, o imóvel gera e armazena toda a própria energia em um banco de baterias — solução prática para sítios, fazendas e áreas rurais afastadas.',
+      {
+        stop: 0.34,
+        code: 'Etapa 02',
+        title: 'Esvaziamento controlado',
+        desc: 'O registro é fechado, a tampa removida e a água contaminada é drenada para expor todo o interior.',
       },
-      hibrido: {
-        title: 'Fluxo do Sistema Híbrido',
-        outage: 'Em queda de energia: assume pelas baterias automaticamente',
-        gridLit: true,
-        gridStatus: 'Conectado',
-        gridDesc: 'Compensa créditos na conta de luz sempre que o banco de baterias está cheio.',
-        batteryLit: true,
-        batteryStatus: 'Backup ativo',
-        batteryDesc: 'Mantém reserva carregada para segurar equipamentos essenciais se faltar luz.',
-        summary:
-          'No Híbrido, você soma economia mensal com créditos na rede e segurança contra apagões — as baterias entram em ação automaticamente quando a energia da rua cai.',
+      {
+        stop: 0.64,
+        code: 'Etapa 03',
+        title: 'Escovação e higienização técnica',
+        desc: 'Escovação completa das paredes e do fundo com solução higienizadora removendo biofilme, lodo e mau cheiro.',
       },
-    });
+      {
+        stop: 0.98,
+        code: 'Etapa 04',
+        title: 'Enxágue, água cristalina e vedação segura',
+        desc: 'Abastecimento limpo, conferência da boia e fechamento travado da tampa protegendo saúde e rede hidráulica.',
+      },
+    ]);
 
-    const applyMode = (modeKey) => {
-      if (!Object.prototype.hasOwnProperty.call(MODES, modeKey)) return;
-      const cfg = MODES[modeKey];
+    // Initial SVG states controlled strictly by GSAP
+    gsap.set('#water-lid', { rotation: -3.5, x: -6, y: -4, transformOrigin: '480px 168px' });
+    gsap.set('#water-valve-handle', { rotation: 0, transformOrigin: '164px 198px' });
+    gsap.set('#water-float-ball', { rotation: 0, transformOrigin: '292px 198px' });
+    gsap.set('#dirty-water-body', { scaleY: 1, transformOrigin: '480px 440px' });
+    gsap.set('#tank-sludge', { scaleY: 1, transformOrigin: '480px 438px' });
+    gsap.set('#clean-water-body', { scaleY: 0, transformOrigin: '480px 440px' });
+    gsap.set('#water-brush-group', { x: -130, y: -95, opacity: 0 });
+    gsap.set('#water-seal-badge', { y: 10, opacity: 0 });
 
-      panel.setAttribute('data-active-mode', modeKey);
-      if (titleEl) titleEl.textContent = cfg.title;
-      if (outageEl) outageEl.textContent = cfg.outage;
-      if (summaryEl) summaryEl.textContent = cfg.summary;
+    const waterTl = gsap.timeline({ paused: true });
 
-      if (gridNode) {
-        gridNode.classList.toggle('is-lit', cfg.gridLit);
-        gridNode.classList.toggle('is-muted', !cfg.gridLit);
-      }
-      if (batteryNode) {
-        batteryNode.classList.toggle('is-lit', cfg.batteryLit);
-        batteryNode.classList.toggle('is-muted', !cfg.batteryLit);
-      }
-      if (gridStatus) gridStatus.textContent = cfg.gridStatus;
-      if (batteryStatus) batteryStatus.textContent = cfg.batteryStatus;
-      if (gridDesc) gridDesc.textContent = cfg.gridDesc;
-      if (batteryDesc) batteryDesc.textContent = cfg.batteryDesc;
+    // Stage 1 hold (0.00 -> 0.18): dirty stinky water tank visible
+    waterTl.to('#tank-microbes', { y: 6, duration: 0.18, ease: 'none' }, 0);
 
-      modeBtns.forEach((btn) => {
-        const active = btn.getAttribute('data-solar-mode') === modeKey;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', String(active));
+    // Stage 2 (0.20 -> 0.46): Close valve, lift lid, drain dirty water
+    waterTl
+      .to('#water-valve-handle', { rotation: 90, duration: 0.08, ease: 'power2.inOut' }, 0.2)
+      .to('#water-lid', { x: 48, y: -74, rotation: 8, duration: 0.12, ease: 'power2.out' }, 0.22)
+      .to('#dirty-drain-flow', { opacity: 1, duration: 0.05 }, 0.24)
+      .to('#dirty-water-body', { scaleY: 0, opacity: 0.1, duration: 0.2, ease: 'power1.inOut' }, 0.25)
+      .to('#water-float-ball', { rotation: 26, duration: 0.18, ease: 'power1.inOut' }, 0.26)
+      .to('#tank-stink-group', { opacity: 0.45, duration: 0.14 }, 0.32)
+      .to('#dirty-drain-flow', { opacity: 0, duration: 0.04 }, 0.45);
+
+    // Stage 3 (0.47 -> 0.76): Scrubbing brush sweeps walls & floor, bubbles rise, biofilm/sludge/stink vanish
+    waterTl
+      .to('#water-brush-group', { opacity: 1, y: 0, duration: 0.06, ease: 'power2.out' }, 0.47)
+      .to('#scrub-bubbles', { opacity: 1, y: -14, duration: 0.16, ease: 'power1.out' }, 0.49)
+      .to('#rinse-drain-flow', { opacity: 1, duration: 0.05 }, 0.5)
+      .to('#water-brush-group', { x: 125, duration: 0.08, ease: 'sine.inOut' }, 0.51)
+      .to('#water-brush-group', { x: -105, y: -22, duration: 0.08, ease: 'sine.inOut' }, 0.59)
+      .to('#water-brush-group', { x: 105, y: 4, duration: 0.07, ease: 'sine.inOut' }, 0.67)
+      .to('#tank-biofilm', { opacity: 0, duration: 0.2, ease: 'power1.inOut' }, 0.52)
+      .to('#tank-sludge', { scaleY: 0, opacity: 0, duration: 0.18, ease: 'power2.in' }, 0.55)
+      .to('#tank-stink-group', { opacity: 0, y: -16, duration: 0.14 }, 0.52)
+      .to('#water-brush-group', { y: -105, opacity: 0, duration: 0.06, ease: 'power2.in' }, 0.74)
+      .to('#scrub-bubbles', { opacity: 0, duration: 0.05 }, 0.74)
+      .to('#rinse-drain-flow', { opacity: 0, duration: 0.04 }, 0.75);
+
+    // Stage 4 (0.77 -> 1.00): Reopen valve, fill pure crystal water, sparkle, lock lid tight
+    waterTl
+      .to('#water-valve-handle', { rotation: 0, duration: 0.06, ease: 'power2.inOut' }, 0.77)
+      .to('#water-inlet-stream', { opacity: 1, duration: 0.04 }, 0.78)
+      .to('#clean-water-body', { scaleY: 1, duration: 0.15, ease: 'power1.out' }, 0.79)
+      .to('#water-float-ball', { rotation: 0, duration: 0.14, ease: 'power1.out' }, 0.8)
+      .to('#clean-sparkles', { opacity: 1, duration: 0.08 }, 0.86)
+      .to('#water-inlet-stream', { opacity: 0, duration: 0.04 }, 0.92)
+      .to('#water-lid', { x: 0, y: 0, rotation: 0, duration: 0.08, ease: 'power3.out' }, 0.85)
+      .to('#water-seal-badge', { opacity: 1, y: 0, duration: 0.06, ease: 'power2.out' }, 0.87);
+
+    let activeStage = -1;
+    let targetP = 0;
+    let currentP = 0;
+    let rafId = null;
+
+    const applyProgress = (raw) => {
+      const p = Math.max(0, Math.min(1, Number(raw) || 0));
+      waterTl.progress(p);
+
+      const pct = Math.round(p * 100);
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (progressPct) progressPct.textContent = `${pct}%`;
+
+      let idx = 0;
+      if (p >= 0.76) idx = 3;
+      else if (p >= 0.47) idx = 2;
+      else if (p >= 0.2) idx = 1;
+
+      if (idx === activeStage) return;
+      activeStage = idx;
+
+      pills.forEach((btn, i) => {
+        btn.classList.toggle('is-active', i === idx);
+        btn.classList.toggle('is-completed', i < idx);
+        btn.setAttribute('aria-selected', String(i === idx));
       });
 
-      cards.forEach((card) => {
-        const active = card.getAttribute('data-solar-card') === modeKey;
-        card.classList.toggle('is-active', active);
+      const current = stages[idx];
+      if (stepCodeEl) stepCodeEl.textContent = current.code;
+      if (titleEl) titleEl.textContent = current.title;
+      if (descEl) descEl.textContent = current.desc;
+    };
+
+    const readTarget = () => {
+      const rect = track.getBoundingClientRect();
+      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      return Math.max(0, Math.min(1, -rect.top / scrollable));
+    };
+
+    const tick = () => {
+      const diff = targetP - currentP;
+      if (prefersReducedMotion || Math.abs(diff) < 0.0008) {
+        currentP = targetP;
+        applyProgress(currentP);
+        rafId = null;
+        return;
+      }
+      currentP += diff * 0.22;
+      applyProgress(currentP);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      targetP = readTarget();
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    pills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-water-target'));
+        if (!Number.isInteger(idx) || idx < 0 || idx >= stages.length) return;
+        const top = track.getBoundingClientRect().top + window.scrollY;
+        const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+        window.scrollTo({
+          top: top + scrollable * stages[idx].stop,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+      });
+    });
+
+    targetP = readTarget();
+    currentP = targetP;
+    applyProgress(currentP);
+  }
+
+  /* ========================================================================
+     4.8 COMO FUNCIONA A ENERGIA SOLAR — SCROLLYTELLING GSAP (3 MODELOS)
+     ======================================================================== */
+  function initSolarSystemsGuide() {
+    const track = document.getElementById('solar-scroll-track');
+    const progressFill = document.getElementById('solar-progress-fill');
+    const progressPct = document.getElementById('solar-progress-pct');
+    const pills = document.querySelectorAll('[data-solar-target]');
+    const invLabel = document.getElementById('sd-inverter-label');
+    const modeTitle = document.getElementById('solar-mode-title');
+    const modeDesc = document.getElementById('solar-mode-desc');
+    const metaGrid = document.getElementById('solar-meta-grid');
+    const metaBat = document.getElementById('solar-meta-bat');
+
+    if (!track || typeof window.gsap === 'undefined') return;
+
+    const modes = Object.freeze([
+      {
+        stop: 0.04,
+        inv: 'ON-GRID',
+        title: 'Sistema On-Grid',
+        desc: 'Conectado à rede elétrica: o excedente vira créditos para abater a conta mensal com o melhor custo-benefício.',
+        grid: 'Sim',
+        bat: 'Não',
+      },
+      {
+        stop: 0.5,
+        inv: 'OFF-GRID',
+        title: 'Sistema Off-Grid',
+        desc: 'Totalmente autônomo com banco de baterias: gera e armazena energia local para sítios, fazendas e áreas isoladas.',
+        grid: 'Não',
+        bat: 'Sim',
+      },
+      {
+        stop: 0.96,
+        inv: 'HÍBRIDO',
+        title: 'Sistema Híbrido',
+        desc: 'Une rede elétrica e baterias: gera créditos na fatura e assume automaticamente como backup se faltar luz.',
+        grid: 'Sim',
+        bat: 'Sim',
+      },
+    ]);
+
+    gsap.set('#sd-hybrid-badge', { y: 8, opacity: 0 });
+
+    const solarTl = gsap.timeline({ paused: true });
+
+    // 0.00 -> 0.30: On-Grid active (grid lit, batteries muted)
+    // 0.30 -> 0.65: Transition to Off-Grid (grid dims, battery + 4 charge bars ignite)
+    solarTl
+      .to('#sd-flow-grid', { opacity: 0.14, duration: 0.14, ease: 'power1.inOut' }, 0.3)
+      .to('#sd-grid-node', { opacity: 0.22, duration: 0.14, ease: 'power1.inOut' }, 0.3)
+      .to('#sd-flow-battery', { opacity: 1, duration: 0.14, ease: 'power1.inOut' }, 0.32)
+      .to('#sd-battery-node', { opacity: 1, duration: 0.14, ease: 'power1.inOut' }, 0.32)
+      .to(['#sd-bat-1', '#sd-bat-2', '#sd-bat-3', '#sd-bat-4'], { opacity: 1, duration: 0.08, stagger: 0.03 }, 0.38)
+      // 0.64 -> 0.85: Transition to Hybrid (grid re-ignites + batteries stay lit + backup badge reveals)
+      .to('#sd-flow-grid', { opacity: 1, duration: 0.12, ease: 'power1.inOut' }, 0.64)
+      .to('#sd-grid-node', { opacity: 1, duration: 0.12, ease: 'power1.inOut' }, 0.64)
+      .to('#sd-hybrid-badge', { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' }, 0.68);
+
+    let activeIdx = -1;
+    let targetP = 0;
+    let currentP = 0;
+    let rafId = null;
+
+    const applyProgress = (raw) => {
+      const p = Math.max(0, Math.min(1, Number(raw) || 0));
+      solarTl.progress(p);
+
+      const pct = Math.round(p * 100);
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (progressPct) progressPct.textContent = `${pct}%`;
+
+      let idx = 0;
+      if (p >= 0.68) idx = 2;
+      else if (p >= 0.33) idx = 1;
+
+      if (idx === activeIdx) return;
+      activeIdx = idx;
+
+      pills.forEach((btn, i) => {
+        btn.classList.toggle('is-active', i === idx);
+        btn.classList.toggle('is-completed', i < idx);
+        btn.setAttribute('aria-selected', String(i === idx));
+      });
+
+      const cfg = modes[idx];
+      if (invLabel) invLabel.textContent = cfg.inv;
+      if (modeTitle) modeTitle.textContent = cfg.title;
+      if (modeDesc) modeDesc.textContent = cfg.desc;
+      if (metaGrid) metaGrid.textContent = cfg.grid;
+      if (metaBat) metaBat.textContent = cfg.bat;
+    };
+
+    const readTarget = () => {
+      const rect = track.getBoundingClientRect();
+      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      return Math.max(0, Math.min(1, -rect.top / scrollable));
+    };
+
+    const tick = () => {
+      const diff = targetP - currentP;
+      if (prefersReducedMotion || Math.abs(diff) < 0.0008) {
+        currentP = targetP;
+        applyProgress(currentP);
+        rafId = null;
+        return;
+      }
+      currentP += diff * 0.22;
+      applyProgress(currentP);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      targetP = readTarget();
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    pills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-solar-target'));
+        if (!Number.isInteger(idx) || idx < 0 || idx >= modes.length) return;
+        const top = track.getBoundingClientRect().top + window.scrollY;
+        const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+        window.scrollTo({
+          top: top + scrollable * modes[idx].stop,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+      });
+    });
+
+    targetP = readTarget();
+    currentP = targetP;
+    applyProgress(currentP);
+  }
+
+  /* ========================================================================
+     4.9 PROCESSO EM 4 PASSOS — PROGRESSO GSAP NA ROLAGEM
+     ======================================================================== */
+  function initProcessTimelineAnimation() {
+    const section = document.getElementById('processo');
+    const lineFill = document.getElementById('process-line-fill');
+    const cards = document.querySelectorAll('.process-step-card');
+    if (!section || cards.length === 0 || typeof window.gsap === 'undefined') return;
+
+    const onScroll = () => {
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const raw = (vh * 0.78 - rect.top) / Math.max(1, rect.height * 0.75);
+      const p = Math.max(0, Math.min(1, raw));
+
+      if (lineFill) {
+        gsap.set(lineFill, { scaleX: p });
+      }
+
+      cards.forEach((card, i) => {
+        const threshold = (i + 0.35) / cards.length;
+        card.classList.toggle('is-lit', p >= threshold);
       });
     };
 
-    modeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-solar-mode');
-        if (key) applyMode(key);
-      });
-    });
-
-    cards.forEach((card) => {
-      const selectCard = () => {
-        const key = card.getAttribute('data-solar-card');
-        if (key) applyMode(key);
-      };
-      card.addEventListener('click', selectCard);
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          selectCard();
-        }
-      });
-    });
-
-    applyMode('ongrid');
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    onScroll();
   }
 
   /* ========================================================================
@@ -955,7 +1178,9 @@
     initHeroSolarCanvas();
     initSceneParticlesCanvas();
     initHouseTransformation();
+    initWaterTankAnimation();
     initSolarSystemsGuide();
+    initProcessTimelineAnimation();
     initEconomiaSimulator();
     initPreloaderAndHero();
   });

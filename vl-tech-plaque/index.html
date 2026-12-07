@@ -6,40 +6,16 @@
   <title>VL Tech — Framed Edition Display Piece</title>
   <meta name="description" content="Exclusive 3D interactive framed digital agency brand plaque for VL Tech, rendered with Three.js physical metal, museum glass, and calligraphic authorship mark." />
   <meta name="theme-color" content="#07080A" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- Fonts: Space Grotesk (tech sans) & Inter (clean UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN -->
+  <!-- Tailwind CSS via CDN (external config — zero inline scripts for strict CSP) -->
   <script src="https://cdn.tailwindcss.com" referrerpolicy="no-referrer"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            gallery: '#07080A',
-            panel: '#101217',
-          },
-          fontFamily: {
-            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <!-- Three.js ES Module Import Map -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-      }
-    }
-  </script>
+  <script src="./tailwind-config.js"></script>
 
   <link rel="stylesheet" href="./styles.css" />
 </head>

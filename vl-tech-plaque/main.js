@@ -3,7 +3,7 @@
  * Three.js Physical Materials, Procedural Brushed Metal, Museum Glass & Calligraphic Authorship Mark
  */
 
-import * as THREE from 'three';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
 (() => {
   const stageEl = document.getElementById('webgl-stage');
@@ -939,8 +939,8 @@ import * as THREE from 'three';
     { passive: false }
   );
 
-  // Lighting Presets
-  const lightPresets = {
+  // Lighting Presets (frozen allowlist)
+  const lightPresets = Object.freeze({
     gallery: {
       keyColor: 0xfffaf2,
       keyIntensity: 28,
@@ -968,14 +968,14 @@ import * as THREE from 'three';
       specIntensity: 8.2,
       bg: 0x05080d,
     },
-  };
+  });
 
   const presetButtons = document.querySelectorAll('[data-light-preset]');
   presetButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.getAttribute('data-light-preset');
+      if (!key || !Object.prototype.hasOwnProperty.call(lightPresets, key)) return;
       const preset = lightPresets[key];
-      if (!preset) return;
 
       presetButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
       keyLight.color.setHex(preset.keyColor);

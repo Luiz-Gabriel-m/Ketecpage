@@ -26,28 +26,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN -->
+  <!-- Tailwind CSS via CDN (external config — zero inline scripts for strict CSP) -->
   <script src="https://cdn.tailwindcss.com" referrerpolicy="no-referrer"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#09090B',
-            surface: '#111318',
-            solar: '#F97316',
-            cyanvolt: '#38BDF8',
-            pvblue: '#1E3A5F',
-          },
-          fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <script src="./assets/js/tailwind-config.js?v=1"></script>
 
   <!-- Custom Styles -->
   <link rel="stylesheet" href="./assets/css/style.css?v=10" />

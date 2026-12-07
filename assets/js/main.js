@@ -1790,6 +1790,444 @@
   }
 
   /* ========================================================================
+     SERVIÇOS — SCROLL-MORPH 3D FLIP GALLERY (SCATTER -> LINE -> CIRCLE -> ARC)
+     ======================================================================== */
+  function initServicesScrollMorph() {
+    const track = document.getElementById('services-morph-track');
+    const sticky = document.getElementById('services-morph-sticky');
+    const stage = document.getElementById('services-morph-stage');
+    const introEl = document.getElementById('services-morph-intro');
+    const headerEl = document.getElementById('services-morph-header');
+    const badgeEl = document.getElementById('services-morph-badge');
+    const activeLabelEl = document.getElementById('services-morph-active-label');
+    const progressEl = document.getElementById('services-morph-progress');
+
+    if (!track || !sticky || !stage) return;
+
+    const SERVICE_CARDS = [
+      {
+        num: '01',
+        tag: 'Solar',
+        title: 'Energia Solar',
+        desc: 'Projetos, homologação e instalação fotovoltaica para reduzir sua conta de luz.',
+        img: './assets/services/energia-solar.jpg',
+        href: '#sistemas-solares',
+        accent: 'solar',
+      },
+      {
+        num: '02',
+        tag: 'Baterias',
+        title: 'Sistema Híbrido',
+        desc: 'Conexão à rede combinada com baterias para autonomia e backup automático.',
+        img: './assets/services/sistema-hibrido.jpg',
+        href: '#sistemas-solares',
+        accent: 'cyan',
+      },
+      {
+        num: '03',
+        tag: 'Usinas',
+        title: 'Comércio & Usinas',
+        desc: 'Sistemas de médio e grande porte para empresas, prédios e usinas solares.',
+        img: './assets/services/usina-solar.jpg',
+        href: '#economia',
+        accent: 'solar',
+      },
+      {
+        num: '04',
+        tag: 'Higienização',
+        title: "Caixa d'Água",
+        desc: 'Esvaziamento controlado, escovação técnica e enxágue para água potável limpa.',
+        img: './assets/services/caixa-dagua.jpg',
+        href: '#caixa-dagua',
+        accent: 'cyan',
+      },
+      {
+        num: '05',
+        tag: 'Hidráulica',
+        title: 'Vedação Segura',
+        desc: 'Conferência completa de tampa, boia, registros e tubulações após a limpeza.',
+        img: './assets/services/vedacao-hidraulica.jpg',
+        href: '#caixa-dagua',
+        accent: 'cyan',
+      },
+      {
+        num: '06',
+        tag: 'Preventiva',
+        title: 'Manutenção',
+        desc: 'Inspeção preventiva e corretiva em sistemas elétricos, solares e estrutura.',
+        img: './assets/services/manutencao.jpg',
+        href: '#contato',
+        accent: 'solar',
+      },
+      {
+        num: '07',
+        tag: 'Normas NBR',
+        title: 'Elétrica',
+        desc: 'Quadros de distribuição, dimensionamento de carga e cabeamento seguro.',
+        img: './assets/services/eletrica.jpg',
+        href: '#contato',
+        accent: 'solar',
+      },
+      {
+        num: '08',
+        tag: 'Proteção',
+        title: 'Infra & DPS',
+        desc: 'Proteção contra surtos, aterramento e eletrodutos alinhados com precisão.',
+        img: './assets/services/protecao-eletrica.jpg',
+        href: '#contato',
+        accent: 'cyan',
+      },
+      {
+        num: '09',
+        tag: 'Acabamento',
+        title: 'Pintura Airless',
+        desc: 'Preparo criterioso e pintura interna e externa com acabamento fino uniforme.',
+        img: './assets/services/pintura.jpg',
+        href: '#pintura',
+        accent: 'solar',
+      },
+      {
+        num: '10',
+        tag: 'Entrega',
+        title: 'Projeto Completo',
+        desc: 'Do diagnóstico técnico à entrega final chave na mão em Toledo - MG.',
+        img: './assets/services/projetos-execucao.jpg',
+        href: '#processo',
+        accent: 'solar',
+      },
+    ];
+
+    const VALID_SECTION_LINKS = new Set([
+      '#sistemas-solares',
+      '#economia',
+      '#caixa-dagua',
+      '#pintura',
+      '#processo',
+      '#contato',
+    ]);
+
+    const total = SERVICE_CARDS.length;
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+    const scatterPos = SERVICE_CARDS.map((_, i) => {
+      const a = (i * 2.39996) % (Math.PI * 2);
+      const r = 340 + (i % 3) * 120;
+      return {
+        x: Math.cos(a) * r,
+        y: Math.sin(a) * (r * 0.65),
+        rot: (i % 2 === 0 ? 1 : -1) * (28 + ((i * 17) % 60)),
+        scale: 0.65,
+        opacity: 0,
+      };
+    });
+
+    const cardEls = [];
+    const cardState = [];
+    const frag = document.createDocumentFragment();
+
+    SERVICE_CARDS.forEach((item, idx) => {
+      const card = document.createElement('article');
+      card.className = 'morph-card';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `${item.title}: ${item.desc}`);
+
+      const inner = document.createElement('div');
+      inner.className = 'morph-card-inner';
+
+      const front = document.createElement('div');
+      front.className = 'morph-card-face morph-card-front';
+
+      const img = document.createElement('img');
+      img.src = item.img;
+      img.alt = `${item.title} — Ketec Instalações e Manutenção`;
+      img.loading = 'eager';
+      img.decoding = 'async';
+
+      const scrim = document.createElement('div');
+      scrim.className = 'morph-card-front-scrim';
+
+      const numSpan = document.createElement('span');
+      numSpan.className = item.accent === 'cyan' ? 'morph-card-num is-cyan' : 'morph-card-num';
+      numSpan.textContent = item.num;
+
+      const titleSpan = document.createElement('span');
+      titleSpan.className = 'morph-card-title';
+      titleSpan.textContent = item.title;
+
+      scrim.appendChild(numSpan);
+      scrim.appendChild(titleSpan);
+      front.appendChild(img);
+      front.appendChild(scrim);
+
+      const back = document.createElement('div');
+      back.className = item.accent === 'cyan' ? 'morph-card-face morph-card-back is-cyan' : 'morph-card-face morph-card-back';
+
+      const backTop = document.createElement('div');
+      const tagEl = document.createElement('p');
+      tagEl.className = 'morph-card-back-tag';
+      tagEl.textContent = item.tag;
+
+      const bTitle = document.createElement('h3');
+      bTitle.className = 'morph-card-back-title';
+      bTitle.textContent = item.title;
+
+      const bDesc = document.createElement('p');
+      bDesc.className = 'morph-card-back-desc';
+      bDesc.textContent = item.desc;
+
+      backTop.appendChild(tagEl);
+      backTop.appendChild(bTitle);
+      backTop.appendChild(bDesc);
+
+      const link = document.createElement('a');
+      link.className = 'morph-card-back-cta';
+      link.href = VALID_SECTION_LINKS.has(item.href) ? item.href : '#contato';
+      link.textContent = 'Ver etapa →';
+      link.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+      });
+
+      back.appendChild(backTop);
+      back.appendChild(link);
+
+      inner.appendChild(front);
+      inner.appendChild(back);
+      card.appendChild(inner);
+
+      const setHudForCard = () => {
+        if (badgeEl) badgeEl.textContent = `${item.num}/${total}`;
+        if (activeLabelEl) activeLabelEl.textContent = `${item.title} — ${item.desc}`;
+      };
+
+      card.addEventListener('mouseenter', setHudForCard);
+      card.addEventListener('focus', setHudForCard);
+      card.addEventListener('click', () => {
+        const wasFlipped = card.classList.contains('is-flipped');
+        cardEls.forEach((c) => c.classList.remove('is-flipped'));
+        if (!wasFlipped) {
+          card.classList.add('is-flipped');
+          setHudForCard();
+        }
+      });
+      card.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          card.click();
+        }
+      });
+
+      frag.appendChild(card);
+      cardEls.push(card);
+      cardState.push({ ...scatterPos[idx] });
+    });
+
+    stage.replaceChildren(frag);
+
+    let stageW = sticky.clientWidth || window.innerWidth;
+    let stageH = sticky.clientHeight || window.innerHeight;
+    let introPhase = prefersReducedMotion ? 'circle' : 'scatter';
+    let introStarted = prefersReducedMotion;
+    let targetScroll = 0;
+    let smoothScroll = 0;
+    let targetMouseX = 0;
+    let smoothMouseX = 0;
+    let rafId = 0;
+    let isSectionVisible = false;
+
+    const updateSize = () => {
+      stageW = sticky.clientWidth || window.innerWidth;
+      stageH = sticky.clientHeight || window.innerHeight;
+    };
+
+    const computeScrollProgress = () => {
+      const rect = track.getBoundingClientRect();
+      const maxDist = Math.max(1, track.offsetHeight - window.innerHeight);
+      targetScroll = clamp01(-rect.top / maxDist);
+      if (targetScroll > 0.03 && introPhase !== 'circle') {
+        introPhase = 'circle';
+      }
+    };
+
+    const getCardTarget = (i, morphValue, shuffleProgress, parallaxX) => {
+      const isMobile = stageW < 768;
+      const minDim = Math.min(stageW, stageH);
+
+      if (introPhase === 'scatter') {
+        return scatterPos[i];
+      }
+
+      if (introPhase === 'line') {
+        const spacing = isMobile ? 54 : 104;
+        const totalW = (total - 1) * spacing;
+        return {
+          x: i * spacing - totalW / 2,
+          y: 0,
+          rot: 0,
+          scale: isMobile ? 0.85 : 1,
+          opacity: 1,
+        };
+      }
+
+      const circleRadius = Math.min(minDim * (isMobile ? 0.37 : 0.39), isMobile ? 158 : 318);
+      const circleAngle = (i / total) * 360 - 90;
+      const circleRad = (circleAngle * Math.PI) / 180;
+      const circlePos = {
+        x: Math.cos(circleRad) * circleRadius,
+        y: Math.sin(circleRad) * circleRadius,
+        rot: circleAngle + 90,
+      };
+
+      const baseRadius = Math.min(stageW, stageH * 1.45);
+      const arcRadius = baseRadius * (isMobile ? 1.38 : 1.08);
+      const arcApexY = stageH * (isMobile ? 0.07 : 0.05);
+      const arcCenterY = arcApexY + arcRadius;
+      const spreadAngle = isMobile ? 102 : 118;
+      const startAngle = -90 - spreadAngle / 2;
+      const step = spreadAngle / (total - 1);
+
+      const sweepStart = spreadAngle * 0.22;
+      const sweepEnd = -spreadAngle * 0.42;
+      const boundedRotation = lerp(sweepStart, sweepEnd, shuffleProgress);
+
+      const currentArcAngle = startAngle + i * step + boundedRotation;
+      const arcRad = (currentArcAngle * Math.PI) / 180;
+      const arcPos = {
+        x: Math.cos(arcRad) * arcRadius + parallaxX,
+        y: Math.sin(arcRad) * arcRadius + arcCenterY,
+        rot: currentArcAngle + 90,
+        scale: isMobile ? 1.24 : 1.54,
+      };
+
+      return {
+        x: lerp(circlePos.x, arcPos.x, morphValue),
+        y: lerp(circlePos.y, arcPos.y, morphValue),
+        rot: lerp(circlePos.rot, arcPos.rot, morphValue),
+        scale: lerp(1, arcPos.scale, morphValue),
+        opacity: 1,
+      };
+    };
+
+    const tick = () => {
+      computeScrollProgress();
+
+      const easeFactor = prefersReducedMotion ? 1 : 0.1;
+      smoothScroll += (targetScroll - smoothScroll) * easeFactor;
+      smoothMouseX += (targetMouseX - smoothMouseX) * (prefersReducedMotion ? 1 : 0.08);
+
+      const morphValue = clamp01(smoothScroll / 0.38);
+      const shuffleProgress = clamp01((smoothScroll - 0.38) / 0.62);
+
+      if (introEl) {
+        const showIntro =
+          introPhase === 'circle' ? clamp01(1 - morphValue * 2.15) : introPhase === 'line' ? 0.35 : 0;
+        introEl.style.opacity = showIntro.toFixed(3);
+        introEl.style.transform = `translate3d(0, calc(-50% + ${(morphValue * -18).toFixed(1)}px), 0)`;
+      }
+
+      if (headerEl) {
+        const showHeader = introPhase === 'circle' ? clamp01((morphValue - 0.62) / 0.34) : 0;
+        headerEl.style.opacity = showHeader.toFixed(3);
+        headerEl.style.transform = `translate3d(0, ${((1 - showHeader) * 18).toFixed(1)}px, 0)`;
+      }
+
+      if (progressEl) {
+        progressEl.style.width = `${Math.round(smoothScroll * 100)}%`;
+      }
+
+      let closestIdx = 0;
+      let closestDist = Infinity;
+      const cardEase = prefersReducedMotion ? 1 : 0.12;
+
+      for (let i = 0; i < total; i++) {
+        const target = getCardTarget(i, morphValue, shuffleProgress, smoothMouseX * morphValue);
+        const cur = cardState[i];
+        cur.x += (target.x - cur.x) * cardEase;
+        cur.y += (target.y - cur.y) * cardEase;
+        cur.rot += (target.rot - cur.rot) * cardEase;
+        cur.scale += (target.scale - cur.scale) * cardEase;
+        cur.opacity += (target.opacity - cur.opacity) * cardEase;
+
+        const el = cardEls[i];
+        el.style.transform = `translate3d(${cur.x.toFixed(2)}px, ${cur.y.toFixed(2)}px, 0) rotate(${cur.rot.toFixed(2)}deg) scale(${cur.scale.toFixed(3)})`;
+        el.style.opacity = cur.opacity.toFixed(3);
+
+        if (morphValue > 0.45) {
+          const dist = Math.abs(cur.x);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestIdx = i;
+          }
+        }
+      }
+
+      const anyHoveredOrFlipped = cardEls.some(
+        (c) => c.classList.contains('is-flipped') || c.matches(':hover')
+      );
+      if (!anyHoveredOrFlipped && morphValue > 0.45 && SERVICE_CARDS[closestIdx]) {
+        const active = SERVICE_CARDS[closestIdx];
+        if (badgeEl) badgeEl.textContent = `${active.num}/${total}`;
+        if (activeLabelEl) activeLabelEl.textContent = `${active.title} — Passe o mouse ou toque para virar`;
+      }
+
+      if (isSectionVisible) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    };
+
+    sticky.addEventListener('mousemove', (ev) => {
+      if (prefersReducedMotion) return;
+      const rect = sticky.getBoundingClientRect();
+      const normX = ((ev.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+      targetMouseX = normX * 65;
+    });
+
+    sticky.addEventListener('mouseleave', () => {
+      targetMouseX = 0;
+    });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isSectionVisible = entry.isIntersecting;
+            if (isSectionVisible) {
+              updateSize();
+              if (!introStarted) {
+                introStarted = true;
+                window.setTimeout(() => {
+                  if (introPhase === 'scatter') introPhase = 'line';
+                }, 280);
+                window.setTimeout(() => {
+                  introPhase = 'circle';
+                }, 1050);
+              }
+              startLoop();
+            }
+          });
+        },
+        { rootMargin: '200px 0px 200px 0px', threshold: 0.01 }
+      );
+      io.observe(track);
+    } else {
+      isSectionVisible = true;
+      introPhase = 'circle';
+      startLoop();
+    }
+
+    window.addEventListener('resize', updateSize, { passive: true });
+    computeScrollProgress();
+    tick();
+  }
+
+  /* ========================================================================
      BOOTSTRAP
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
@@ -1799,6 +2237,7 @@
     initHeroSolarCanvas();
     initSceneParticlesCanvas();
     initHouseTransformation();
+    initServicesScrollMorph();
     initWaterTankAnimation();
     initSolarSystemsGuide();
     initPaintSprayAnimation();

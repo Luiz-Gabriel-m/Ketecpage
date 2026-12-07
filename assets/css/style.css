@@ -231,6 +231,193 @@ body.preloading {
 }
 
 /* ==========================================================================
+   SERVIÇOS — SCROLL-MORPH 3D FLIP GALLERY (NATIVE STICKY)
+   ========================================================================== */
+#services-morph-track {
+  position: relative;
+  height: 340vh;
+}
+
+@media (max-width: 639px) {
+  #services-morph-track {
+    height: 300vh;
+  }
+}
+
+.services-morph-aura {
+  background:
+    radial-gradient(ellipse 52% 42% at 50% 48%, rgba(249, 115, 22, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 36% at 50% 78%, rgba(56, 189, 248, 0.06) 0%, transparent 72%);
+}
+
+#services-morph-stage {
+  perspective: 1200px;
+}
+
+.morph-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 86px;
+  height: 120px;
+  margin-left: -43px;
+  margin-top: -60px;
+  cursor: pointer;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  z-index: 5;
+}
+
+@media (min-width: 768px) {
+  .morph-card {
+    width: 96px;
+    height: 134px;
+    margin-left: -48px;
+    margin-top: -67px;
+  }
+}
+
+.morph-card:hover,
+.morph-card.is-flipped {
+  z-index: 30 !important;
+}
+
+.morph-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .morph-card:hover .morph-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.morph-card.is-flipped .morph-card-inner {
+  transform: rotateY(180deg);
+}
+
+.morph-card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.78rem;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.morph-card-front {
+  background-color: #111318;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.morph-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.morph-card-front-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 9, 11, 0.08) 0%, rgba(9, 9, 11, 0.22) 52%, rgba(9, 9, 11, 0.92) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.45rem 0.5rem;
+}
+
+.morph-card-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f97316;
+  line-height: 1;
+}
+
+.morph-card-num.is-cyan {
+  color: #38bdf8;
+}
+
+.morph-card-title {
+  margin-top: 2px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.morph-card-back {
+  background: linear-gradient(155deg, #161a24 0%, #0d0f15 100%);
+  border: 1px solid rgba(249, 115, 22, 0.45);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.55rem;
+  text-align: left;
+}
+
+.morph-card-back.is-cyan {
+  border-color: rgba(56, 189, 248, 0.48);
+}
+
+.morph-card-back-tag {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f97316;
+}
+
+.morph-card-back.is-cyan .morph-card-back-tag {
+  color: #38bdf8;
+}
+
+.morph-card-back-title {
+  margin-top: 2px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.morph-card-back-desc {
+  margin-top: 4px;
+  font-size: 7.5px;
+  line-height: 1.32;
+  color: #cbd5e1;
+}
+
+.morph-card-back-cta {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 7.5px;
+  font-weight: 700;
+  color: #f97316;
+  text-decoration: none;
+}
+
+.morph-card-back.is-cyan .morph-card-back-cta {
+  color: #38bdf8;
+}
+
+/* ==========================================================================
    LIMPEZA DE CAIXA D'ÁGUA — SCROLLYTELLING GSAP (NATIVE STICKY)
    ========================================================================== */
 #water-scroll-track {

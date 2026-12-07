@@ -2228,6 +2228,366 @@
   }
 
   /* ========================================================================
+     TACTILE WEB AUDIO SOUND ENGINE (ZERO EXTERNAL AUDIO FILES)
+     ======================================================================== */
+  function initSoundEngine() {
+    const toggleBtn = document.getElementById('sound-toggle-btn');
+    const toggleLabel = document.getElementById('sound-toggle-label');
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioCtx) {
+      if (toggleBtn) toggleBtn.style.display = 'none';
+      return;
+    }
+
+    let ctx = null;
+    let masterGain = null;
+    let noiseBuffer = null;
+    let enabled = true;
+    let lastHoverAt = 0;
+    let lastSliderAt = 0;
+    let lastHoveredInteractive = null;
+
+    const ensureContext = () => {
+      if (!ctx) {
+        ctx = new AudioCtx();
+        masterGain = ctx.createGain();
+        masterGain.gain.value = 0.22;
+        masterGain.connect(ctx.destination);
+
+        // Pre-bake 0.18s subtle filtered white-noise buffer for silky whoosh / paint spray
+        const len = Math.floor(ctx.sampleRate * 0.18);
+        noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+        const ch = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.45));
+        }
+      }
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      return ctx && ctx.state === 'running';
+    };
+
+    const playTone = (freqStart, freqEnd, duration, type, peakGain, delaySec = 0) => {
+      if (!enabled || !ctx || ctx.state !== 'running' || !masterGain) return;
+      const now = ctx.currentTime + delaySec;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freqStart, now);
+      if (freqEnd !== freqStart) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peakGain, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + duration + 0.015);
+    };
+
+    const playNoiseBurst = (filterFreq, qVal, duration, peakGain, filterType = 'bandpass') => {
+      if (!enabled || !ctx || ctx.state !== 'running' || !noiseBuffer || !masterGain) return;
+      const now = ctx.currentTime;
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = filterType;
+      filter.frequency.setValueAtTime(filterFreq, now);
+      filter.Q.value = qVal;
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peakGain, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      src.start(now);
+      src.stop(now + duration + 0.02);
+    };
+
+    const playHover = () => {
+      const nowMs = performance.now();
+      if (nowMs - lastHoverAt < 75) return;
+      lastHoverAt = nowMs;
+      playTone(680, 910, 0.032, 'sine', 0.14);
+    };
+
+    const playClick = () => {
+      playTone(320, 145, 0.065, 'triangle', 0.36);
+      playTone(1350, 880, 0.022, 'sine', 0.1);
+    };
+
+    const playCardFlip = () => {
+      playNoiseBurst(1200, 1.4, 0.13, 0.22, 'bandpass');
+      playTone(440, 587, 0.11, 'sine', 0.16, 0.02);
+    };
+
+    const playHorizonChime = () => {
+      playTone(523.25, 523.25, 0.22, 'triangle', 0.22, 0);
+      playTone(783.99, 783.99, 0.28, 'sine', 0.18, 0.045);
+    };
+
+    const playSprayBurst = () => {
+      playNoiseBurst(2600, 0.9, 0.11, 0.2, 'highpass');
+      playTone(480, 620, 0.07, 'sine', 0.12);
+    };
+
+    const playStageStep = (isCyan) => {
+      if (isCyan) {
+        // Crystalline water droplet harmonic
+        playTone(460, 740, 0.11, 'sine', 0.24);
+        playTone(920, 1180, 0.08, 'sine', 0.1, 0.03);
+      } else {
+        // Warm solar energy pulse
+        playTone(392, 523.25, 0.12, 'triangle', 0.24);
+      }
+    };
+
+    const playSliderTick = (normPct) => {
+      const nowMs = performance.now();
+      if (nowMs - lastSliderAt < 45) return;
+      lastSliderAt = nowMs;
+      const baseFreq = 260 + Math.max(0, Math.min(1, normPct)) * 420;
+      playTone(baseFreq, baseFreq * 1.06, 0.045, 'triangle', 0.18);
+    };
+
+    const playToggleOn = () => {
+      playTone(523.25, 523.25, 0.18, 'sine', 0.22, 0);
+      playTone(659.25, 659.25, 0.2, 'sine', 0.2, 0.05);
+      playTone(783.99, 783.99, 0.28, 'triangle', 0.22, 0.1);
+    };
+
+    const updateToggleUI = () => {
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute('aria-pressed', String(enabled));
+      toggleBtn.classList.toggle('is-sound-on', enabled);
+      toggleBtn.classList.toggle('is-sound-muted', !enabled);
+      if (toggleLabel) toggleLabel.textContent = enabled ? 'Som' : 'Mudo';
+    };
+
+    // Silently unlock AudioContext on first user gesture anywhere on page
+    const unlockOnce = () => {
+      if (enabled) ensureContext();
+    };
+    window.addEventListener('pointerdown', unlockOnce, { once: true, passive: true });
+    window.addEventListener('keydown', unlockOnce, { once: true, passive: true });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        enabled = !enabled;
+        updateToggleUI();
+        if (enabled) {
+          ensureContext();
+          window.setTimeout(playToggleOn, 25);
+        }
+      });
+    }
+
+    // Delegated tactile sound bindings across the entire site
+    const INTERACTIVE_SEL = 'a, button, [role="button"], .morph-card, .paint-swatch, input[type="range"]';
+
+    document.addEventListener(
+      'pointerover',
+      (ev) => {
+        if (!enabled || !ctx || ctx.state !== 'running') return;
+        const target = ev.target instanceof Element ? ev.target.closest(INTERACTIVE_SEL) : null;
+        if (!target || target === lastHoveredInteractive) return;
+        lastHoveredInteractive = target;
+
+        if (target.classList.contains('morph-card')) {
+          playCardFlip();
+        } else {
+          playHover();
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      'pointerout',
+      (ev) => {
+        if (!lastHoveredInteractive) return;
+        const related = ev.relatedTarget instanceof Element ? ev.relatedTarget.closest(INTERACTIVE_SEL) : null;
+        if (related !== lastHoveredInteractive) {
+          lastHoveredInteractive = null;
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('click', (ev) => {
+      if (!enabled) return;
+      const target = ev.target instanceof Element ? ev.target.closest(INTERACTIVE_SEL) : null;
+      if (!target || target.id === 'sound-toggle-btn') return;
+
+      ensureContext();
+      window.setTimeout(() => {
+        if (target.classList.contains('morph-card')) {
+          playCardFlip();
+        } else if (target.hasAttribute('data-eco-years')) {
+          playHorizonChime();
+        } else if (target.classList.contains('paint-swatch')) {
+          playSprayBurst();
+        } else if (target.classList.contains('water-pill')) {
+          playStageStep(true);
+        } else if (
+          target.classList.contains('stage-card-btn') ||
+          target.classList.contains('solar-pill') ||
+          target.classList.contains('paint-pill')
+        ) {
+          playStageStep(false);
+        } else {
+          playClick();
+        }
+      }, 10);
+    });
+
+    const ecoRange = document.getElementById('eco-bill-range');
+    if (ecoRange) {
+      ecoRange.addEventListener('input', () => {
+        if (!enabled) return;
+        ensureContext();
+        const min = Number(ecoRange.min) || 250;
+        const max = Number(ecoRange.max) || 10000;
+        const norm = (Number(ecoRange.value) - min) / Math.max(1, max - min);
+        playSliderTick(norm);
+      });
+    }
+
+    updateToggleUI();
+  }
+
+  /* ========================================================================
+     CUSTOM EDITORIAL MOUSE FOLLOWER (DESKTOP FINE-POINTER)
+     ======================================================================== */
+  function initCustomCursor() {
+    const root = document.getElementById('ketec-cursor');
+    const aura = document.getElementById('ketec-cursor-aura');
+    const ring = document.getElementById('ketec-cursor-ring');
+    const dot = document.getElementById('ketec-cursor-dot');
+    const labelEl = document.getElementById('ketec-cursor-label');
+
+    if (!root || !aura || !ring || !dot || prefersReducedMotion) return;
+    const isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!isFinePointer) return;
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let dotX = mouseX;
+    let dotY = mouseY;
+    let ringX = mouseX;
+    let ringY = mouseY;
+    let auraX = mouseX;
+    let auraY = mouseY;
+    let visible = false;
+    let rafId = 0;
+
+    const INTERACTIVE_SEL = 'a, button, [role="button"], .morph-card, .paint-swatch, input[type="range"]';
+
+    const resolveCursorLabel = (el) => {
+      if (!el) return '';
+      if (el.classList.contains('morph-card')) return 'VIRAR';
+      if (el.id === 'eco-bill-range') return 'ARRASTE';
+      if (el.id === 'sound-toggle-btn') return 'SOM';
+      if (el.classList.contains('paint-swatch')) return 'COR';
+      if (el.id === 'whatsapp-float' || el.id === 'eco-whatsapp-btn') return 'FALAR';
+      return '';
+    };
+
+    const isCyanContext = (target) => {
+      if (!(target instanceof Element)) return false;
+      return Boolean(
+        target.closest('#caixa-dagua') ||
+          target.closest('.water-pill') ||
+          target.closest('.is-cyan')
+      );
+    };
+
+    const tick = () => {
+      dotX += (mouseX - dotX) * 0.68;
+      dotY += (mouseY - dotY) * 0.68;
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+      auraX += (mouseX - auraX) * 0.09;
+      auraY += (mouseY - auraY) * 0.09;
+
+      dot.style.transform = `translate3d(${dotX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0)`;
+      ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
+      aura.style.transform = `translate3d(${auraX.toFixed(1)}px, ${auraY.toFixed(1)}px, 0)`;
+
+      if (visible) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    document.addEventListener(
+      'mousemove',
+      (ev) => {
+        mouseX = ev.clientX;
+        mouseY = ev.clientY;
+
+        if (!visible) {
+          visible = true;
+          dotX = ringX = auraX = mouseX;
+          dotY = ringY = auraY = mouseY;
+          root.classList.add('is-visible');
+          document.body.classList.add('has-custom-cursor');
+          if (!rafId) rafId = window.requestAnimationFrame(tick);
+        }
+
+        const interactive = ev.target instanceof Element ? ev.target.closest(INTERACTIVE_SEL) : null;
+        const label = resolveCursorLabel(interactive);
+        root.classList.toggle('is-hover', Boolean(interactive));
+        root.classList.toggle('is-labeled', Boolean(label));
+        root.classList.toggle('is-cyan', isCyanContext(ev.target));
+        if (labelEl && labelEl.textContent !== label) {
+          labelEl.textContent = label;
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mousedown', (ev) => {
+      if (!visible) return;
+      root.classList.add('is-down');
+
+      // Expanding click ripple burst (self-cleans after animation)
+      const ripple = document.createElement('span');
+      ripple.className = isCyanContext(ev.target)
+        ? 'ketec-cursor-ripple is-cyan'
+        : 'ketec-cursor-ripple';
+      ripple.style.setProperty('--rx', `${ev.clientX}px`);
+      ripple.style.setProperty('--ry', `${ev.clientY}px`);
+      document.body.appendChild(ripple);
+      ripple.addEventListener(
+        'animationend',
+        () => {
+          ripple.remove();
+        },
+        { once: true }
+      );
+    });
+
+    document.addEventListener('mouseup', () => {
+      root.classList.remove('is-down');
+    });
+
+    document.addEventListener('mouseleave', () => {
+      visible = false;
+      root.classList.remove('is-visible', 'is-down', 'is-hover', 'is-labeled');
+      document.body.classList.remove('has-custom-cursor');
+    });
+  }
+
+  /* ========================================================================
      BOOTSTRAP
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
@@ -2243,6 +2603,8 @@
     initPaintSprayAnimation();
     initProcessTimelineAnimation();
     initEconomiaSimulator();
+    initSoundEngine();
+    initCustomCursor();
     initPreloaderAndHero();
   });
 })();

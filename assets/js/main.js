@@ -553,6 +553,122 @@
   }
 
   /* ========================================================================
+     4.8 COMO FUNCIONA A ENERGIA SOLAR (ON-GRID, OFF-GRID E HÍBRIDO)
+     ======================================================================== */
+  function initSolarSystemsGuide() {
+    const panel = document.getElementById('solar-flow-panel');
+    const modeBtns = document.querySelectorAll('[data-solar-mode]');
+    const cards = document.querySelectorAll('[data-solar-card]');
+    if (!panel || modeBtns.length === 0) return;
+
+    const titleEl = document.getElementById('solar-flow-title');
+    const outageEl = document.getElementById('solar-flow-outage');
+    const summaryEl = document.getElementById('solar-flow-summary');
+    const gridNode = panel.querySelector('[data-flow-node="grid"]');
+    const batteryNode = panel.querySelector('[data-flow-node="battery"]');
+    const gridStatus = panel.querySelector('[data-flow-status="grid"]');
+    const batteryStatus = panel.querySelector('[data-flow-status="battery"]');
+    const gridDesc = panel.querySelector('[data-flow-desc="grid"]');
+    const batteryDesc = panel.querySelector('[data-flow-desc="battery"]');
+
+    const MODES = Object.freeze({
+      ongrid: {
+        title: 'Fluxo do Sistema On-Grid',
+        outage: 'Em queda de energia: desliga por segurança da rede',
+        gridLit: true,
+        gridStatus: 'Conectado',
+        gridDesc: 'Recebe o excedente e devolve em créditos para abater sua conta de luz.',
+        batteryLit: false,
+        batteryStatus: 'Não utiliza',
+        batteryDesc: 'Não usa baterias; a própria rede elétrica funciona como compensação.',
+        summary:
+          'No On-Grid, toda energia que sobra durante o dia é injetada na rede da concessionária e vira créditos para abater o consumo à noite — garantindo o melhor custo-benefício mensal.',
+      },
+      offgrid: {
+        title: 'Fluxo do Sistema Off-Grid',
+        outage: 'Sem vínculo com a rede: funciona de forma autônoma 24h',
+        gridLit: false,
+        gridStatus: 'Sem rede',
+        gridDesc: 'Não depende da concessionária; ideal onde não há rede elétrica.',
+        batteryLit: true,
+        batteryStatus: 'Armazenando',
+        batteryDesc: 'Guarda a energia gerada de dia para alimentar o imóvel à noite e em dias nublados.',
+        summary:
+          'No Off-Grid, o imóvel gera e armazena toda a própria energia em um banco de baterias — solução prática para sítios, fazendas e áreas rurais afastadas.',
+      },
+      hibrido: {
+        title: 'Fluxo do Sistema Híbrido',
+        outage: 'Em queda de energia: assume pelas baterias automaticamente',
+        gridLit: true,
+        gridStatus: 'Conectado',
+        gridDesc: 'Compensa créditos na conta de luz sempre que o banco de baterias está cheio.',
+        batteryLit: true,
+        batteryStatus: 'Backup ativo',
+        batteryDesc: 'Mantém reserva carregada para segurar equipamentos essenciais se faltar luz.',
+        summary:
+          'No Híbrido, você soma economia mensal com créditos na rede e segurança contra apagões — as baterias entram em ação automaticamente quando a energia da rua cai.',
+      },
+    });
+
+    const applyMode = (modeKey) => {
+      if (!Object.prototype.hasOwnProperty.call(MODES, modeKey)) return;
+      const cfg = MODES[modeKey];
+
+      panel.setAttribute('data-active-mode', modeKey);
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (outageEl) outageEl.textContent = cfg.outage;
+      if (summaryEl) summaryEl.textContent = cfg.summary;
+
+      if (gridNode) {
+        gridNode.classList.toggle('is-lit', cfg.gridLit);
+        gridNode.classList.toggle('is-muted', !cfg.gridLit);
+      }
+      if (batteryNode) {
+        batteryNode.classList.toggle('is-lit', cfg.batteryLit);
+        batteryNode.classList.toggle('is-muted', !cfg.batteryLit);
+      }
+      if (gridStatus) gridStatus.textContent = cfg.gridStatus;
+      if (batteryStatus) batteryStatus.textContent = cfg.batteryStatus;
+      if (gridDesc) gridDesc.textContent = cfg.gridDesc;
+      if (batteryDesc) batteryDesc.textContent = cfg.batteryDesc;
+
+      modeBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-solar-mode') === modeKey;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      cards.forEach((card) => {
+        const active = card.getAttribute('data-solar-card') === modeKey;
+        card.classList.toggle('is-active', active);
+      });
+    };
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-solar-mode');
+        if (key) applyMode(key);
+      });
+    });
+
+    cards.forEach((card) => {
+      const selectCard = () => {
+        const key = card.getAttribute('data-solar-card');
+        if (key) applyMode(key);
+      };
+      card.addEventListener('click', selectCard);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectCard();
+        }
+      });
+    });
+
+    applyMode('ongrid');
+  }
+
+  /* ========================================================================
      5. INTERACTIVE ECONOMIA SOLAR SIMULATOR
      ======================================================================== */
   function initEconomiaSimulator() {
@@ -839,6 +955,7 @@
     initHeroSolarCanvas();
     initSceneParticlesCanvas();
     initHouseTransformation();
+    initSolarSystemsGuide();
     initEconomiaSimulator();
     initPreloaderAndHero();
   });

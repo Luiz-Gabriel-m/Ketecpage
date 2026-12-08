@@ -588,8 +588,41 @@ body.preloading {
 
 #paint-scene-frame {
   width: 100%;
-  max-width: min(100%, calc(56vh * 960 / 520));
+  max-width: min(100%, calc(50vh * 960 / 520));
   aspect-ratio: 960 / 520;
+}
+
+.paint-fx-layer {
+  transition: opacity 0.42s ease;
+}
+
+.paint-finish-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #a1a1aa;
+  background: transparent;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.paint-finish-btn:hover {
+  color: #f4f4f5;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.paint-finish-btn.is-selected {
+  color: #fef3c7;
+  background: rgba(249, 115, 22, 0.16);
+  border-color: rgba(249, 115, 22, 0.48);
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.18);
 }
 
 .paint-swatch {

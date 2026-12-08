@@ -1039,6 +1039,9 @@
     const progressPct = document.getElementById('paint-progress-pct');
     const pills = document.querySelectorAll('[data-paint-target]');
     const swatches = document.querySelectorAll('[data-paint-color]');
+    const finishBtns = document.querySelectorAll('[data-paint-finish]');
+    const finishBadgeTextEl = document.getElementById('paint-finish-badge-text');
+    const floorQueimadoEl = document.getElementById('paint-floor-queimado');
     const stepCodeEl = document.getElementById('paint-step-code');
     const titleEl = document.getElementById('paint-step-title');
     const descEl = document.getElementById('paint-step-desc');
@@ -1072,39 +1075,245 @@
       },
     });
 
-    const stages = Object.freeze([
-      {
-        stop: 0.04,
-        code: 'Etapa 01',
-        title: 'Preparo e proteção da superfície',
-        desc: 'Correção de fissuras, lixamento, aplicação de selador e isolamento limpo com fita em rodapés e molduras.',
+    const FINISHES = Object.freeze({
+      airless: {
+        layerId: 'paint-fx-airless',
+        badge: 'PINTURA AIRLESS',
+        mistCount: 4,
+        mistScale: 1,
+        stages: [
+          {
+            stop: 0.04,
+            code: 'Etapa 01',
+            title: 'Preparo e proteção da superfície',
+            desc: 'Correção de fissuras, lixamento, aplicação de selador e isolamento limpo com fita em rodapés e molduras.',
+          },
+          {
+            stop: 0.36,
+            code: 'Etapa 02',
+            title: 'Aplicação uniforme com Airless',
+            desc: 'Passadas cruzadas com pulverização mecanizada garantem camada lisa, sem marcas de rolo ou respingos.',
+          },
+          {
+            stop: 0.68,
+            code: 'Etapa 03',
+            title: 'Cobertura total e homogênea',
+            desc: 'Fechamento completo de toda a parede com cor intensa, nivelamento perfeito e alto rendimento.',
+          },
+          {
+            stop: 0.98,
+            code: 'Etapa 04',
+            title: 'Remoção da fita e acabamento fino',
+            desc: 'Recortes limpos, ambiente protegido e entrega impecável pronta para uso residencial ou comercial.',
+          },
+        ],
       },
-      {
-        stop: 0.36,
-        code: 'Etapa 02',
-        title: 'Aplicação uniforme com pistola',
-        desc: 'Passadas cruzadas com pulverização controlada garantem camada lisa, sem marcas de rolo ou respingos.',
+      projetado: {
+        layerId: 'paint-fx-projetado',
+        badge: 'REVESTIMENTO PROJETADO',
+        mistCount: 6,
+        mistScale: 1.45,
+        stages: [
+          {
+            stop: 0.04,
+            code: 'Etapa 01',
+            title: 'Regularização e selador de fundo',
+            desc: 'Preparo rígido da base, correção de imperfeições e aplicação de fundo preparador para máxima aderência.',
+          },
+          {
+            stop: 0.36,
+            code: 'Etapa 02',
+            title: 'Projeção mecanizada do revestimento',
+            desc: 'Aplicação controlada de massa projetada com granulação uniforme em áreas internas, muros e fachadas.',
+          },
+          {
+            stop: 0.68,
+            code: 'Etapa 03',
+            title: 'Fechamento com relevo homogêneo',
+            desc: 'Preenchimento denso que protege contra chuva, sol e microfissuras com excelente durabilidade.',
+          },
+          {
+            stop: 0.98,
+            code: 'Etapa 04',
+            title: 'Acabamento projetado de alta resistência',
+            desc: 'Proteção externa e interna com visual arquitetônico uniforme, limpo e de baixíssima manutenção.',
+          },
+        ],
       },
-      {
-        stop: 0.68,
-        code: 'Etapa 03',
-        title: 'Cobertura total e homogênea',
-        desc: 'Fechamento completo de toda a parede com cor intensa, nivelamento perfeito e alto rendimento.',
+      textura: {
+        layerId: 'paint-fx-textura',
+        badge: 'TEXTURA DECORATIVA',
+        mistCount: 5,
+        mistScale: 1.25,
+        stages: [
+          {
+            stop: 0.04,
+            code: 'Etapa 01',
+            title: 'Preparo de base e isolamento',
+            desc: 'Nivelamento, selagem e isolamento preciso de cantos e esquadrias antes da aplicação da textura.',
+          },
+          {
+            stop: 0.36,
+            code: 'Etapa 02',
+            title: 'Aplicação da massa texturizada',
+            desc: 'Distribuição contínua da textura acrílica com controle de espessura para padrão limpo e sem emendas.',
+          },
+          {
+            stop: 0.68,
+            code: 'Etapa 03',
+            title: 'Desenho dos sulcos e relevo decorativo',
+            desc: 'Ranhuras alinhadas e acabamento uniforme que valorizam paredes de destaque, muros e fachadas.',
+          },
+          {
+            stop: 0.98,
+            code: 'Etapa 04',
+            title: 'Textura finalizada e protegida',
+            desc: 'Superfície resistente às intempéries com estética contemporânea e entrega de obra limpa.',
+          },
+        ],
       },
-      {
-        stop: 0.98,
-        code: 'Etapa 04',
-        title: 'Remoção da fita e acabamento fino',
-        desc: 'Recortes limpos, ambiente protegido e entrega impecável pronta para uso residencial ou comercial.',
+      queimado: {
+        layerId: 'paint-fx-queimado',
+        badge: 'CHÃO QUEIMADO',
+        mistCount: 3,
+        mistScale: 0.9,
+        stages: [
+          {
+            stop: 0.04,
+            code: 'Etapa 01',
+            title: 'Preparo e nivelamento do substrato',
+            desc: 'Limpeza técnica, regularização da superfície e primer de ancoragem para acabamento monolítico sem bolhas.',
+          },
+          {
+            stop: 0.36,
+            code: 'Etapa 02',
+            title: 'Camadas queimadas com desempenadeira',
+            desc: 'Aplicação manual em movimentos orgânicos criando o efeito manchado característico do chão queimado.',
+          },
+          {
+            stop: 0.68,
+            code: 'Etapa 03',
+            title: 'Queima e compactação mineral',
+            desc: 'Polimento controlado entre demãos para profundidade de tons, alta resistência ao tráfego e toque suave.',
+          },
+          {
+            stop: 0.98,
+            code: 'Etapa 04',
+            title: 'Selagem e brilho acetinado monolítico',
+            desc: 'Resina protetora de fácil limpeza que destaca as nuances do chão queimado em pisos e paredes.',
+          },
+        ],
       },
-    ]);
+      marmorizado: {
+        layerId: 'paint-fx-marmorizado',
+        badge: 'EFEITO MARMORIZADO',
+        mistCount: 3,
+        mistScale: 0.85,
+        stages: [
+          {
+            stop: 0.04,
+            code: 'Etapa 01',
+            title: 'Lixamento fino e fundo nivelador',
+            desc: 'Superfície perfeitamente lisa e selada para garantir reflexo uniforme no acabamento marmorizado.',
+          },
+          {
+            stop: 0.36,
+            code: 'Etapa 02',
+            title: 'Base mineral e composição dos veios',
+            desc: 'Aplicação em camadas finas com nuances orgânicas que reproduzem o movimento natural das pedras nobres.',
+          },
+          {
+            stop: 0.68,
+            code: 'Etapa 03',
+            title: 'Profundidade e desenho artístico',
+            desc: 'Sobreposição sutil de veios perolizados e contrastes elegantes para paredes de alto padrão.',
+          },
+          {
+            stop: 0.98,
+            code: 'Etapa 04',
+            title: 'Polimento espelhado e proteção final',
+            desc: 'Cera protetora e lustro refinado entregando brilho sofisticado e toque acetinado de mármore.',
+          },
+        ],
+      },
+    });
 
     let activePalette = PALETTES.terracota;
+    let activeFinishKey = 'airless';
+    let activeFinish = FINISHES.airless;
     let activeStage = -1;
     let paintProgress = 0;
     let targetP = 0;
     let currentP = 0;
     let rafId = null;
+
+    const syncStageCaption = (idx) => {
+      const stageList = activeFinish.stages;
+      const current = stageList[idx] || stageList[0];
+      if (stepCodeEl) stepCodeEl.textContent = current.code;
+      if (titleEl) titleEl.textContent = current.title;
+      if (descEl) descEl.textContent = current.desc;
+    };
+
+    const updateQueimadoFloor = () => {
+      if (!floorQueimadoEl) return;
+      const showFloor = activeFinishKey === 'queimado' && paintProgress >= 0.24;
+      floorQueimadoEl.setAttribute('opacity', showFloor ? '1' : '0');
+    };
+
+    const applyFinish = (key, fromUserClick = false) => {
+      if (!Object.prototype.hasOwnProperty.call(FINISHES, key)) return;
+      activeFinishKey = key;
+      activeFinish = FINISHES[key];
+
+      Object.keys(FINISHES).forEach((k) => {
+        const layer = document.getElementById(FINISHES[k].layerId);
+        if (layer) layer.setAttribute('opacity', k === key ? '1' : '0');
+      });
+
+      if (finishBadgeTextEl) {
+        finishBadgeTextEl.textContent = activeFinish.badge;
+      }
+
+      finishBtns.forEach((btn) => {
+        const selected = btn.getAttribute('data-paint-finish') === key;
+        btn.classList.toggle('is-selected', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
+
+      updateQueimadoFloor();
+      syncStageCaption(activeStage >= 0 ? activeStage : 0);
+
+      if (fromUserClick) {
+        if (paintProgress < 0.42) {
+          const top = track.getBoundingClientRect().top + window.scrollY;
+          const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+          window.scrollTo({
+            top: top + scrollable * 0.88,
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          });
+        } else if (!prefersReducedMotion) {
+          gsap.fromTo(
+            '#paint-satin-sheen',
+            { opacity: 0.75, attr: { x: -240 } },
+            {
+              attr: { x: 1020 },
+              opacity: 0,
+              duration: 0.65,
+              ease: 'power2.out',
+              overwrite: 'auto',
+            }
+          );
+        }
+      }
+    };
+
+    finishBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-paint-finish');
+        if (key) applyFinish(key, true);
+      });
+    });
 
     // Color swatch switcher (strict allowlist)
     const applyPalette = (key) => {
@@ -1224,13 +1433,15 @@
           const nx = (gx / 960) * cw;
           const ny = (gy / 520) * ch;
 
-          for (let k = 0; k < 4; k++) {
+          const count = activeFinish.mistCount || 4;
+          const scale = activeFinish.mistScale || 1;
+          for (let k = 0; k < count; k++) {
             drops.push({
               x: nx,
-              y: ny + (Math.random() - 0.5) * 10,
+              y: ny + (Math.random() - 0.5) * 12,
               vx: dir * (2.2 + Math.random() * 4.5),
               vy: (Math.random() - 0.5) * 3.8,
-              r: 1.1 + Math.random() * 2.2,
+              r: (1.1 + Math.random() * 2.2) * scale,
               life: 1,
               rgb: activePalette.rgb,
             });
@@ -1281,6 +1492,7 @@
       const pct = Math.round(p * 100);
       if (progressFill) progressFill.style.width = `${pct}%`;
       if (progressPct) progressPct.textContent = `${pct}%`;
+      updateQueimadoFloor();
 
       let idx = 0;
       if (p >= 0.8) idx = 3;
@@ -1296,10 +1508,7 @@
         btn.setAttribute('aria-selected', String(i === idx));
       });
 
-      const current = stages[idx];
-      if (stepCodeEl) stepCodeEl.textContent = current.code;
-      if (titleEl) titleEl.textContent = current.title;
-      if (descEl) descEl.textContent = current.desc;
+      syncStageCaption(idx);
     };
 
     const readTarget = () => {
@@ -1332,17 +1541,19 @@
     pills.forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.getAttribute('data-paint-target'));
-        if (!Number.isInteger(idx) || idx < 0 || idx >= stages.length) return;
+        const stageList = activeFinish.stages;
+        if (!Number.isInteger(idx) || idx < 0 || idx >= stageList.length) return;
         const top = track.getBoundingClientRect().top + window.scrollY;
         const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
         window.scrollTo({
-          top: top + scrollable * stages[idx].stop,
+          top: top + scrollable * stageList[idx].stop,
           behavior: prefersReducedMotion ? 'auto' : 'smooth',
         });
       });
     });
 
     applyPalette('terracota');
+    applyFinish('airless', false);
     targetP = readTarget();
     currentP = targetP;
     applyProgress(currentP);
@@ -1982,8 +2193,8 @@
       {
         num: '09',
         tag: 'Acabamento',
-        title: 'Pintura Airless',
-        desc: 'Preparo criterioso e pintura interna e externa com acabamento fino uniforme.',
+        title: 'Pintura & Texturas',
+        desc: 'Pintura Airless, projetados, texturas, chão queimado e efeito marmorizado.',
         img: './assets/services/pintura.jpg',
         href: '#pintura',
         accent: 'solar',
@@ -2534,7 +2745,10 @@
           playCardFlip();
         } else if (target.hasAttribute('data-eco-years')) {
           playHorizonChime();
-        } else if (target.classList.contains('paint-swatch')) {
+        } else if (
+          target.classList.contains('paint-swatch') ||
+          target.classList.contains('paint-finish-btn')
+        ) {
           playSprayBurst();
         } else if (target.classList.contains('water-pill')) {
           playStageStep(true);
@@ -2598,6 +2812,7 @@
       if (el.id === 'eco-bill-range') return 'ARRASTE';
       if (el.id === 'sound-toggle-btn') return 'SOM';
       if (el.classList.contains('paint-swatch')) return 'COR';
+      if (el.classList.contains('paint-finish-btn')) return 'EFEITO';
       if (el.id === 'whatsapp-float' || el.id === 'eco-whatsapp-btn') return 'FALAR';
       return '';
     };

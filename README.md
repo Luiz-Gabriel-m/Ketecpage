@@ -19,6 +19,6 @@ vercel --prod
 
 ## Contato Oficial
 - **Endereço:** Rua Santa Faustina, 190, Jardim Bom Jesus, Toledo - MG
-- **WhatsApp:** +55 35 9750-7875
+- **WhatsApp:** +55 11 93325-1331
 - **E-mail:** ketec.suporte@gmail.com
 - **Atendimento:** Sexta-feira — Somente com hora marcada

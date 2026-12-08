@@ -1,6 +1,6 @@
 # Ketec Instalações e Manutenção — Site Institucional
 
-Site institucional responsivo com scrollytelling interativo e simulador de economia solar para a **Ketec Instalações e Manutenção** (Toledo - MG).
+Site institucional responsivo com scrollytelling interativo e simulador de economia solar para a **Ketec Instalações e Manutenção** (atendimento em toda São Paulo e Minas Gerais).
 
 ## Estrutura
 - `index.html` — Estrutura HTML5 semântica, Tailwind CSS (CDN), GSAP + ScrollTrigger (CDN com SRI SHA-384).

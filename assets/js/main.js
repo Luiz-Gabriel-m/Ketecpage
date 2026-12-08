@@ -272,25 +272,22 @@
     const titleEl = document.getElementById('hero-main-title');
     const ruleEl = document.getElementById('hero-reveal-rule');
     const subEl = document.getElementById('hero-reveal-sub');
-    const tagsEl = document.getElementById('hero-reveal-tags');
     const cueEl = document.getElementById('hero-scroll-cue');
     const videoEl = document.getElementById('hero-bg-video');
 
-    if (!hero || !ruleEl || !subEl || !tagsEl) return;
+    if (!hero || !ruleEl || !subEl) return;
     if (prefersReducedMotion || typeof window.gsap === 'undefined') {
       return;
     }
 
     gsap.set(ruleEl, { scaleX: 0, opacity: 0, transformOrigin: 'center center' });
     gsap.set(subEl, { opacity: 0, y: 28, filter: 'blur(8px)' });
-    gsap.set(tagsEl, { opacity: 0, y: 22 });
 
     const heroScrollTl = gsap.timeline({ paused: true });
     heroScrollTl
       .to(titleEl, { y: -18, scale: 0.96, duration: 0.45, ease: 'power2.out' }, 0.05)
       .to(ruleEl, { scaleX: 1, opacity: 1, duration: 0.3, ease: 'power2.out' }, 0.12)
-      .to(subEl, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.42, ease: 'power2.out' }, 0.22)
-      .to(tagsEl, { opacity: 1, y: 0, duration: 0.36, ease: 'power2.out' }, 0.44);
+      .to(subEl, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.42, ease: 'power2.out' }, 0.22);
 
     if (cueEl) {
       heroScrollTl.to(cueEl, { opacity: 0.15, y: 10, duration: 0.35, ease: 'power1.out' }, 0.1);
@@ -1995,7 +1992,7 @@
         num: '10',
         tag: 'Entrega',
         title: 'Projeto Completo',
-        desc: 'Do diagnóstico técnico à entrega final chave na mão em Toledo - MG.',
+        desc: 'Do diagnóstico técnico à entrega final chave na mão em toda São Paulo e Minas Gerais.',
         img: './assets/services/projetos-execucao.jpg',
         href: '#processo',
         accent: 'solar',

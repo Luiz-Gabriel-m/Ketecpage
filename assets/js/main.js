@@ -1212,6 +1212,286 @@
   }
 
   /* ========================================================================
+     5.0 ECONOMIA SOLAR — SCROLLYTELLING GSAP + CANVAS 2D SAVINGS SPARKS
+     ======================================================================== */
+  function initEconomyScrollStory() {
+    const track = document.getElementById('eco-scroll-track');
+    const frame = document.getElementById('eco-story-frame');
+    const canvas = document.getElementById('eco-story-canvas');
+    const progressFill = document.getElementById('eco-story-progress-fill');
+    const progressPct = document.getElementById('eco-story-progress-pct');
+    const stepCodeEl = document.getElementById('eco-story-step-code');
+    const titleEl = document.getElementById('eco-story-title');
+    const descEl = document.getElementById('eco-story-desc');
+    const pills = document.querySelectorAll('.eco-story-pill');
+
+    const billValEl = document.getElementById('eco-scene-bill-val');
+    const invReadoutEl = document.getElementById('eco-inv-readout');
+    const meterCaptionEl = document.getElementById('eco-meter-caption');
+    const savedValEl = document.getElementById('eco-scene-saved-val');
+    const savedSubEl = document.getElementById('eco-scene-saved-sub');
+
+    if (!track || typeof window.gsap === 'undefined') return;
+
+    const STAGES = Object.freeze([
+      {
+        code: 'Etapa 01',
+        title: 'Conta de luz pesando todo mês',
+        desc: 'Sem energia solar, todo mês o valor da fatura vai embora sem gerar retorno para o imóvel.',
+        stop: 0,
+      },
+      {
+        code: 'Etapa 02',
+        title: 'Painéis Ketec transformam sol em energia limpa',
+        desc: 'Os módulos captam a radiação solar e o inversor abastece o imóvel com créditos automáticos.',
+        stop: 0.36,
+      },
+      {
+        code: 'Etapa 03',
+        title: 'Sua fatura cai até 88% no medidor',
+        desc: 'A conta de R$ 800 cai para a taxa mínima (~R$ 95/mês) enquanto o relógio injeta excedentes.',
+        stop: 0.68,
+      },
+      {
+        code: 'Etapa 04',
+        title: 'Economia acumulada que se paga em poucos anos',
+        desc: 'O sistema se paga entre 3 e 4 anos e continua gerando economia real por mais de 25 anos.',
+        stop: 0.96,
+      },
+    ]);
+
+    const formatBRL = (val) =>
+      new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL',
+        maximumFractionDigits: 0,
+      }).format(val);
+
+    // Initialize GSAP transforms cleanly
+    gsap.set('#eco-scene-sun', { opacity: 0, scale: 0.82, transformOrigin: '132px 88px' });
+    gsap.set('#eco-meter-needle', { rotation: 62, transformOrigin: '0px 8px' });
+    gsap.set('#eco-scene-bill-bar', { scaleX: 1, transformOrigin: 'left center' });
+    gsap.set(['#eco-col-1', '#eco-col-5', '#eco-col-10', '#eco-col-25'], {
+      scaleY: 0,
+      transformOrigin: 'bottom center',
+    });
+    gsap.set('#eco-coins-group', { opacity: 0, y: 18, scale: 0.85, transformOrigin: 'center center' });
+    gsap.set('#eco-payback-pill', { opacity: 0, y: 10 });
+    gsap.set('#eco-cut-badge', { opacity: 0, y: 8 });
+
+    const ecoTl = gsap.timeline({ paused: true });
+
+    // Stage 2 (0.18 -> 0.48): Sun rises, panels & inverter ignite, money drain fades out
+    ecoTl
+      .to('#eco-money-drain', { opacity: 0, duration: 0.14, ease: 'power1.out' }, 0.18)
+      .to('#eco-scene-sun', { opacity: 1, scale: 1, duration: 0.18, ease: 'power2.out' }, 0.2)
+      .to('#eco-story-panels', { opacity: 1, duration: 0.16, ease: 'power2.out' }, 0.24)
+      .to('#eco-wire-pv-inv', { opacity: 1, duration: 0.12 }, 0.28)
+      .to('#eco-story-inverter', { opacity: 1, duration: 0.16, ease: 'power2.out' }, 0.3)
+
+      // Stage 3 (0.45 -> 0.72): Energy flows to cut the bill (-88%), needle reverses to cyan
+      .to('#eco-wire-inv-bill', { opacity: 1, duration: 0.12 }, 0.45)
+      .to('#eco-cut-badge', { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.48)
+      .to('#eco-scene-bill-bar', { scaleX: 0.14, duration: 0.22, ease: 'power2.inOut' }, 0.48)
+      .to('#eco-meter-needle', { rotation: -58, duration: 0.24, ease: 'power2.inOut' }, 0.48)
+      .to('#eco-meter-arc-red', { opacity: 0.14, duration: 0.18 }, 0.5)
+      .to('#eco-meter-arc-cyan', { opacity: 1, duration: 0.18 }, 0.52)
+      .to('#eco-bill-alert-pill', { opacity: 0, duration: 0.1 }, 0.54)
+      .to('#eco-bill-safe-pill', { opacity: 1, duration: 0.12 }, 0.56)
+
+      // Stage 4 (0.64 -> 0.96): Green savings flow into vault, 1/5/10/25yr bars grow & gold R$ coins pop
+      .to('#eco-wire-inv-vault', { opacity: 1, duration: 0.12 }, 0.62)
+      .to('#eco-col-1', { scaleY: 1, duration: 0.12, ease: 'power2.out' }, 0.66)
+      .to('#eco-col-5', { scaleY: 1, duration: 0.13, ease: 'power2.out' }, 0.71)
+      .to('#eco-col-10', { scaleY: 1, duration: 0.14, ease: 'power2.out' }, 0.76)
+      .to('#eco-col-25', { scaleY: 1, duration: 0.16, ease: 'back.out(1.2)' }, 0.81)
+      .to('#eco-coins-group', { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: 'back.out(1.6)' }, 0.84)
+      .to('#eco-payback-pill', { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.88);
+
+    let activeIdx = -1;
+    let targetP = 0;
+    let currentP = 0;
+    let rafId = null;
+
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+    const applyProgress = (raw) => {
+      const p = clamp01(Number(raw) || 0);
+      ecoTl.progress(p);
+
+      const pct = Math.round(p * 100);
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (progressPct) progressPct.textContent = `${pct}%`;
+
+      // Dynamic SVG numerical readouts synced to scroll
+      const billDropT = clamp01((p - 0.46) / 0.24);
+      const liveBill = Math.round(800 - billDropT * 705);
+      if (billValEl) {
+        billValEl.textContent = billDropT > 0.85 ? `~${formatBRL(liveBill)}` : formatBRL(liveBill);
+      }
+
+      const genT = clamp01((p - 0.22) / 0.34);
+      if (invReadoutEl) {
+        invReadoutEl.textContent = `${Math.round(genT * 858)} kWh`;
+      }
+
+      if (meterCaptionEl) {
+        meterCaptionEl.textContent = p >= 0.56 ? 'CRÉDITOS SOLARES ATIVOS' : 'CONSUMO DA REDE';
+      }
+
+      const saveT = clamp01((p - 0.58) / 0.4);
+      const easedSave = Math.pow(saveT, 1.35);
+      const liveSaved = Math.round(easedSave * 211500);
+      if (savedValEl) {
+        savedValEl.textContent = formatBRL(liveSaved);
+      }
+      if (savedSubEl) {
+        if (p < 0.25) savedSubEl.textContent = 'Aguardando geração solar...';
+        else if (p < 0.58) savedSubEl.textContent = 'Energia limpa sendo convertida no inversor';
+        else if (p < 0.82) savedSubEl.textContent = 'Economia mensal de ~R$ 705 acumulando';
+        else savedSubEl.textContent = 'Projeção acumulada em 25 anos';
+      }
+
+      const idx = p < 0.24 ? 0 : p < 0.52 ? 1 : p < 0.78 ? 2 : 3;
+      if (idx !== activeIdx) {
+        activeIdx = idx;
+        const st = STAGES[idx];
+        if (stepCodeEl) stepCodeEl.textContent = st.code;
+        if (titleEl) titleEl.textContent = st.title;
+        if (descEl) descEl.textContent = st.desc;
+
+        pills.forEach((pill, i) => {
+          const isAct = i === idx;
+          pill.classList.toggle('is-active', isAct);
+          pill.classList.toggle('is-completed', i < idx);
+          pill.setAttribute('aria-selected', String(isAct));
+        });
+      }
+    };
+
+    const readScrollTarget = () => {
+      const rect = track.getBoundingClientRect();
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      return clamp01(-rect.top / maxScroll);
+    };
+
+    const renderLoop = () => {
+      const diff = targetP - currentP;
+      if (Math.abs(diff) > 0.0005) {
+        currentP += diff * 0.16;
+        applyProgress(currentP);
+        rafId = window.requestAnimationFrame(renderLoop);
+      } else {
+        currentP = targetP;
+        applyProgress(currentP);
+        rafId = null;
+      }
+    };
+
+    const onScroll = () => {
+      targetP = readScrollTarget();
+      if (prefersReducedMotion) {
+        currentP = targetP;
+        applyProgress(currentP);
+        return;
+      }
+      if (!rafId) rafId = window.requestAnimationFrame(renderLoop);
+    };
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const idx = Number(pill.getAttribute('data-eco-story-target'));
+        if (!Number.isInteger(idx) || idx < 0 || idx >= STAGES.length) return;
+        const trackTop = track.getBoundingClientRect().top + window.scrollY;
+        const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+        window.scrollTo({
+          top: trackTop + STAGES[idx].stop * maxScroll,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+      });
+    });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    applyProgress(prefersReducedMotion ? 1 : readScrollTarget());
+
+    // Live Canvas 2D Solar & Golden Savings Particle Overlay
+    if (canvas && frame && !prefersReducedMotion) {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let w = 0;
+      let h = 0;
+      let isVis = false;
+      let pRaf = 0;
+
+      const resizeCanvas = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = frame.clientWidth || 960;
+        h = frame.clientHeight || 500;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      const sparks = Array.from({ length: 28 }, (_, i) => ({
+        x: 0.72 + ((i * 37) % 24) / 100,
+        y: 0.32 + ((i * 53) % 44) / 100,
+        vy: 0.18 + (i % 5) * 0.08,
+        r: 1.4 + (i % 3) * 0.9,
+        phase: i * 0.7,
+      }));
+
+      const drawParticles = (t) => {
+        ctx.clearRect(0, 0, w, h);
+
+        // Golden rising savings sparkles when Stage 4 is building (currentP > 0.62)
+        const saveAlpha = clamp01((currentP - 0.62) / 0.25);
+        if (saveAlpha > 0.02) {
+          for (let i = 0; i < sparks.length; i++) {
+            const sp = sparks[i];
+            sp.y -= (sp.vy * 0.004);
+            if (sp.y < 0.22) sp.y = 0.74;
+            const px = (sp.x + Math.sin(t * 0.002 + sp.phase) * 0.008) * w;
+            const py = sp.y * h;
+            const pulse = 0.45 + 0.55 * Math.sin(t * 0.004 + sp.phase);
+            const alpha = saveAlpha * pulse * 0.75;
+
+            ctx.beginPath();
+            ctx.arc(px, py, sp.r, 0, Math.PI * 2);
+            ctx.fillStyle = i % 3 === 0
+              ? `rgba(134, 239, 172, ${alpha.toFixed(3)})`
+              : `rgba(253, 224, 71, ${alpha.toFixed(3)})`;
+            ctx.fill();
+          }
+        }
+
+        if (isVis) pRaf = window.requestAnimationFrame(drawParticles);
+        else pRaf = 0;
+      };
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              isVis = entry.isIntersecting;
+              if (isVis) {
+                resizeCanvas();
+                if (!pRaf) pRaf = window.requestAnimationFrame(drawParticles);
+              }
+            });
+          },
+          { threshold: 0.05 }
+        );
+        io.observe(track);
+      }
+
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      resizeCanvas();
+    }
+  }
+
+  /* ========================================================================
      5. INTERACTIVE ECONOMIA SOLAR SIMULATOR (WITH GSAP VISUAL ANIMATIONS)
      ======================================================================== */
   function initEconomiaSimulator() {
@@ -2602,6 +2882,7 @@
     initSolarSystemsGuide();
     initPaintSprayAnimation();
     initProcessTimelineAnimation();
+    initEconomyScrollStory();
     initEconomiaSimulator();
     initSoundEngine();
     initCustomCursor();

@@ -1535,597 +1535,212 @@
   }
 
   /* ========================================================================
-     5. ECONOMIA SOLAR UNIFICADA (SIMULADOR + ANIMAÇÃO GSAP AO VIVO)
+     5. ECONOMIA SOLAR — ANIMAÇÃO GSAP NA ROLAGEM + CANVAS 2D SPARKS
      ======================================================================== */
   function initEconomiaSimulator() {
-    const ecoSection = document.getElementById('economia');
-    const billRange = document.getElementById('eco-bill-range');
-    const billDisplay = document.getElementById('eco-bill-display');
-    const minusBtn = document.getElementById('eco-bill-minus');
-    const plusBtn = document.getElementById('eco-bill-plus');
-    const presetBtns = document.querySelectorAll('[data-eco-preset]');
-    const profileBtns = document.querySelectorAll('[data-eco-profile]');
-    const roofBtns = document.querySelectorAll('[data-eco-roof]');
-    const horizonBtns = document.querySelectorAll('[data-eco-years]');
-    const horizonLabel = document.getElementById('eco-horizon-label');
-    const totalSavingsEl = document.getElementById('eco-total-savings');
-    const reductionBadge = document.getElementById('eco-reduction-badge');
-    const barBeforeVal = document.getElementById('eco-bar-before-val');
-    const barBeforeFill = document.getElementById('eco-bar-before-fill');
-    const barAfterVal = document.getElementById('eco-bar-after-val');
-    const barAfterFill = document.getElementById('eco-bar-after-fill');
-    const panelCountLabel = document.getElementById('eco-panel-count-label');
-    const panelsVisual = document.getElementById('eco-panels-visual');
-    const outKwp = document.getElementById('eco-out-kwp');
-    const outGen = document.getElementById('eco-out-gen');
-    const outMonthly = document.getElementById('eco-out-monthly');
-    const waBtn = document.getElementById('eco-whatsapp-btn');
-
-    const shimmerEl = document.getElementById('eco-card-shimmer');
-    const replayBtn = document.getElementById('eco-replay-btn');
-    const stagePills = document.querySelectorAll('.eco-story-pill');
-    const stageTitleEl = document.getElementById('eco-story-title');
-    const stageDescEl = document.getElementById('eco-story-desc');
+    const track = document.getElementById('eco-scroll-track');
     const frame = document.getElementById('eco-story-frame');
     const canvas = document.getElementById('eco-story-canvas');
+    const progressFill = document.getElementById('eco-story-progress-fill');
+    const progressPct = document.getElementById('eco-story-progress-pct');
+    const stepCodeEl = document.getElementById('eco-story-step-code');
+    const titleEl = document.getElementById('eco-story-title');
+    const descEl = document.getElementById('eco-story-desc');
+    const pills = document.querySelectorAll('.eco-story-pill');
 
-    const svgBillVal = document.getElementById('eco-scene-bill-val');
-    const svgDrainVal = document.getElementById('eco-scene-drain-val');
-    const svgPanelsLabel = document.getElementById('eco-scene-panels-label');
-    const svgInvReadout = document.getElementById('eco-inv-readout');
-    const svgCutText = document.getElementById('eco-scene-cut-text');
-    const svgMeterCaption = document.getElementById('eco-meter-caption');
-    const svgSavedVal = document.getElementById('eco-scene-saved-val');
-    const svgSavedSub = document.getElementById('eco-scene-saved-sub');
-    const colRects = document.querySelectorAll('[data-eco-col]');
+    const billValEl = document.getElementById('eco-scene-bill-val');
+    const invReadoutEl = document.getElementById('eco-inv-readout');
+    const meterCaptionEl = document.getElementById('eco-meter-caption');
+    const savedValEl = document.getElementById('eco-scene-saved-val');
+    const savedSubEl = document.getElementById('eco-scene-saved-sub');
 
-    if (!billRange || !waBtn) return;
+    if (!track || typeof window.gsap === 'undefined') return;
 
-    const WHATSAPP_NUMBER = '553597507875';
-    const WHATSAPP_ORIGIN_PATTERN = /^https:\/\/wa\.me\/553597507875\?text=/;
-    const TARIFF_BRL_KWH = 0.95;
-    const KWH_PER_KWP_MONTH = 130;
-    const PANEL_KWP = 0.55;
-    const BILL_MIN = 250;
-    const BILL_MAX = 10000;
-    const MIN_FEE = Object.freeze({
-      Residencial: 65,
-      Comercial: 95,
-      Predial: 110,
-      Usina: 100,
-    });
-    const VALID_ROOFS = new Set(['Cerâmico', 'Metálico', 'Fibrocimento', 'Laje / Solo']);
-    const VALID_HORIZONS = new Set([1, 5, 10, 25]);
     const STAGES = Object.freeze([
       {
+        code: 'Etapa 01',
+        title: 'Conta de luz pesando todo mês',
+        desc: 'Sem energia solar, todo mês o valor da fatura vai embora sem gerar retorno para o imóvel.',
         stop: 0,
-        title: 'Etapa 01 — Conta atual sem energia solar',
-        desc: 'Todo mês esse valor sai do bolso para a concessionária sem gerar retorno.',
       },
       {
-        stop: 0.38,
-        title: 'Etapa 02 — Painéis Ketec gerando energia limpa',
-        desc: 'O sol abastece o imóvel e o inversor converte a geração em créditos.',
+        code: 'Etapa 02',
+        title: 'Painéis Ketec transformam sol em energia limpa',
+        desc: 'Os módulos captam a radiação solar e o inversor abastece o imóvel com créditos automáticos.',
+        stop: 0.35,
       },
       {
-        stop: 0.72,
-        title: 'Etapa 03 — Fatura reduzida para a taxa mínima',
-        desc: 'O consumo da rede despenca e o relógio passa a injetar excedentes.',
+        code: 'Etapa 03',
+        title: 'Sua fatura cai até 88% no medidor',
+        desc: 'A conta de R$ 800 cai para a taxa mínima (~R$ 95/mês) enquanto o relógio injeta excedentes.',
+        stop: 0.68,
       },
       {
-        stop: 1,
-        title: 'Etapa 04 — Economia acumulada em tempo real',
-        desc: 'Ajuste sua conta ao lado para ver o sistema e o retorno reagirem ao vivo.',
+        code: 'Etapa 04',
+        title: 'Economia acumulada que se paga em poucos anos',
+        desc: 'O sistema se paga entre 3 e 4 anos e continua gerando economia real por mais de 25 anos.',
+        stop: 0.98,
       },
     ]);
 
-    const canAnimate = !prefersReducedMotion && typeof window.gsap !== 'undefined';
-    let lastWaOpenAt = 0;
-    let hasEntered = !canAnimate;
-    let currentStageProgress = canAnimate ? 0 : 1;
-    let sparkBoost = 0;
-
-    const state = {
-      profile: 'Residencial',
-      roof: 'Cerâmico',
-      bill: Number(billRange.value) || 800,
-      years: 25,
-      lastRenderedTiles: -1,
-      result: {
-        panels: 12,
-        kwp: 6.6,
-        monthlyGen: 858,
-        monthlySavings: 705,
-        residualBill: 95,
-        reductionPct: 88,
-        projectedSavings: 211500,
-        afterPct: 12,
-      },
-    };
-
-    const animNums = {
-      savings: 0,
-      monthly: 0,
-      kwp: 0,
-      gen: 0,
-      reduction: 0,
-    };
-
-    const clamp01 = (v) => Math.max(0, Math.min(1, v));
     const formatBRL = (val) =>
       new Intl.NumberFormat('pt-BR', {
         style: 'currency',
         currency: 'BRL',
         maximumFractionDigits: 0,
       }).format(val);
-    const formatDec = (val) =>
-      new Intl.NumberFormat('pt-BR', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      }).format(val);
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
-    // Build GSAP visual timeline for the live SVG scene
-    let sceneTl = null;
-    const tlProxy = { p: canAnimate ? 0 : 1 };
+    // Initialize all GSAP transforms cleanly
+    gsap.set('#eco-scene-sun', { opacity: 0, scale: 0.82, transformOrigin: '132px 84px' });
+    gsap.set('#eco-meter-needle', { rotation: 62, transformOrigin: '0px 8px' });
+    gsap.set('#eco-scene-bill-bar', { scaleX: 1, opacity: 1, transformOrigin: 'left center' });
+    gsap.set('#eco-scene-bill-bar-safe', { opacity: 0 });
+    gsap.set(['#eco-col-1', '#eco-col-5', '#eco-col-10', '#eco-col-25'], {
+      scaleY: 0,
+      transformOrigin: 'bottom center',
+    });
+    gsap.set('#eco-coins-group', { opacity: 0, y: 18, scale: 0.85, transformOrigin: 'center center' });
+    gsap.set('#eco-payback-pill', { opacity: 0, y: 10 });
+    gsap.set('#eco-cut-badge', { opacity: 0, y: 8 });
 
-    const syncSvgNumbersForProgress = (p) => {
-      const r = state.result;
-      const billDropT = clamp01((p - 0.46) / 0.24);
-      const liveBill = Math.round(state.bill - billDropT * (state.bill - r.residualBill));
+    const ecoTl = gsap.timeline({ paused: true });
 
-      if (svgBillVal) {
-        svgBillVal.textContent = billDropT > 0.85 ? `~${formatBRL(liveBill)}` : formatBRL(liveBill);
-      }
-      if (svgDrainVal) {
-        svgDrainVal.textContent = `- ${formatBRL(state.bill * 12)}/ano`;
-      }
-      if (svgPanelsLabel) {
-        svgPanelsLabel.textContent = `${r.panels} PLACAS KETEC SOLAR`;
-      }
-      if (svgInvReadout) {
-        const genT = clamp01((p - 0.2) / 0.32);
-        svgInvReadout.textContent = `${Math.round(genT * r.monthlyGen).toLocaleString('pt-BR')} kWh`;
-      }
-      if (svgCutText) {
-        svgCutText.textContent = `CONTA −${r.reductionPct}%`;
-      }
-      if (svgMeterCaption) {
-        svgMeterCaption.textContent = p >= 0.56 ? 'CRÉDITOS SOLARES ATIVOS' : 'CONSUMO DA REDE';
-      }
+    // Stage 2 (0.16 -> 0.45): Sun rises, panels & inverter ignite, orange cable glows
+    ecoTl
+      .to('#eco-money-drain', { opacity: 0, duration: 0.14, ease: 'power1.out' }, 0.16)
+      .to('#eco-scene-sun', { opacity: 1, scale: 1, duration: 0.18, ease: 'power2.out' }, 0.18)
+      .to('#eco-story-panels', { opacity: 1, duration: 0.16, ease: 'power2.out' }, 0.22)
+      .to('#eco-wire-pv-inv', { opacity: 1, duration: 0.14 }, 0.26)
+      .to('#eco-story-inverter', { opacity: 1, duration: 0.16, ease: 'power2.out' }, 0.28)
 
-      const saveT = clamp01((p - 0.56) / 0.42);
-      const shownSaved = p >= 0.99 ? Math.round(animNums.savings) : Math.round(Math.pow(saveT, 1.25) * r.projectedSavings);
-      if (svgSavedVal) {
-        svgSavedVal.textContent = formatBRL(shownSaved);
-      }
-      if (svgSavedSub) {
-        const horizonTxt = state.years === 1 ? '1 ano' : `${state.years} anos`;
-        if (p < 0.25) svgSavedSub.textContent = 'Aguardando geração solar...';
-        else if (p < 0.56) svgSavedSub.textContent = `Gerando ~${r.monthlyGen.toLocaleString('pt-BR')} kWh/mês`;
-        else if (p < 0.85) svgSavedSub.textContent = `Economia de ~${formatBRL(r.monthlySavings)}/mês`;
-        else svgSavedSub.textContent = `Projeção acumulada em ${horizonTxt}`;
-      }
+      // Stage 3 (0.44 -> 0.72): Cyan cable glows, red bar shrinks & turns clean cyan-green, needle swings
+      .to('#eco-wire-inv-bill', { opacity: 1, duration: 0.12 }, 0.44)
+      .to('#eco-cut-badge', { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.46)
+      .to('#eco-scene-bill-bar', { scaleX: 0.14, duration: 0.2, ease: 'power2.inOut' }, 0.46)
+      .to('#eco-scene-bill-bar', { opacity: 0, duration: 0.08 }, 0.62)
+      .to('#eco-scene-bill-bar-safe', { opacity: 1, duration: 0.1 }, 0.62)
+      .to('#eco-meter-needle', { rotation: -58, duration: 0.24, ease: 'power2.inOut' }, 0.46)
+      .to('#eco-meter-arc-red', { opacity: 0.14, duration: 0.18 }, 0.48)
+      .to('#eco-meter-arc-cyan', { opacity: 1, duration: 0.18 }, 0.5)
+      .to('#eco-bill-alert-pill', { opacity: 0, duration: 0.1 }, 0.52)
+      .to('#eco-bill-safe-pill', { opacity: 1, duration: 0.12 }, 0.54)
 
-      // Dynamic bill bar scale at the end of Stage 3 matches real residual ratio!
-      const billBar = document.getElementById('eco-scene-bill-bar');
-      if (billBar && canAnimate) {
-        const minScale = Math.max(0.08, Math.min(0.36, r.afterPct / 100));
-        const scaleX = 1 - billDropT * (1 - minScale);
-        gsap.set(billBar, { scaleX });
-      }
-    };
+      // Stage 4 (0.62 -> 0.96): Green cable glows, 1/5/10/25yr bars grow, R$ coins & payback badge pop
+      .to('#eco-wire-inv-vault', { opacity: 1, duration: 0.12 }, 0.62)
+      .to('#eco-col-1', { scaleY: 1, duration: 0.12, ease: 'power2.out' }, 0.66)
+      .to('#eco-col-5', { scaleY: 1, duration: 0.13, ease: 'power2.out' }, 0.71)
+      .to('#eco-col-10', { scaleY: 1, duration: 0.14, ease: 'power2.out' }, 0.76)
+      .to('#eco-col-25', { scaleY: 1, duration: 0.16, ease: 'back.out(1.2)' }, 0.81)
+      .to('#eco-coins-group', { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: 'back.out(1.6)' }, 0.84)
+      .to('#eco-payback-pill', { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.88);
 
-    const setActiveStageUI = (p) => {
-      const idx = p < 0.22 ? 0 : p < 0.55 ? 1 : p < 0.84 ? 2 : 3;
-      const st = STAGES[idx];
-      if (stageTitleEl) stageTitleEl.textContent = st.title;
-      if (stageDescEl) stageDescEl.textContent = st.desc;
-      stagePills.forEach((pill, i) => {
-        const isAct = i === idx;
-        pill.classList.toggle('is-active', isAct);
-        pill.classList.toggle('is-completed', i < idx);
-        pill.setAttribute('aria-selected', String(isAct));
-      });
-    };
+    let activeIdx = -1;
+    let targetP = 0;
+    let currentP = 0;
+    let rafId = 0;
 
-    const applySceneProgress = (raw) => {
+    const applyProgress = (raw) => {
       const p = clamp01(Number(raw) || 0);
-      currentStageProgress = p;
-      if (sceneTl) sceneTl.progress(p);
-      syncSvgNumbersForProgress(p);
-      setActiveStageUI(p);
-    };
+      ecoTl.progress(p);
 
-    if (canAnimate) {
-      gsap.set('#eco-scene-sun', { opacity: 0, scale: 0.82, transformOrigin: '132px 88px' });
-      gsap.set('#eco-meter-needle', { rotation: 62, transformOrigin: '0px 8px' });
-      gsap.set('#eco-scene-bill-bar', { scaleX: 1, transformOrigin: 'left center' });
-      gsap.set(['#eco-col-1', '#eco-col-5', '#eco-col-10', '#eco-col-25'], {
-        scaleY: 0,
-        transformOrigin: 'bottom center',
-      });
-      gsap.set('#eco-coins-group', { opacity: 0, y: 18, scale: 0.85, transformOrigin: 'center center' });
-      gsap.set('#eco-payback-pill', { opacity: 0, y: 10 });
-      gsap.set('#eco-cut-badge', { opacity: 0, y: 8 });
+      const pct = Math.round(p * 100);
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (progressPct) progressPct.textContent = `${pct}%`;
 
-      sceneTl = gsap.timeline({ paused: true });
-      sceneTl
-        .to('#eco-money-drain', { opacity: 0, duration: 0.14, ease: 'power1.out' }, 0.18)
-        .to('#eco-scene-sun', { opacity: 1, scale: 1, duration: 0.18, ease: 'power2.out' }, 0.2)
-        .to('#eco-story-panels', { opacity: 1, duration: 0.16, ease: 'power2.out' }, 0.24)
-        .to('#eco-wire-pv-inv', { opacity: 1, duration: 0.12 }, 0.28)
-        .to('#eco-story-inverter', { opacity: 1, duration: 0.16, ease: 'power2.out' }, 0.3)
-        .to('#eco-wire-inv-bill', { opacity: 1, duration: 0.12 }, 0.45)
-        .to('#eco-cut-badge', { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.48)
-        .to('#eco-meter-needle', { rotation: -58, duration: 0.24, ease: 'power2.inOut' }, 0.48)
-        .to('#eco-meter-arc-red', { opacity: 0.14, duration: 0.18 }, 0.5)
-        .to('#eco-meter-arc-cyan', { opacity: 1, duration: 0.18 }, 0.52)
-        .to('#eco-bill-alert-pill', { opacity: 0, duration: 0.1 }, 0.54)
-        .to('#eco-bill-safe-pill', { opacity: 1, duration: 0.12 }, 0.56)
-        .to('#eco-wire-inv-vault', { opacity: 1, duration: 0.12 }, 0.62)
-        .to('#eco-col-1', { scaleY: 1, duration: 0.12, ease: 'power2.out' }, 0.66)
-        .to('#eco-col-5', { scaleY: 1, duration: 0.13, ease: 'power2.out' }, 0.71)
-        .to('#eco-col-10', { scaleY: 1, duration: 0.14, ease: 'power2.out' }, 0.76)
-        .to('#eco-col-25', { scaleY: 1, duration: 0.16, ease: 'back.out(1.2)' }, 0.81)
-        .to('#eco-coins-group', { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: 'back.out(1.6)' }, 0.84)
-        .to('#eco-payback-pill', { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.88);
-    }
-
-    const highlightActiveHorizonCol = () => {
-      colRects.forEach((rect) => {
-        const yrs = Number(rect.getAttribute('data-eco-col'));
-        const isCurrent = yrs === state.years;
-        rect.setAttribute('opacity', isCurrent ? '1' : '0.45');
-        if (isCurrent) rect.setAttribute('filter', 'url(#eco-glow)');
-        else rect.removeAttribute('filter');
-      });
-    };
-
-    const playShimmerSweep = () => {
-      if (!canAnimate || !shimmerEl) return;
-      gsap.killTweensOf(shimmerEl);
-      gsap.fromTo(
-        shimmerEl,
-        { x: '-110%', opacity: 0 },
-        {
-          x: '125%',
-          opacity: 0.85,
-          duration: 0.7,
-          ease: 'power2.inOut',
-          onComplete: () => gsap.set(shimmerEl, { opacity: 0, x: '-110%' }),
-        }
-      );
-    };
-
-    const scrubSceneTo = (targetStop, duration = 0.85) => {
-      if (!canAnimate) {
-        applySceneProgress(targetStop);
-        return;
-      }
-      gsap.killTweensOf(tlProxy);
-      gsap.to(tlProxy, {
-        p: targetStop,
-        duration,
-        ease: 'power2.inOut',
-        onUpdate: () => applySceneProgress(tlProxy.p),
-      });
-    };
-
-    const playFullSequence = () => {
-      hasEntered = true;
-      sparkBoost = 1;
-      if (!canAnimate) {
-        applySceneProgress(1);
-        return;
-      }
-      tlProxy.p = 0;
-      applySceneProgress(0);
-      gsap.killTweensOf(tlProxy);
-      gsap.to(tlProxy, {
-        p: 1,
-        duration: 2.4,
-        ease: 'power2.inOut',
-        onUpdate: () => applySceneProgress(tlProxy.p),
-      });
-      if (barBeforeFill) {
-        gsap.fromTo(barBeforeFill, { scaleX: 0 }, { scaleX: 1, duration: 0.65, ease: 'power2.out' });
-      }
-      playShimmerSweep();
-    };
-
-    const animatePanelTiles = () => {
-      if (!canAnimate || !panelsVisual) return;
-      const tiles = panelsVisual.querySelectorAll('.eco-pv-tile, .eco-pv-more');
-      if (!tiles.length) return;
-      gsap.killTweensOf(tiles);
-      gsap.fromTo(
-        tiles,
-        { opacity: 0, y: 6, scale: 0.88 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.24, stagger: 0.016, ease: 'power2.out' }
-      );
-    };
-
-    const renderPanelTiles = (totalPanels, animate = false) => {
-      if (!panelsVisual || totalPanels === state.lastRenderedTiles) return;
-      state.lastRenderedTiles = totalPanels;
-      const maxVisible = window.innerWidth < 640 ? 12 : 16;
-      const visibleCount = Math.min(totalPanels, maxVisible);
-      const overflow = totalPanels - visibleCount;
-
-      const frag = document.createDocumentFragment();
-      for (let i = 0; i < visibleCount; i++) {
-        const tile = document.createElement('span');
-        tile.className = 'eco-pv-tile';
-        frag.appendChild(tile);
-      }
-      if (overflow > 0) {
-        const badge = document.createElement('span');
-        badge.className = 'eco-pv-more';
-        badge.textContent = `+${overflow}`;
-        frag.appendChild(badge);
-      }
-      panelsVisual.replaceChildren(frag);
-      if (animate) animatePanelTiles();
-    };
-
-    const applyNumericDisplay = () => {
-      if (totalSavingsEl) totalSavingsEl.textContent = formatBRL(Math.round(animNums.savings));
-      if (outMonthly) outMonthly.textContent = formatBRL(Math.round(animNums.monthly));
-      if (outKwp) outKwp.textContent = `${formatDec(animNums.kwp)} kWp`;
-      if (outGen) outGen.textContent = `${Math.round(animNums.gen).toLocaleString('pt-BR')} kWh`;
-      if (reductionBadge) reductionBadge.textContent = `−${Math.round(animNums.reduction)}% na conta`;
-      if (currentStageProgress >= 0.96 && svgSavedVal) {
-        svgSavedVal.textContent = formatBRL(Math.round(animNums.savings));
-      }
-    };
-
-    const animateMetrics = (res, duration = 0.42) => {
-      if (!canAnimate) {
-        animNums.savings = res.projectedSavings;
-        animNums.monthly = res.monthlySavings;
-        animNums.kwp = res.kwp;
-        animNums.gen = res.monthlyGen;
-        animNums.reduction = res.reductionPct;
-        applyNumericDisplay();
-        if (barAfterFill) barAfterFill.style.width = `${res.afterPct}%`;
-        return;
+      const billDropT = clamp01((p - 0.46) / 0.22);
+      const liveBill = Math.round(800 - billDropT * 705);
+      if (billValEl) {
+        billValEl.textContent = billDropT > 0.85 ? `~${formatBRL(liveBill)}` : formatBRL(liveBill);
       }
 
-      gsap.killTweensOf(animNums);
-      gsap.to(animNums, {
-        savings: res.projectedSavings,
-        monthly: res.monthlySavings,
-        kwp: res.kwp,
-        gen: res.monthlyGen,
-        reduction: res.reductionPct,
-        duration,
-        ease: 'power2.out',
-        onUpdate: applyNumericDisplay,
-      });
+      const genT = clamp01((p - 0.22) / 0.34);
+      if (invReadoutEl) {
+        invReadoutEl.textContent = `${Math.round(genT * 858)} kWh`;
+      }
 
-      if (barAfterFill) {
-        gsap.killTweensOf(barAfterFill);
-        gsap.to(barAfterFill, {
-          width: `${res.afterPct}%`,
-          duration: Math.max(duration, 0.42),
-          ease: 'power2.out',
+      if (meterCaptionEl) {
+        meterCaptionEl.textContent = p >= 0.56 ? 'CRÉDITOS SOLARES ATIVOS' : 'CONSUMO DA REDE';
+      }
+
+      const saveT = clamp01((p - 0.6) / 0.38);
+      const liveSaved = Math.round(Math.pow(saveT, 1.3) * 211500);
+      if (savedValEl) savedValEl.textContent = formatBRL(liveSaved);
+      if (savedSubEl) {
+        if (p < 0.24) savedSubEl.textContent = 'Aguardando geração solar...';
+        else if (p < 0.58) savedSubEl.textContent = 'Energia limpa convertida no inversor';
+        else if (p < 0.84) savedSubEl.textContent = 'Economia mensal de ~R$ 705 acumulando';
+        else savedSubEl.textContent = 'Projeção acumulada em 25 anos';
+      }
+
+      const idx = p < 0.24 ? 0 : p < 0.52 ? 1 : p < 0.78 ? 2 : 3;
+      if (idx !== activeIdx) {
+        activeIdx = idx;
+        const st = STAGES[idx];
+        if (stepCodeEl) stepCodeEl.textContent = st.code;
+        if (titleEl) titleEl.textContent = st.title;
+        if (descEl) descEl.textContent = st.desc;
+
+        pills.forEach((pill, i) => {
+          const isAct = i === idx;
+          pill.classList.toggle('is-active', isAct);
+          pill.classList.toggle('is-completed', i < idx);
+          pill.setAttribute('aria-selected', String(isAct));
         });
       }
     };
 
-    const update = (options = {}) => {
-      const { fromInteraction = false, sweep = false } = options;
-      const bill = state.bill;
-      const minVal = Number(billRange.min) || BILL_MIN;
-      const maxVal = Number(billRange.max) || BILL_MAX;
-      const pct = ((bill - minVal) / (maxVal - minVal)) * 100;
-      billRange.style.setProperty('--eco-pct', `${Math.max(0, Math.min(100, pct))}%`);
-      billRange.value = String(bill);
+    const readScrollTarget = () => {
+      const rect = track.getBoundingClientRect();
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      return clamp01(-rect.top / maxScroll);
+    };
 
-      const minFee = MIN_FEE[state.profile] || 70;
-      const offsettable = Math.max(bill - minFee, bill * 0.78);
-      const targetKwh = offsettable / TARIFF_BRL_KWH;
-      const panels = Math.max(4, Math.ceil(targetKwh / KWH_PER_KWP_MONTH / PANEL_KWP));
-      const kwp = Number((panels * PANEL_KWP).toFixed(2));
-      const monthlyGen = Math.round(kwp * KWH_PER_KWP_MONTH);
-      const monthlySavings = Math.round(
-        Math.min(Math.max(bill - minFee, bill * 0.8), monthlyGen * TARIFF_BRL_KWH)
-      );
-      const residualBill = Math.max(minFee, bill - monthlySavings);
-      const reductionPct = Math.round((monthlySavings / bill) * 100);
-      const projectedSavings = monthlySavings * 12 * state.years;
-      const afterPct = Math.max(6, Math.min(35, Math.round((residualBill / bill) * 100)));
-
-      state.result = {
-        panels,
-        kwp,
-        monthlyGen,
-        monthlySavings,
-        residualBill,
-        reductionPct,
-        projectedSavings,
-        afterPct,
-      };
-
-      if (billDisplay) billDisplay.textContent = formatBRL(bill);
-      if (horizonLabel) {
-        horizonLabel.textContent =
-          state.years === 1 ? 'Economia estimada em 1 ano' : `Economia estimada em ${state.years} anos`;
-      }
-      if (barBeforeVal) barBeforeVal.textContent = `${formatBRL(bill)}/mês`;
-      if (barAfterVal) barAfterVal.textContent = `~${formatBRL(residualBill)}/mês`;
-      if (panelCountLabel) panelCountLabel.textContent = `${panels} placas`;
-
-      presetBtns.forEach((btn) => {
-        btn.classList.toggle('is-active', Number(btn.getAttribute('data-eco-preset')) === bill);
-      });
-
-      highlightActiveHorizonCol();
-      renderPanelTiles(panels, hasEntered);
-
-      if (fromInteraction) {
-        sparkBoost = 1;
-        if (!hasEntered) {
-          hasEntered = true;
-          scrubSceneTo(1, 1.1);
-        } else if (currentStageProgress < 0.9) {
-          scrubSceneTo(1, 0.75);
-        }
-        animateMetrics(state.result, 0.38);
-        syncSvgNumbersForProgress(currentStageProgress);
-        if (sweep) playShimmerSweep();
+    const renderLoop = () => {
+      const diff = targetP - currentP;
+      if (Math.abs(diff) > 0.0005) {
+        currentP += diff * 0.16;
+        applyProgress(currentP);
+        rafId = window.requestAnimationFrame(renderLoop);
       } else {
-        animNums.savings = projectedSavings;
-        animNums.monthly = monthlySavings;
-        animNums.kwp = kwp;
-        animNums.gen = monthlyGen;
-        animNums.reduction = reductionPct;
-        applyNumericDisplay();
-        if (barAfterFill) barAfterFill.style.width = `${afterPct}%`;
-        syncSvgNumbersForProgress(currentStageProgress);
+        currentP = targetP;
+        applyProgress(currentP);
+        rafId = 0;
       }
     };
 
-    const clampBill = (val) => {
-      const numeric = Number(val);
-      if (!Number.isFinite(numeric)) return 800;
-      return Math.max(BILL_MIN, Math.min(BILL_MAX, Math.round(numeric)));
+    const onScroll = () => {
+      targetP = readScrollTarget();
+      if (prefersReducedMotion) {
+        currentP = targetP;
+        applyProgress(currentP);
+        return;
+      }
+      if (!rafId) rafId = window.requestAnimationFrame(renderLoop);
     };
 
-    billRange.addEventListener('input', (e) => {
-      state.bill = clampBill(e.target.value);
-      update({ fromInteraction: true });
-    });
-
-    if (minusBtn) {
-      minusBtn.addEventListener('click', () => {
-        state.bill = clampBill(state.bill - 100);
-        update({ fromInteraction: true });
-      });
-    }
-
-    if (plusBtn) {
-      plusBtn.addEventListener('click', () => {
-        state.bill = clampBill(state.bill + 100);
-        update({ fromInteraction: true });
-      });
-    }
-
-    presetBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const val = Number(btn.getAttribute('data-eco-preset'));
-        if (Number.isFinite(val)) {
-          state.bill = clampBill(val);
-          update({ fromInteraction: true, sweep: true });
-        }
-      });
-    });
-
-    profileBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const val = btn.getAttribute('data-eco-profile');
-        if (!val || !Object.prototype.hasOwnProperty.call(MIN_FEE, val)) return;
-        state.profile = val;
-        profileBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-selected', active);
-          b.setAttribute('aria-pressed', String(active));
-        });
-        update({ fromInteraction: true, sweep: true });
-      });
-    });
-
-    roofBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const val = btn.getAttribute('data-eco-roof');
-        if (!val || !VALID_ROOFS.has(val)) return;
-        state.roof = val;
-        roofBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-selected', active);
-          b.setAttribute('aria-pressed', String(active));
-        });
-        update({ fromInteraction: true, sweep: true });
-      });
-    });
-
-    horizonBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const yrs = Number(btn.getAttribute('data-eco-years'));
-        if (!VALID_HORIZONS.has(yrs)) return;
-        state.years = yrs;
-        horizonBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        update({ fromInteraction: true, sweep: true });
-      });
-    });
-
-    stagePills.forEach((pill) => {
+    pills.forEach((pill) => {
       pill.addEventListener('click', () => {
         const idx = Number(pill.getAttribute('data-eco-story-target'));
         if (!Number.isInteger(idx) || idx < 0 || idx >= STAGES.length) return;
-        hasEntered = true;
-        scrubSceneTo(STAGES[idx].stop, 0.75);
+        const trackTop = track.getBoundingClientRect().top + window.scrollY;
+        const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+        window.scrollTo({
+          top: trackTop + STAGES[idx].stop * maxScroll,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
       });
     });
 
-    if (replayBtn) {
-      replayBtn.addEventListener('click', () => {
-        playFullSequence();
-      });
-    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    applyProgress(prefersReducedMotion ? 1 : readScrollTarget());
 
-    waBtn.addEventListener('click', () => {
-      const now = Date.now();
-      if (now - lastWaOpenAt < 800) return;
-      lastWaOpenAt = now;
-
-      const { panels, kwp, monthlyGen, projectedSavings } = state.result;
-      const horizonText = state.years === 1 ? '1 ano' : `${state.years} anos`;
-      const lines = [
-        'Olá, Ketec! Fiz uma simulação de economia no site e gostaria de uma proposta personalizada:',
-        '',
-        `*Perfil:* ${state.profile}`,
-        `*Conta média mensal:* ${formatBRL(state.bill)}/mês`,
-        `*Estrutura / Telhado:* ${state.roof}`,
-        `*Estimativa:* ~${panels} placas (${formatDec(kwp)} kWp | ~${monthlyGen.toLocaleString('pt-BR')} kWh/mês)`,
-        `*Economia estimada (${horizonText}):* ${formatBRL(projectedSavings)}`,
-        '',
-        'Gostaria de agendar uma visita técnica com hora marcada.',
-      ];
-
-      const safeUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-      if (!WHATSAPP_ORIGIN_PATTERN.test(safeUrl)) return;
-
-      window.open(safeUrl, '_blank', 'noopener,noreferrer');
-    });
-
-    update();
-
-    if (canAnimate && ecoSection && 'IntersectionObserver' in window) {
-      const ecoObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && !hasEntered) {
-              playFullSequence();
-              ecoObserver.disconnect();
-            }
-          });
-        },
-        { threshold: 0.22 }
-      );
-      ecoObserver.observe(ecoSection);
-    } else {
-      applySceneProgress(1);
-    }
-
-    // Live Canvas 2D Golden Savings Sparks Overlay
+    // Live Canvas 2D Golden Savings Particle Overlay
     if (canvas && frame && !prefersReducedMotion) {
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
+
       let w = 0;
       let h = 0;
       let isVis = false;
@@ -2133,42 +1748,41 @@
 
       const resizeCanvas = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = frame.clientWidth || 640;
-        h = frame.clientHeight || 333;
+        w = frame.clientWidth || 960;
+        h = frame.clientHeight || 500;
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
 
-      const sparks = Array.from({ length: 26 }, (_, i) => ({
+      const sparks = Array.from({ length: 28 }, (_, i) => ({
         x: 0.7 + ((i * 37) % 24) / 100,
         y: 0.32 + ((i * 53) % 44) / 100,
-        vy: 0.2 + (i % 5) * 0.08,
-        r: 1.3 + (i % 3) * 0.8,
+        vy: 0.18 + (i % 5) * 0.08,
+        r: 1.4 + (i % 3) * 0.9,
         phase: i * 0.7,
       }));
 
       const drawParticles = (t) => {
         ctx.clearRect(0, 0, w, h);
-        sparkBoost *= 0.96;
 
-        const saveAlpha = clamp01((currentStageProgress - 0.62) / 0.25);
+        const saveAlpha = clamp01((currentP - 0.62) / 0.25);
         if (saveAlpha > 0.02) {
           for (let i = 0; i < sparks.length; i++) {
             const sp = sparks[i];
-            sp.y -= sp.vy * (0.004 + sparkBoost * 0.006);
+            sp.y -= sp.vy * 0.004;
             if (sp.y < 0.22) sp.y = 0.74;
             const px = (sp.x + Math.sin(t * 0.002 + sp.phase) * 0.008) * w;
             const py = sp.y * h;
             const pulse = 0.45 + 0.55 * Math.sin(t * 0.004 + sp.phase);
-            const alpha = saveAlpha * pulse * (0.7 + sparkBoost * 0.3);
+            const alpha = saveAlpha * pulse * 0.78;
 
             ctx.beginPath();
             ctx.arc(px, py, sp.r, 0, Math.PI * 2);
             ctx.fillStyle =
               i % 3 === 0
-                ? `rgba(134, 239, 172, ${Math.min(1, alpha).toFixed(3)})`
-                : `rgba(253, 224, 71, ${Math.min(1, alpha).toFixed(3)})`;
+                ? `rgba(134, 239, 172, ${alpha.toFixed(3)})`
+                : `rgba(253, 224, 71, ${alpha.toFixed(3)})`;
             ctx.fill();
           }
         }
@@ -2190,7 +1804,7 @@
           },
           { threshold: 0.05 }
         );
-        io.observe(ecoSection);
+        io.observe(track);
       }
 
       window.addEventListener('resize', resizeCanvas, { passive: true });

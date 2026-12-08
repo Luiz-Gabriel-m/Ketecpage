@@ -31,7 +31,7 @@
   <script src="./assets/js/tailwind-config.js?v=1"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=13" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=14" />
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-solar/25 selection:text-white preloading">
 
@@ -1853,175 +1853,36 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 5.5 ECONOMIA SOLAR — SIMULADOR UNIFICADO COM ANIMAÇÃO GSAP AO VIVO    -->
+    <!-- 5.5 ECONOMIA SOLAR — ANIMAÇÃO GSAP NA ROLAGEM (4 ETAPAS)              -->
     <!-- ===================================================================== -->
-    <section id="economia" class="py-24 sm:py-32 border-t border-white/[0.08] bg-obsidian">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <!-- Header + Horizon Tabs -->
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="max-w-xl">
-            <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-solar">
-              Simulador e economia solar
-            </p>
-            <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl tracking-tight text-white">
-              Simule sua conta e veja a economia acontecer.
-            </h2>
-          </div>
-
-          <!-- Horizon Tabs (1 / 5 / 10 / 25 anos) -->
-          <div class="inline-flex items-center p-1 rounded-xl bg-surface border border-white/[0.08] self-start sm:self-auto" role="tablist" aria-label="Período de projeção">
-            <button type="button" class="eco-horizon-btn" data-eco-years="1" aria-selected="false">1 ano</button>
-            <button type="button" class="eco-horizon-btn" data-eco-years="5" aria-selected="false">5 anos</button>
-            <button type="button" class="eco-horizon-btn" data-eco-years="10" aria-selected="false">10 anos</button>
-            <button type="button" class="eco-horizon-btn is-active" data-eco-years="25" aria-selected="true">25 anos</button>
-          </div>
-        </div>
-
-        <!-- Unified Interactive Split: Controls (Left) + Live Reactive GSAP Animation (Right) -->
-        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <!-- Left: Controls + Sizing + Direct WhatsApp -->
-          <div class="lg:col-span-5 rounded-2xl bg-surface border border-white/[0.08] p-6 sm:p-7 flex flex-col justify-between gap-6">
-            <div class="space-y-6">
-              <!-- 1. Perfil -->
+    <section id="economia" class="relative border-t border-white/[0.08] bg-obsidian">
+      <div id="eco-scroll-track" class="relative">
+        <div id="eco-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-20 sm:pt-24 pb-4 sm:pb-6 overflow-hidden">
+          <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
+            <!-- Header + Progress -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
-                <p class="text-xs uppercase tracking-[0.14em] text-zinc-500 mb-2.5">Perfil</p>
-                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2" role="radiogroup" aria-label="Perfil do imóvel">
-                  <button type="button" class="eco-chip is-selected" data-eco-profile="Residencial" aria-pressed="true">Residencial</button>
-                  <button type="button" class="eco-chip" data-eco-profile="Comercial" aria-pressed="false">Comercial</button>
-                  <button type="button" class="eco-chip" data-eco-profile="Predial" aria-pressed="false">Predial</button>
-                  <button type="button" class="eco-chip" data-eco-profile="Usina" aria-pressed="false">Usina</button>
-                </div>
-              </div>
-
-              <!-- 2. Conta de Luz + Stepper +/- -->
-              <div>
-                <div class="flex items-center justify-between gap-3 mb-3.5">
-                  <label for="eco-bill-range" class="text-xs uppercase tracking-[0.14em] text-zinc-500">
-                    Conta média mensal
-                  </label>
-                  <div class="flex items-center gap-2">
-                    <button type="button" id="eco-bill-minus" class="eco-step-btn" aria-label="Diminuir R$ 100">&minus;</button>
-                    <span id="eco-bill-display" class="font-display font-bold text-xl sm:text-2xl text-white tabular-nums min-w-[6.2rem] text-center">
-                      R$ 800
-                    </span>
-                    <button type="button" id="eco-bill-plus" class="eco-step-btn" aria-label="Aumentar R$ 100">+</button>
-                  </div>
-                </div>
-
-                <input
-                  id="eco-bill-range"
-                  type="range"
-                  min="250"
-                  max="10000"
-                  step="50"
-                  value="800"
-                  class="eco-range w-full"
-                  aria-label="Valor médio da conta de luz mensal em reais"
-                />
-                <div class="flex items-center justify-between text-[11px] text-zinc-500 mt-1.5 tabular-nums">
-                  <span>R$ 250</span>
-                  <span>R$ 2.500</span>
-                  <span>R$ 5.000</span>
-                  <span>R$ 10.000</span>
-                </div>
-
-                <!-- Quick Presets -->
-                <div class="mt-3.5 flex flex-wrap gap-2">
-                  <button type="button" class="eco-preset-btn" data-eco-preset="400">R$ 400</button>
-                  <button type="button" class="eco-preset-btn is-active" data-eco-preset="800">R$ 800</button>
-                  <button type="button" class="eco-preset-btn" data-eco-preset="1500">R$ 1.500</button>
-                  <button type="button" class="eco-preset-btn" data-eco-preset="3500">R$ 3.500</button>
-                </div>
-              </div>
-
-              <!-- 3. Telhado -->
-              <div>
-                <p class="text-xs uppercase tracking-[0.14em] text-zinc-500 mb-2.5">Estrutura / Telhado</p>
-                <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Tipo de telhado">
-                  <button type="button" class="eco-chip is-selected" data-eco-roof="Cerâmico" aria-pressed="true">Cerâmico</button>
-                  <button type="button" class="eco-chip" data-eco-roof="Metálico" aria-pressed="false">Metálico</button>
-                  <button type="button" class="eco-chip" data-eco-roof="Fibrocimento" aria-pressed="false">Fibrocimento</button>
-                  <button type="button" class="eco-chip" data-eco-roof="Laje / Solo" aria-pressed="false">Laje / Solo</button>
-                </div>
-              </div>
-
-              <!-- Dynamic Photovoltaic Module Array -->
-              <div class="pt-4 border-t border-white/[0.08]">
-                <div class="flex items-center justify-between text-xs text-zinc-500 mb-2.5">
-                  <span>Arranjo estimado (550W)</span>
-                  <span id="eco-panel-count-label" class="text-zinc-200 font-medium tabular-nums">12 placas</span>
-                </div>
-                <div id="eco-panels-visual" class="eco-panels-grid" aria-hidden="true"></div>
-              </div>
-
-              <!-- 3-Metric Strip -->
-              <div class="pt-4 border-t border-white/[0.08] grid grid-cols-3 gap-3">
-                <div>
-                  <p class="text-[10px] uppercase tracking-[0.12em] text-zinc-500">Potência</p>
-                  <p id="eco-out-kwp" class="mt-1 font-display font-semibold text-sm sm:text-base text-white tabular-nums">6,60 kWp</p>
-                </div>
-                <div>
-                  <p class="text-[10px] uppercase tracking-[0.12em] text-zinc-500">Geração</p>
-                  <p id="eco-out-gen" class="mt-1 font-display font-semibold text-sm sm:text-base text-cyanvolt tabular-nums">858 kWh</p>
-                </div>
-                <div>
-                  <p class="text-[10px] uppercase tracking-[0.12em] text-zinc-500">Economia/mês</p>
-                  <p id="eco-out-monthly" class="mt-1 font-display font-semibold text-sm sm:text-base text-solar tabular-nums">R$ 705</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Action + Disclaimer -->
-            <div class="pt-4 border-t border-white/[0.08] flex flex-col gap-2.5">
-              <button
-                id="eco-whatsapp-btn"
-                type="button"
-                class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-solar hover:bg-[#ea6a12] text-obsidian font-display font-semibold text-sm transition-colors duration-200"
-              >
-                <span>Receber proposta personalizada no WhatsApp</span>
-              </button>
-              <p class="text-[11px] text-zinc-500">
-                Estimativa educativa para Toledo - MG. Dimensionamento exato na visita técnica com hora marcada.
-              </p>
-            </div>
-          </div>
-
-          <!-- Right: Live Linked GSAP Visual Economy Animation -->
-          <div id="eco-result-card" class="relative lg:col-span-7 rounded-2xl bg-surface border border-white/[0.08] p-5 sm:p-6 flex flex-col justify-between gap-4 overflow-hidden">
-            <div id="eco-card-shimmer" class="eco-card-shimmer pointer-events-none" aria-hidden="true"></div>
-
-            <!-- Top Headline Summary + Replay -->
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2.5">
-                  <p id="eco-horizon-label" class="text-[11px] uppercase tracking-[0.14em] text-zinc-500">
-                    Economia estimada em 25 anos
-                  </p>
-                  <span id="eco-reduction-badge" class="text-[11px] font-semibold text-solar tabular-nums">
-                    &minus;88% na conta
-                  </span>
-                </div>
-                <p id="eco-total-savings" class="mt-1 font-display font-bold text-3xl sm:text-4xl tracking-tight text-white tabular-nums">
-                  R$ 211.500
+                <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-solar">
+                  Economia com energia solar &middot; Role a página
                 </p>
+                <h2 class="mt-1 font-display font-bold text-xl sm:text-2xl lg:text-3xl tracking-tight text-white">
+                  Veja sua conta de luz virar economia real no bolso.
+                </h2>
               </div>
 
-              <button
-                id="eco-replay-btn"
-                type="button"
-                class="inline-flex items-center gap-1.5 rounded-lg bg-obsidian border border-white/[0.1] hover:border-solar/60 px-3 py-1.5 text-[11px] font-display font-semibold text-zinc-300 hover:text-white transition-colors"
-                aria-label="Rever animação da economia solar"
-              >
-                <span aria-hidden="true">&#8635;</span>
-                <span>Rever animação</span>
-              </button>
+              <div class="flex items-center gap-3 self-start sm:self-auto">
+                <div class="w-24 sm:w-32 h-[3px] bg-white/10 rounded-full overflow-hidden">
+                  <div id="eco-story-progress-fill" class="h-full w-0 bg-solar"></div>
+                </div>
+                <span id="eco-story-progress-pct" class="text-xs font-semibold text-solar tabular-nums w-9 text-right">0%</span>
+              </div>
             </div>
 
-            <!-- 4 Interactive Animation Stage Pills -->
-            <div class="grid grid-cols-4 gap-2" role="tablist" aria-label="Etapas animadas da economia solar">
-              <button type="button" class="stage-card-btn eco-story-pill" data-eco-story-target="0" aria-selected="false">
+            <!-- 4 Interactive Scroll-Synced Stage Pills -->
+            <div class="grid grid-cols-4 gap-2 sm:gap-3" role="tablist" aria-label="Etapas da economia com energia solar">
+              <button type="button" class="stage-card-btn eco-story-pill is-active" data-eco-story-target="0" aria-selected="true">
                 <span class="stage-card-num">01</span>
-                <span class="stage-card-title">Conta atual</span>
+                <span class="stage-card-title">Conta alta</span>
               </button>
               <button type="button" class="stage-card-btn eco-story-pill" data-eco-story-target="1" aria-selected="false">
                 <span class="stage-card-num">02</span>
@@ -2029,16 +1890,16 @@
               </button>
               <button type="button" class="stage-card-btn eco-story-pill" data-eco-story-target="2" aria-selected="false">
                 <span class="stage-card-num">03</span>
-                <span class="stage-card-title">Fatura cai</span>
+                <span class="stage-card-title">Fatura cai −88%</span>
               </button>
-              <button type="button" class="stage-card-btn eco-story-pill is-active" data-eco-story-target="3" aria-selected="true">
+              <button type="button" class="stage-card-btn eco-story-pill" data-eco-story-target="3" aria-selected="false">
                 <span class="stage-card-num">04</span>
-                <span class="stage-card-title">Retorno</span>
+                <span class="stage-card-title">Retorno acumulado</span>
               </button>
             </div>
 
-            <!-- Live Reactive Visual Economy Stage (100% Synced to Simulator!) -->
-            <div id="eco-story-frame" class="relative w-full rounded-xl bg-obsidian border border-white/[0.08] overflow-hidden">
+            <!-- Full-Width Visual Economy Animation Stage -->
+            <div id="eco-story-frame" class="relative mx-auto rounded-2xl bg-surface border border-white/[0.08] overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
               <svg
                 id="eco-story-svg"
                 class="w-full h-full block"
@@ -2046,7 +1907,7 @@
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
                 role="img"
-                aria-label="Animação interativa em tempo real mostrando sua fatura mensal sendo reduzida pela geração solar Ketec e o retorno acumulado ao longo dos anos"
+                aria-label="Animação mostrando a conta de luz alta sendo substituída pela geração solar Ketec, reduzindo a fatura mensal em até 88 por cento e acumulando economia ao longo de 25 anos"
               >
                 <defs>
                   <linearGradient id="eco-bg-grad" x1="0" y1="0" x2="960" y2="500" gradientUnits="userSpaceOnUse">
@@ -2055,13 +1916,17 @@
                     <stop offset="100%" stop-color="#090B10" />
                   </linearGradient>
                   <radialGradient id="eco-sun-glow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#F97316" stop-opacity="0.55" />
-                    <stop offset="55%" stop-color="#F97316" stop-opacity="0.14" />
+                    <stop offset="0%" stop-color="#F97316" stop-opacity="0.58" />
+                    <stop offset="55%" stop-color="#F97316" stop-opacity="0.16" />
                     <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
                   </radialGradient>
-                  <linearGradient id="eco-red-bar" x1="0" y1="0" x2="0" y2="1">
+                  <linearGradient id="eco-red-bar" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stop-color="#EF4444" />
-                    <stop offset="100%" stop-color="#991B1B" />
+                    <stop offset="100%" stop-color="#DC2626" />
+                  </linearGradient>
+                  <linearGradient id="eco-safe-bar" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#38BDF8" />
+                    <stop offset="100%" stop-color="#22C55E" />
                   </linearGradient>
                   <linearGradient id="eco-solar-bar" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#FB923C" />
@@ -2081,8 +1946,9 @@
                     <stop offset="0%" stop-color="#1E3A5F" />
                     <stop offset="100%" stop-color="#0F172A" />
                   </linearGradient>
-                  <filter id="eco-glow" x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur stdDeviation="5" result="blur" />
+                  <!-- userSpaceOnUse prevents 0-height/0-width clipping on straight energy wires! -->
+                  <filter id="eco-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="960" height="500">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
                     <feMerge>
                       <feMergeNode in="blur" />
                       <feMergeNode in="SourceGraphic" />
@@ -2104,113 +1970,126 @@
 
                 <!-- STAGE 2+: RADIANT SUN & SOLAR RAYS -->
                 <g id="eco-scene-sun" opacity="0">
-                  <circle cx="132" cy="88" r="118" fill="url(#eco-sun-glow)" />
-                  <circle cx="132" cy="88" r="32" fill="#F97316" filter="url(#eco-glow)" />
-                  <circle cx="132" cy="88" r="22" fill="#FDBA74" />
+                  <circle cx="132" cy="84" r="118" fill="url(#eco-sun-glow)" />
+                  <circle cx="132" cy="84" r="32" fill="#F97316" filter="url(#eco-glow)" />
+                  <circle cx="132" cy="84" r="21" fill="#FDBA74" />
                   <g id="eco-sun-beams" stroke="#F97316" stroke-linecap="round">
-                    <line x1="168" y1="106" x2="365" y2="162" stroke-width="2.5" stroke-dasharray="10 12" class="eco-beam-flow" opacity="0.85" />
-                    <line x1="158" y1="122" x2="412" y2="178" stroke-width="2" stroke-dasharray="8 14" class="eco-beam-flow" opacity="0.65" />
-                    <line x1="176" y1="90" x2="452" y2="152" stroke-width="1.8" stroke-dasharray="7 14" class="eco-beam-flow" opacity="0.55" />
+                    <line x1="168" y1="102" x2="365" y2="162" stroke-width="2.6" stroke-dasharray="10 12" class="eco-beam-flow" opacity="0.9" />
+                    <line x1="158" y1="118" x2="412" y2="178" stroke-width="2.1" stroke-dasharray="8 14" class="eco-beam-flow" opacity="0.72" />
+                    <line x1="176" y1="86" x2="452" y2="152" stroke-width="1.9" stroke-dasharray="7 14" class="eco-beam-flow" opacity="0.62" />
                   </g>
                 </g>
 
-                <!-- LEFT CARD: CONTA DE LUZ / MEDIDOR (REACTIVE TO SLIDER!) -->
+                <!-- LEFT CARD: FATURA MENSAL & MEDIDOR -->
                 <g id="eco-bill-panel">
-                  <rect x="44" y="176" width="234" height="262" rx="18" fill="#131722" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
-                  <text x="68" y="208" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8">FATURA MENSAL</text>
+                  <rect x="44" y="172" width="236" height="270" rx="18" fill="#131722" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
+                  <text x="68" y="204" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8">FATURA MENSAL</text>
 
+                  <!-- Status Pills -->
                   <g id="eco-bill-alert-pill">
-                    <rect x="68" y="220" width="114" height="24" rx="12" fill="rgba(239,68,68,0.16)" stroke="#EF4444" stroke-width="1" />
-                    <circle cx="82" cy="232" r="3.5" fill="#EF4444" class="eco-alert-blink" />
-                    <text x="92" y="236" fill="#FCA5A5" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">ALTO CUSTO</text>
+                    <rect x="68" y="216" width="114" height="24" rx="12" fill="rgba(239,68,68,0.16)" stroke="#EF4444" stroke-width="1" />
+                    <circle cx="82" cy="228" r="3.5" fill="#EF4444" class="eco-alert-blink" />
+                    <text x="92" y="232" fill="#FCA5A5" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">ALTO CUSTO</text>
                   </g>
                   <g id="eco-bill-safe-pill" opacity="0">
-                    <rect x="68" y="220" width="124" height="24" rx="12" fill="rgba(34,197,94,0.16)" stroke="#22C55E" stroke-width="1" />
-                    <circle cx="82" cy="232" r="3.5" fill="#22C55E" />
-                    <text x="92" y="236" fill="#86EFAC" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">TAXA MÍNIMA</text>
+                    <rect x="68" y="216" width="124" height="24" rx="12" fill="rgba(34,197,94,0.16)" stroke="#22C55E" stroke-width="1" />
+                    <circle cx="82" cy="228" r="3.5" fill="#22C55E" />
+                    <text x="92" y="232" fill="#86EFAC" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">TAXA MÍNIMA</text>
                   </g>
 
-                  <text id="eco-scene-bill-val" x="68" y="286" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="28" font-weight="800">R$ 800</text>
-                  <text id="eco-scene-bill-unit" x="196" y="286" fill="#64748B" font-family="Inter, sans-serif" font-size="12">/mês</text>
+                  <!-- Clean Inline Bill Value with tspan (zero awkward gap!) -->
+                  <text x="68" y="282" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="29" font-weight="800">
+                    <tspan id="eco-scene-bill-val">R$ 800</tspan><tspan fill="#64748B" font-family="Inter, sans-serif" font-size="12.5" font-weight="500"> /mês</tspan>
+                  </text>
 
-                  <rect x="68" y="308" width="186" height="12" rx="6" fill="rgba(255,255,255,0.07)" />
-                  <rect id="eco-scene-bill-bar" x="68" y="308" width="186" height="12" rx="6" fill="url(#eco-red-bar)" />
+                  <!-- Cost Bar (Red full -> Clean Cyan-Green minimum) -->
+                  <rect x="68" y="304" width="188" height="12" rx="6" fill="rgba(255,255,255,0.07)" />
+                  <rect id="eco-scene-bill-bar" x="68" y="304" width="188" height="12" rx="6" fill="url(#eco-red-bar)" />
+                  <rect id="eco-scene-bill-bar-safe" x="68" y="304" width="26" height="12" rx="6" fill="url(#eco-safe-bar)" opacity="0" />
 
-                  <g transform="translate(161, 382)">
-                    <path d="M-46 14 A46 46 0 0 1 46 14" stroke="rgba(255,255,255,0.12)" stroke-width="8" stroke-linecap="round" fill="none" />
-                    <path id="eco-meter-arc-red" d="M-46 14 A46 46 0 0 1 46 14" stroke="#EF4444" stroke-width="8" stroke-linecap="round" fill="none" />
-                    <path id="eco-meter-arc-cyan" d="M-46 14 A46 46 0 0 1 -18 -29" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" fill="none" opacity="0" />
+                  <!-- Energy Meter Gauge -->
+                  <g transform="translate(162, 384)">
+                    <path d="M-48 14 A48 48 0 0 1 48 14" stroke="rgba(255,255,255,0.12)" stroke-width="8" stroke-linecap="round" fill="none" />
+                    <path id="eco-meter-arc-red" d="M-48 14 A48 48 0 0 1 48 14" stroke="#EF4444" stroke-width="8" stroke-linecap="round" fill="none" />
+                    <path id="eco-meter-arc-cyan" d="M-48 14 A48 48 0 0 1 -14 -32" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" fill="none" opacity="0" />
                     <g id="eco-meter-needle">
-                      <line x1="0" y1="8" x2="0" y2="-30" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+                      <line x1="0" y1="8" x2="0" y2="-32" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
                       <circle cx="0" cy="8" r="5" fill="#F97316" />
                     </g>
-                    <text id="eco-meter-caption" x="0" y="34" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10">CONSUMO DA REDE</text>
+                    <text id="eco-meter-caption" x="0" y="36" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10">CONSUMO DA REDE</text>
                   </g>
                 </g>
 
-                <!-- STAGE 1 ONLY: ANNUAL COST DRAIN -->
+                <!-- STAGE 1: MONEY DRAINING AWAY -->
                 <g id="eco-money-drain">
-                  <path d="M278 262 C320 262 340 232 372 232" stroke="#EF4444" stroke-width="2" stroke-dasharray="6 8" opacity="0.65" class="eco-drain-flow" />
-                  <rect x="288" y="208" width="112" height="24" rx="8" fill="#1F1215" stroke="#EF4444" stroke-opacity="0.55" stroke-width="1" />
-                  <text id="eco-scene-drain-val" x="344" y="224" text-anchor="middle" fill="#FCA5A5" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">- R$ 9.600/ano</text>
+                  <path d="M280 260 C318 260 338 232 372 232" stroke="#EF4444" stroke-width="2.2" stroke-dasharray="6 8" opacity="0.78" class="eco-drain-flow" />
+                  <rect x="290" y="206" width="106" height="24" rx="8" fill="#1F1215" stroke="#EF4444" stroke-opacity="0.6" stroke-width="1" />
+                  <text x="343" y="222" text-anchor="middle" fill="#FCA5A5" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">&minus; R$ 9.600/ano</text>
                 </g>
 
-                <!-- CENTER HUB: KETEC SOLAR ARRAY + INVERTER -->
+                <!-- CENTER HUB: PAINÉIS KETEC SOLAR + INVERSOR + CABOS DE ENERGIA -->
                 <g id="eco-center-solar">
+                  <!-- Visible Glowing Energy Cables (userSpaceOnUse glow!) -->
+                  <path id="eco-wire-pv-inv" d="M460 218 L460 264" stroke="#F97316" stroke-width="3.2" stroke-dasharray="8 9" class="eco-beam-flow" opacity="0" filter="url(#eco-glow)" />
+                  <path id="eco-wire-inv-bill" d="M410 318 L280 318" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 9" class="eco-beam-flow-rev" opacity="0" filter="url(#eco-glow)" />
+                  <path id="eco-wire-inv-vault" d="M510 305 L638 305" stroke="#22C55E" stroke-width="3.2" stroke-dasharray="10 9" class="eco-beam-flow" opacity="0" filter="url(#eco-glow)" />
+
+                  <!-- Tilted PV Array -->
                   <g id="eco-story-panels" opacity="0.22">
-                    <polygon points="354,188 456,158 566,188 464,218" fill="url(#eco-pv-surface)" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.5" />
-                    <line x1="388" y1="178" x2="498" y2="208" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1" />
-                    <line x1="422" y1="168" x2="532" y2="198" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1" />
-                    <line x1="405" y1="173" x2="405" y2="203" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1" />
-                    <line x1="460" y1="158" x2="460" y2="218" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1" />
-                    <line x1="515" y1="173" x2="515" y2="203" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1" />
-                    <text id="eco-scene-panels-label" x="460" y="146" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">12 PLACAS KETEC SOLAR</text>
+                    <polygon points="354,188 456,158 566,188 464,218" fill="url(#eco-pv-surface)" stroke="#38BDF8" stroke-opacity="0.8" stroke-width="1.6" />
+                    <line x1="388" y1="178" x2="498" y2="208" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1" />
+                    <line x1="422" y1="168" x2="532" y2="198" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1" />
+                    <line x1="405" y1="173" x2="405" y2="203" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1" />
+                    <line x1="460" y1="158" x2="460" y2="218" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1" />
+                    <line x1="515" y1="173" x2="515" y2="203" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1" />
+                    <text x="460" y="145" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6">PAINÉIS KETEC SOLAR</text>
                   </g>
 
+                  <!-- Solar Inverter -->
                   <g id="eco-story-inverter" opacity="0.28">
-                    <rect x="410" y="264" width="100" height="82" rx="14" fill="#131824" stroke="#F97316" stroke-width="1.6" />
-                    <rect x="422" y="278" width="76" height="24" rx="5" fill="#090D16" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1" />
-                    <text id="eco-inv-readout" x="460" y="294" text-anchor="middle" fill="#38BDF8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">858 kWh</text>
-                    <circle cx="442" cy="322" r="4" fill="#F97316" />
-                    <circle cx="460" cy="322" r="4" fill="#22C55E" />
-                    <circle cx="478" cy="322" r="4" fill="#38BDF8" />
-                    <text x="460" y="366" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10">INVERSOR ATIVO</text>
+                    <rect x="410" y="264" width="100" height="84" rx="14" fill="#131824" stroke="#F97316" stroke-width="1.6" />
+                    <rect x="422" y="278" width="76" height="24" rx="5" fill="#090D16" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1" />
+                    <text id="eco-inv-readout" x="460" y="294" text-anchor="middle" fill="#38BDF8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">0 kWh</text>
+                    <circle cx="442" cy="324" r="4" fill="#F97316" />
+                    <circle cx="460" cy="324" r="4" fill="#22C55E" />
+                    <circle cx="478" cy="324" r="4" fill="#38BDF8" />
+                    <text x="460" y="368" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10">INVERSOR ATIVO</text>
                   </g>
 
-                  <path id="eco-wire-pv-inv" d="M460 218 L460 264" stroke="#F97316" stroke-width="3" stroke-dasharray="8 10" class="eco-beam-flow" opacity="0" filter="url(#eco-glow)" />
-                  <path id="eco-wire-inv-bill" d="M410 318 L278 318" stroke="#38BDF8" stroke-width="2.6" stroke-dasharray="8 10" class="eco-beam-flow-rev" opacity="0" filter="url(#eco-glow)" />
-                  <path id="eco-wire-inv-vault" d="M510 305 L638 305" stroke="#22C55E" stroke-width="3" stroke-dasharray="10 10" class="eco-beam-flow" opacity="0" filter="url(#eco-glow)" />
-
+                  <!-- Floating Reduction Pill above Cyan Cable -->
                   <g id="eco-cut-badge" opacity="0">
-                    <rect x="292" y="276" width="106" height="24" rx="12" fill="#0B1924" stroke="#38BDF8" stroke-width="1.2" />
-                    <text id="eco-scene-cut-text" x="345" y="292" text-anchor="middle" fill="#7DD3FC" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">CONTA −88%</text>
+                    <rect x="292" y="280" width="106" height="24" rx="12" fill="#0B1924" stroke="#38BDF8" stroke-width="1.2" />
+                    <text x="345" y="296" text-anchor="middle" fill="#7DD3FC" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">CONTA &minus;88%</text>
                   </g>
                 </g>
 
-                <!-- RIGHT CARD: ECONOMIA ACUMULADA (LIVE HORIZON + BARS + COINS!) -->
+                <!-- RIGHT CARD: ECONOMIA ACUMULADA (BARS & GOLD R$ COINS) -->
                 <g id="eco-vault-panel">
-                  <rect x="638" y="108" width="278" height="330" rx="18" fill="#131722" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
-                  <text x="662" y="140" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8">ECONOMIA ACUMULADA</text>
+                  <rect x="638" y="96" width="278" height="346" rx="18" fill="#131722" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
+                  <text x="662" y="128" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8">ECONOMIA ACUMULADA</text>
 
-                  <text id="eco-scene-saved-val" x="662" y="176" fill="#F97316" font-family="Plus Jakarta Sans, sans-serif" font-size="28" font-weight="800">R$ 211.500</text>
-                  <text id="eco-scene-saved-sub" x="662" y="195" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Projeção acumulada em 25 anos</text>
+                  <!-- Live Rolling Total -->
+                  <text id="eco-scene-saved-val" x="662" y="166" fill="#F97316" font-family="Plus Jakarta Sans, sans-serif" font-size="30" font-weight="800">R$ 0</text>
+                  <text id="eco-scene-saved-sub" x="662" y="185" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">Aguardando geração solar...</text>
 
+                  <!-- 4 Rising Growth Columns -->
                   <g id="eco-growth-bars">
-                    <line x1="662" y1="368" x2="892" y2="368" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" />
+                    <line x1="662" y1="370" x2="892" y2="370" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" />
 
-                    <rect id="eco-col-1" data-eco-col="1" x="674" y="336" width="36" height="32" rx="6" fill="url(#eco-solar-bar)" opacity="0.55" />
-                    <text x="692" y="384" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10">1 ano</text>
+                    <rect id="eco-col-1" x="674" y="338" width="36" height="32" rx="6" fill="url(#eco-solar-bar)" />
+                    <text x="692" y="387" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10">1 ano</text>
 
-                    <rect id="eco-col-5" data-eco-col="5" x="732" y="306" width="36" height="62" rx="6" fill="url(#eco-solar-bar)" opacity="0.65" />
-                    <text x="750" y="384" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10">5 anos</text>
+                    <rect id="eco-col-5" x="732" y="308" width="36" height="62" rx="6" fill="url(#eco-solar-bar)" />
+                    <text x="750" y="387" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10">5 anos</text>
 
-                    <rect id="eco-col-10" data-eco-col="10" x="790" y="272" width="36" height="96" rx="6" fill="url(#eco-emerald-bar)" opacity="0.75" />
-                    <text x="808" y="384" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10">10 anos</text>
+                    <rect id="eco-col-10" x="790" y="274" width="36" height="96" rx="6" fill="url(#eco-emerald-bar)" />
+                    <text x="808" y="387" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10">10 anos</text>
 
-                    <rect id="eco-col-25" data-eco-col="25" x="848" y="240" width="36" height="128" rx="6" fill="url(#eco-emerald-bar)" filter="url(#eco-glow)" />
-                    <text x="866" y="384" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">25 anos</text>
+                    <rect id="eco-col-25" x="848" y="242" width="36" height="128" rx="6" fill="url(#eco-emerald-bar)" filter="url(#eco-glow)" />
+                    <text x="866" y="387" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">25 anos</text>
                   </g>
 
+                  <!-- Floating Golden R$ Coins cleanly spaced above bars -->
                   <g id="eco-coins-group" opacity="0">
                     <g transform="translate(866, 218)">
                       <circle cx="0" cy="0" r="14" fill="url(#eco-coin-grad)" stroke="#FEF08A" stroke-width="1.4" />
@@ -2226,44 +2105,27 @@
                     </g>
                   </g>
 
+                  <!-- Bottom Green Payback Pill -->
                   <g id="eco-payback-pill" opacity="0">
-                    <rect x="662" y="396" width="230" height="28" rx="9" fill="rgba(34,197,94,0.14)" stroke="#22C55E" stroke-opacity="0.55" stroke-width="1" />
-                    <text x="777" y="414" text-anchor="middle" fill="#86EFAC" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">RETORNO DO INVESTIMENTO EM ~3 A 4 ANOS</text>
+                    <rect x="662" y="400" width="230" height="28" rx="9" fill="rgba(34,197,94,0.14)" stroke="#22C55E" stroke-opacity="0.55" stroke-width="1" />
+                    <text x="777" y="418" text-anchor="middle" fill="#86EFAC" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">RETORNO DO INVESTIMENTO EM ~3 A 4 ANOS</text>
                   </g>
                 </g>
               </svg>
 
-              <!-- Live Canvas 2D Golden Savings & Energy Spark Overlay -->
+              <!-- Live Canvas 2D Golden Savings Spark Overlay -->
               <canvas id="eco-story-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
             </div>
 
-            <!-- Live Comparison Strip (Sem Solar vs Com Ketec Solar) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <div class="rounded-xl bg-obsidian/80 border border-white/[0.06] px-4 py-3">
-                <div class="flex items-center justify-between text-xs text-zinc-400 mb-1.5">
-                  <span>Conta atual</span>
-                  <span id="eco-bar-before-val" class="tabular-nums text-zinc-200 font-semibold">R$ 800/mês</span>
-                </div>
-                <div class="h-1.5 w-full rounded-full bg-white/[0.06] overflow-hidden">
-                  <div id="eco-bar-before-fill" class="h-full w-full rounded-full bg-red-500/80 origin-left"></div>
-                </div>
+            <!-- Discreet Active Stage Caption + Direct WhatsApp CTA -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+              <div class="flex items-baseline gap-2.5 min-w-0">
+                <span id="eco-story-step-code" class="text-xs font-semibold tracking-[0.14em] uppercase text-solar shrink-0">Etapa 01</span>
+                <h3 id="eco-story-title" class="font-display font-semibold text-sm sm:text-base text-white truncate">Conta de luz pesando todo mês</h3>
               </div>
-
-              <div class="rounded-xl bg-obsidian/80 border border-white/[0.06] px-4 py-3">
-                <div class="flex items-center justify-between text-xs text-zinc-400 mb-1.5">
-                  <span class="text-zinc-200 font-medium">Com Ketec Solar</span>
-                  <span id="eco-bar-after-val" class="tabular-nums text-solar font-semibold">~R$ 95/mês</span>
-                </div>
-                <div class="h-1.5 w-full rounded-full bg-white/[0.06] overflow-hidden">
-                  <div id="eco-bar-after-fill" class="h-full rounded-full bg-solar" style="width: 12%"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Active Stage Narrative Caption -->
-            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs text-zinc-400">
-              <span id="eco-story-title" class="font-display font-semibold text-zinc-200">Economia acumulada em tempo real</span>
-              <span id="eco-story-desc" class="sm:text-right">Ajuste o valor da conta ao lado para ver o sistema reagir ao vivo.</span>
+              <p id="eco-story-desc" class="text-xs sm:text-sm text-zinc-400 sm:text-right max-w-xl">
+                Sem energia solar, todo mês o valor da fatura vai embora sem gerar retorno para o imóvel.
+              </p>
             </div>
           </div>
         </div>
@@ -2335,41 +2197,21 @@
           <div class="lg:col-span-7 flex flex-col gap-4">
             <!-- Featured Address & Stylized Map Card -->
             <div class="rounded-2xl bg-surface border border-white/[0.08] overflow-hidden">
-              <!-- Stylized Dark Minimalist Map Header (Jardim Bom Jesus · Toledo - MG) -->
-              <div class="relative h-40 sm:h-44 bg-[#0C1018] border-b border-white/[0.08] overflow-hidden">
-                <svg class="w-full h-full block" viewBox="0 0 640 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <defs>
-                    <radialGradient id="map-pin-glow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#F97316" stop-opacity="0.45" />
-                      <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <!-- Subtle Architectural Street Grid -->
-                  <g stroke="rgba(255,255,255,0.06)" stroke-width="1.2">
-                    <path d="M0 36 L640 58" />
-                    <path d="M0 98 L640 84" />
-                    <path d="M0 148 L640 132" />
-                    <path d="M96 0 L122 180" />
-                    <path d="M242 0 L226 180" />
-                    <path d="M388 0 L410 180" />
-                    <path d="M526 0 L504 180" />
-                  </g>
-                  <!-- Highlighted Street Avenue -->
-                  <path d="M0 112 Q210 92 320 90 T640 72" stroke="rgba(249,115,22,0.38)" stroke-width="3" fill="none" />
-                  <path d="M294 0 L328 180" stroke="rgba(56,189,248,0.25)" stroke-width="2" fill="none" />
-                  <!-- Pulsing Pin Beacon -->
-                  <circle cx="320" cy="90" r="52" fill="url(#map-pin-glow)" />
-                  <circle cx="320" cy="90" r="22" stroke="#F97316" stroke-opacity="0.35" stroke-width="1.2" class="eco-alert-blink" />
-                  <circle cx="320" cy="90" r="8" fill="#F97316" stroke="#09090B" stroke-width="2.5" />
-                </svg>
+              <!-- Real Google Maps Satellite View (Jardim Bom Jesus · Toledo - MG) -->
+              <div class="relative h-56 sm:h-64 bg-[#0C1018] border-b border-white/[0.08] overflow-hidden">
+                <iframe
+                  id="ketec-satellite-map"
+                  title="Mapa de satélite da Ketec Instalações e Manutenção — Rua Santa Faustina, 190, Jardim Bom Jesus, Toledo - MG"
+                  src="https://maps.google.com/maps?q=Rua+Santa+Faustina,+190,+Jardim+Bom+Jesus,+Toledo+-+MG&t=k&z=18&ie=UTF8&iwloc=&output=embed"
+                  class="w-full h-full border-0 block"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
 
-                <div class="absolute top-3.5 left-4 inline-flex items-center gap-2 rounded-lg bg-obsidian/85 backdrop-blur-md border border-white/[0.08] px-3 py-1.5">
+                <div class="pointer-events-none absolute top-3 left-3 inline-flex items-center gap-2 rounded-lg bg-obsidian/85 backdrop-blur-md border border-white/[0.12] px-3 py-1.5 shadow-lg">
                   <span class="w-2 h-2 rounded-full bg-solar"></span>
-                  <span class="text-[11px] font-display font-semibold text-white">Ketec &middot; Jardim Bom Jesus</span>
-                </div>
-
-                <div class="absolute bottom-3 right-4 text-[10px] font-medium tracking-[0.14em] uppercase text-zinc-400 bg-obsidian/75 backdrop-blur-sm px-2.5 py-1 rounded-md border border-white/[0.06]">
-                  Toledo &minus; MG
+                  <span class="text-[11px] font-display font-semibold text-white">Satélite &middot; Jardim Bom Jesus</span>
                 </div>
               </div>
 
@@ -2614,6 +2456,6 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   ></script>
-  <script src="./assets/js/main.js?v=13" defer></script>
+  <script src="./assets/js/main.js?v=14" defer></script>
 </body>
 </html>

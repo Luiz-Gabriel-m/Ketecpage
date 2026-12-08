@@ -655,10 +655,24 @@ body.preloading {
 }
 
 /* ==========================================================================
-   ECONOMIA SOLAR — SIMULADOR UNIFICADO COM ANIMAÇÃO GSAP AO VIVO
+   ECONOMIA SOLAR — ANIMAÇÃO GSAP NA ROLAGEM (NATIVE STICKY)
    ========================================================================== */
+#eco-scroll-track {
+  position: relative;
+  height: 320vh;
+}
+
+#eco-sticky {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+
 #eco-story-frame {
   width: 100%;
+  max-width: min(100%, calc(55vh * 960 / 500));
   aspect-ratio: 960 / 500;
 }
 

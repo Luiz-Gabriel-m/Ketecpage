@@ -31,7 +31,7 @@
   <script src="./assets/js/tailwind-config.js?v=1"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=14" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=15" />
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-solar/25 selection:text-white preloading">
 
@@ -172,7 +172,7 @@
     <!-- 3. HERO EDITORIAL CINEMATOGRÁFICO (REVELAÇÃO NA ROLAGEM)              -->
     <!-- ===================================================================== -->
     <section id="hero" class="relative h-[180vh] bg-obsidian">
-      <div id="hero-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center overflow-hidden pt-20 pb-12 sm:pt-24 sm:pb-16">
+      <div id="hero-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-end overflow-hidden pt-24 pb-16 sm:pb-20">
         <!-- Cinematic Looping Hero Background Video -->
         <div class="hero-video-wrap absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
           <video
@@ -215,12 +215,12 @@
           </svg>
         </div>
 
-        <!-- Content (Big Headline on Load -> Smaller Editorial Copy Reveals on Scroll) -->
-        <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center flex flex-col items-center">
-          <!-- Main Bold Editorial Headline -->
+        <!-- Content (Anchored Lower over Video -> Smaller Editorial Copy Reveals on Scroll) -->
+        <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center flex flex-col items-center mb-2 sm:mb-4">
+          <!-- Main Bold Editorial Headline with Warm Solar Orange Tone -->
           <h1
             id="hero-main-title"
-            class="hero-stagger font-display font-bold text-4xl sm:text-6xl lg:text-[4.15rem] tracking-[-0.035em] text-white leading-[1.05] max-w-4xl drop-shadow-[0_14px_36px_rgba(0,0,0,0.55)]"
+            class="hero-stagger hero-solar-headline font-display font-bold text-3xl sm:text-5xl lg:text-[3.75rem] tracking-[-0.035em] leading-[1.06] max-w-4xl"
           >
             Energia solar, elétrica e acabamento em uma única entrega.
           </h1>
@@ -228,14 +228,14 @@
           <!-- Expanding Solar Accent Hairline (Reveals on Scroll) -->
           <div
             id="hero-reveal-rule"
-            class="mt-7 h-[2px] w-24 rounded-full bg-gradient-to-r from-transparent via-solar to-transparent"
+            class="mt-5 h-[2px] w-24 rounded-full bg-gradient-to-r from-transparent via-solar to-transparent"
             aria-hidden="true"
           ></div>
 
           <!-- Objective Subtitle (Reveals Smoothly on Scroll) -->
           <p
             id="hero-reveal-sub"
-            class="mt-6 text-sm sm:text-base lg:text-lg text-zinc-200 max-w-2xl leading-relaxed drop-shadow-[0_6px_22px_rgba(0,0,0,0.75)]"
+            class="mt-4 text-sm sm:text-base lg:text-lg text-orange-100/90 max-w-2xl leading-relaxed drop-shadow-[0_6px_22px_rgba(0,0,0,0.85)]"
           >
             A Ketec executa projetos residenciais, comerciais, prediais e usinas em Toledo - MG, do telhado à energia limpa.
           </p>
@@ -243,7 +243,7 @@
           <!-- Clean Micro Editorial Highlights (Stagger in on Scroll) -->
           <div
             id="hero-reveal-tags"
-            class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-medium tracking-[0.16em] uppercase text-zinc-300"
+            class="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-medium tracking-[0.16em] uppercase text-orange-200/80"
           >
             <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-solar"></span>Toledo &minus; MG</span>
             <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyanvolt"></span>Solar, Caixa d'Água &amp; Elétrica</span>
@@ -255,7 +255,7 @@
         <a
           id="hero-scroll-cue"
           href="#transformacao"
-          class="hero-stagger absolute bottom-7 sm:bottom-9 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 text-[11px] tracking-[0.18em] uppercase text-zinc-300/85 hover:text-white transition-colors"
+          class="hero-stagger absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 text-[11px] tracking-[0.18em] uppercase text-orange-200/80 hover:text-solar transition-colors"
         >
           <span>Role para explorar</span>
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">

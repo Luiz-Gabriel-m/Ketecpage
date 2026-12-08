@@ -55,8 +55,16 @@ body.preloading {
 
 .hero-video-scrim {
   background:
-    radial-gradient(ellipse 68% 58% at 50% 44%, rgba(9, 9, 11, 0.42) 0%, rgba(9, 9, 11, 0.22) 55%, rgba(9, 9, 11, 0.72) 100%),
-    linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.16) 28%, rgba(9, 9, 11, 0.18) 70%, #09090b 100%);
+    radial-gradient(ellipse 72% 52% at 50% 42%, rgba(9, 9, 11, 0.14) 0%, rgba(9, 9, 11, 0.42) 100%),
+    linear-gradient(180deg, rgba(9, 9, 11, 0.56) 0%, rgba(9, 9, 11, 0.08) 32%, rgba(9, 9, 11, 0.58) 72%, #09090b 100%);
+}
+
+.hero-solar-headline {
+  background: linear-gradient(180deg, #fff7ed 0%, #fdba74 52%, #f97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.72));
 }
 
 /* ==========================================================================

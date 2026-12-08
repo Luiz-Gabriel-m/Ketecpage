@@ -37,20 +37,102 @@
   }
 
   /* ========================================================================
-     2. HEADER & MOBILE MENU
+     2. FLOATING HEADER, SCROLL-SPY ACTIVE PILL, PROGRESS BAR & MOBILE DRAWER
      ======================================================================== */
   function initNavigation() {
     const header = document.getElementById('site-header');
+    const desktopNav = document.getElementById('desktop-nav');
+    const activePill = document.getElementById('nav-active-pill');
+    const scrollProgressBar = document.getElementById('nav-scroll-progress');
+    const desktopLinks = document.querySelectorAll('#desktop-nav .nav-link');
     const menuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const iconOpen = document.getElementById('menu-icon-open');
     const iconClose = document.getElementById('menu-icon-close');
     const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
-    const onScroll = () => {
-      if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
+    const SECTION_IDS = [
+      'transformacao',
+      'servicos',
+      'caixa-dagua',
+      'sistemas-solares',
+      'pintura',
+      'processo',
+      'economia',
+      'contato',
+    ];
+    const sectionEls = SECTION_IDS.map((id) => ({ id, el: document.getElementById(id) })).filter((s) => s.el);
+    let currentSectionId = '';
+
+    const positionActivePill = (id) => {
+      if (!activePill || !desktopNav) return;
+      const activeLink = id
+        ? Array.from(desktopLinks).find((a) => a.getAttribute('data-nav-section') === id)
+        : null;
+
+      if (!activeLink) {
+        activePill.classList.remove('is-visible', 'is-cyan');
+        return;
+      }
+
+      const navRect = desktopNav.getBoundingClientRect();
+      const linkRect = activeLink.getBoundingClientRect();
+      const offsetX = linkRect.left - navRect.left;
+      activePill.style.width = `${Math.round(linkRect.width)}px`;
+      activePill.style.transform = `translate3d(${Math.round(offsetX)}px, 0, 0)`;
+      activePill.classList.add('is-visible');
+      activePill.classList.toggle('is-cyan', id === 'caixa-dagua');
     };
+
+    const setActiveSection = (id) => {
+      if (id === currentSectionId) return;
+      currentSectionId = id;
+
+      desktopLinks.forEach((a) => {
+        const isAct = a.getAttribute('data-nav-section') === id;
+        a.classList.toggle('is-active', isAct);
+        if (isAct) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+
+      mobileLinks.forEach((a) => {
+        a.classList.toggle('is-active', a.getAttribute('data-nav-section') === id);
+      });
+
+      positionActivePill(id);
+    };
+
+    const onScroll = () => {
+      const y = window.scrollY || 0;
+      if (header) header.classList.toggle('is-scrolled', y > 24);
+
+      if (scrollProgressBar) {
+        const maxDoc = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(100, (y / maxDoc) * 100));
+        scrollProgressBar.style.width = `${pct.toFixed(1)}%`;
+      }
+
+      // Determine active section at 35% of viewport height
+      const probeY = window.innerHeight * 0.35;
+      let foundId = '';
+      for (let i = 0; i < sectionEls.length; i++) {
+        const rect = sectionEls[i].el.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY * 0.4) {
+          foundId = sectionEls[i].id;
+        }
+      }
+      setActiveSection(foundId);
+    };
+
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener(
+      'resize',
+      () => {
+        onScroll();
+        positionActivePill(currentSectionId);
+      },
+      { passive: true }
+    );
     onScroll();
 
     const setMenuOpen = (open) => {
@@ -64,13 +146,27 @@
     };
 
     if (menuBtn) {
-      menuBtn.addEventListener('click', () => {
+      menuBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
         setMenuOpen(mobileMenu.classList.contains('hidden'));
       });
     }
 
     mobileLinks.forEach((link) => {
       link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('click', (ev) => {
+      if (!mobileMenu || mobileMenu.classList.contains('hidden')) return;
+      if (header && !header.contains(ev.target)) {
+        setMenuOpen(false);
+      }
     });
 
     const yearEl = document.getElementById('current-year');
@@ -108,8 +204,8 @@
       return;
     }
 
-    gsap.set(heroLogo, { opacity: 0, scale: 0.9, y: 18 });
-    gsap.set(heroStaggers, { opacity: 0, y: 18 });
+    if (heroLogo) gsap.set(heroLogo, { opacity: 0, scale: 0.9, y: 18 });
+    gsap.set(heroStaggers, { opacity: 0, y: 20 });
 
     const counter = { value: 0 };
     const tl = gsap.timeline({ onComplete: unlockPage });
@@ -131,8 +227,10 @@
       })
       .add(() => {
         document.body.classList.remove('preloading');
-      }, '-=0.2')
-      .to(
+      }, '-=0.2');
+
+    if (heroLogo) {
+      tl.to(
         heroLogo,
         {
           opacity: 1,
@@ -142,25 +240,97 @@
           ease: 'power3.out',
         },
         '-=0.3'
-      )
-      .to(
-        heroStaggers,
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          stagger: 0.08,
-          ease: 'power3.out',
-        },
-        '-=0.45'
       );
+    }
+
+    tl.to(
+      heroStaggers,
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: 'power3.out',
+      },
+      '-=0.35'
+    );
 
     window.setTimeout(() => {
       if (document.body.classList.contains('preloading')) {
         unlockPage();
-        gsap.set([heroLogo, ...heroStaggers], { clearProps: 'all' });
+        const targets = heroLogo ? [heroLogo, ...heroStaggers] : [...heroStaggers];
+        gsap.set(targets, { clearProps: 'all' });
       }
     }, 3500);
+  }
+
+  /* ========================================================================
+     3.5 HERO SCROLL-DRIVEN REVEAL (SUBTITLE & MICRO HIGHLIGHTS ON SCROLL)
+     ======================================================================== */
+  function initHeroScrollReveal() {
+    const hero = document.getElementById('hero');
+    const titleEl = document.getElementById('hero-main-title');
+    const ruleEl = document.getElementById('hero-reveal-rule');
+    const subEl = document.getElementById('hero-reveal-sub');
+    const tagsEl = document.getElementById('hero-reveal-tags');
+    const cueEl = document.getElementById('hero-scroll-cue');
+    const videoEl = document.getElementById('hero-bg-video');
+
+    if (!hero || !ruleEl || !subEl || !tagsEl) return;
+    if (prefersReducedMotion || typeof window.gsap === 'undefined') {
+      return;
+    }
+
+    gsap.set(ruleEl, { scaleX: 0, opacity: 0, transformOrigin: 'center center' });
+    gsap.set(subEl, { opacity: 0, y: 28, filter: 'blur(8px)' });
+    gsap.set(tagsEl, { opacity: 0, y: 22 });
+
+    const heroScrollTl = gsap.timeline({ paused: true });
+    heroScrollTl
+      .to(titleEl, { y: -18, scale: 0.96, duration: 0.45, ease: 'power2.out' }, 0.05)
+      .to(ruleEl, { scaleX: 1, opacity: 1, duration: 0.3, ease: 'power2.out' }, 0.12)
+      .to(subEl, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.42, ease: 'power2.out' }, 0.22)
+      .to(tagsEl, { opacity: 1, y: 0, duration: 0.36, ease: 'power2.out' }, 0.44);
+
+    if (cueEl) {
+      heroScrollTl.to(cueEl, { opacity: 0.15, y: 10, duration: 0.35, ease: 'power1.out' }, 0.1);
+    }
+    if (videoEl) {
+      heroScrollTl.to(videoEl, { scale: 1.08, duration: 1, ease: 'none' }, 0);
+    }
+
+    let targetP = 0;
+    let currentP = 0;
+    let rafId = 0;
+
+    const readProgress = () => {
+      const rect = hero.getBoundingClientRect();
+      const maxS = Math.max(1, hero.offsetHeight - window.innerHeight);
+      return Math.max(0, Math.min(1, -rect.top / maxS));
+    };
+
+    const loop = () => {
+      const diff = targetP - currentP;
+      if (Math.abs(diff) > 0.0008) {
+        currentP += diff * 0.16;
+        heroScrollTl.progress(currentP);
+        rafId = window.requestAnimationFrame(loop);
+      } else {
+        currentP = targetP;
+        heroScrollTl.progress(currentP);
+        rafId = 0;
+      }
+    };
+
+    const onScroll = () => {
+      targetP = readProgress();
+      if (!rafId) rafId = window.requestAnimationFrame(loop);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    currentP = targetP = readProgress();
+    heroScrollTl.progress(currentP);
   }
 
   /* ========================================================================
@@ -1182,180 +1352,122 @@
   }
 
   /* ========================================================================
-     4.9 PROCESSO EM 4 PASSOS — PROGRESSO GSAP NA ROLAGEM
+     4.9 PROCESSO EM 4 PASSOS — SCROLLYTELLING VISUAL GSAP
      ======================================================================== */
   function initProcessTimelineAnimation() {
-    const section = document.getElementById('processo');
-    const lineFill = document.getElementById('process-line-fill');
-    const cards = document.querySelectorAll('.process-step-card');
-    if (!section || cards.length === 0 || typeof window.gsap === 'undefined') return;
-
-    const onScroll = () => {
-      const rect = section.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      const raw = (vh * 0.78 - rect.top) / Math.max(1, rect.height * 0.75);
-      const p = Math.max(0, Math.min(1, raw));
-
-      if (lineFill) {
-        gsap.set(lineFill, { scaleX: p });
-      }
-
-      cards.forEach((card, i) => {
-        const threshold = (i + 0.35) / cards.length;
-        card.classList.toggle('is-lit', p >= threshold);
-      });
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    onScroll();
-  }
-
-  /* ========================================================================
-     5.0 ECONOMIA SOLAR — SCROLLYTELLING GSAP + CANVAS 2D SAVINGS SPARKS
-     ======================================================================== */
-  function initEconomyScrollStory() {
-    const track = document.getElementById('eco-scroll-track');
-    const frame = document.getElementById('eco-story-frame');
-    const canvas = document.getElementById('eco-story-canvas');
-    const progressFill = document.getElementById('eco-story-progress-fill');
-    const progressPct = document.getElementById('eco-story-progress-pct');
-    const stepCodeEl = document.getElementById('eco-story-step-code');
-    const titleEl = document.getElementById('eco-story-title');
-    const descEl = document.getElementById('eco-story-desc');
-    const pills = document.querySelectorAll('.eco-story-pill');
-
-    const billValEl = document.getElementById('eco-scene-bill-val');
-    const invReadoutEl = document.getElementById('eco-inv-readout');
-    const meterCaptionEl = document.getElementById('eco-meter-caption');
-    const savedValEl = document.getElementById('eco-scene-saved-val');
-    const savedSubEl = document.getElementById('eco-scene-saved-sub');
+    const track = document.getElementById('process-scroll-track');
+    const progressFill = document.getElementById('process-progress-fill');
+    const progressPct = document.getElementById('process-progress-pct');
+    const stepCodeEl = document.getElementById('process-step-code');
+    const titleEl = document.getElementById('process-step-title');
+    const descEl = document.getElementById('process-step-desc');
+    const pills = document.querySelectorAll('.process-pill');
 
     if (!track || typeof window.gsap === 'undefined') return;
 
-    const STAGES = Object.freeze([
+    const STEPS = Object.freeze([
       {
-        code: 'Etapa 01',
-        title: 'Conta de luz pesando todo mês',
-        desc: 'Sem energia solar, todo mês o valor da fatura vai embora sem gerar retorno para o imóvel.',
+        code: 'Passo 01',
+        title: 'Visita Técnica & Diagnóstico',
+        desc: 'Atendimento com hora marcada para avaliar estrutura, telhado, elétrica e consumo no local.',
         stop: 0,
       },
       {
-        code: 'Etapa 02',
-        title: 'Painéis Ketec transformam sol em energia limpa',
-        desc: 'Os módulos captam a radiação solar e o inversor abastece o imóvel com créditos automáticos.',
-        stop: 0.36,
+        code: 'Passo 02',
+        title: 'Projeto & Orçamento Detalhado',
+        desc: 'Dimensionamento técnico transparente com escopo claro, materiais certificados e proposta sem surpresas.',
+        stop: 0.34,
       },
       {
-        code: 'Etapa 03',
-        title: 'Sua fatura cai até 88% no medidor',
-        desc: 'A conta de R$ 800 cai para a taxa mínima (~R$ 95/mês) enquanto o relógio injeta excedentes.',
-        stop: 0.68,
+        code: 'Passo 03',
+        title: 'Execução Limpa & Segura',
+        desc: 'Instalação elétrica, energia solar, higienização e acabamento executados dentro das normas e prazos.',
+        stop: 0.67,
       },
       {
-        code: 'Etapa 04',
-        title: 'Economia acumulada que se paga em poucos anos',
-        desc: 'O sistema se paga entre 3 e 4 anos e continua gerando economia real por mais de 25 anos.',
+        code: 'Passo 04',
+        title: 'Entrega Final & Garantia Técnica',
+        desc: 'Testes completos, homologação do sistema solar, orientação de uso e garantia Ketec.',
         stop: 0.96,
       },
     ]);
 
-    const formatBRL = (val) =>
-      new Intl.NumberFormat('pt-BR', {
-        style: 'currency',
-        currency: 'BRL',
-        maximumFractionDigits: 0,
-      }).format(val);
+    const nodes = [
+      document.getElementById('proc-node-0'),
+      document.getElementById('proc-node-1'),
+      document.getElementById('proc-node-2'),
+      document.getElementById('proc-node-3'),
+    ];
 
-    // Initialize GSAP transforms cleanly
-    gsap.set('#eco-scene-sun', { opacity: 0, scale: 0.82, transformOrigin: '132px 88px' });
-    gsap.set('#eco-meter-needle', { rotation: 62, transformOrigin: '0px 8px' });
-    gsap.set('#eco-scene-bill-bar', { scaleX: 1, transformOrigin: 'left center' });
-    gsap.set(['#eco-col-1', '#eco-col-5', '#eco-col-10', '#eco-col-25'], {
-      scaleY: 0,
-      transformOrigin: 'bottom center',
-    });
-    gsap.set('#eco-coins-group', { opacity: 0, y: 18, scale: 0.85, transformOrigin: 'center center' });
-    gsap.set('#eco-payback-pill', { opacity: 0, y: 10 });
-    gsap.set('#eco-cut-badge', { opacity: 0, y: 8 });
+    gsap.set('#proc-ribbon-fill', { scaleX: 0, transformOrigin: '120px 44px' });
+    gsap.set('#proc-scan-beam', { x: 0 });
+    gsap.set(['#proc-s1-item1', '#proc-s1-item2', '#proc-s1-item3'], { opacity: 0.3, x: 14 });
+    gsap.set('#proc-scene-2', { opacity: 0, y: 18 });
+    gsap.set(['#proc-s2-bar1', '#proc-s2-bar2', '#proc-s2-bar3'], { scaleX: 0, transformOrigin: 'left center' });
+    gsap.set('#proc-s2-stamp', { opacity: 0, scale: 0.88, transformOrigin: 'center center' });
+    gsap.set('#proc-scene-3', { opacity: 0, y: 18 });
+    gsap.set(['#proc-s3-mod1', '#proc-s3-mod2', '#proc-s3-mod3'], { opacity: 0, y: 16 });
+    gsap.set('#proc-s3-progress', { scaleX: 0, transformOrigin: 'left center' });
+    gsap.set('#proc-scene-4', { opacity: 0, y: 18 });
+    gsap.set('#proc-s4-seal', { scale: 0.78, opacity: 0, transformOrigin: 'center center' });
 
-    const ecoTl = gsap.timeline({ paused: true });
+    const checkPath = document.getElementById('proc-s4-check');
+    const checkLen = checkPath && typeof checkPath.getTotalLength === 'function' ? checkPath.getTotalLength() : 90;
+    if (checkPath) {
+      gsap.set(checkPath, { strokeDasharray: checkLen, strokeDashoffset: checkLen });
+    }
 
-    // Stage 2 (0.18 -> 0.48): Sun rises, panels & inverter ignite, money drain fades out
-    ecoTl
-      .to('#eco-money-drain', { opacity: 0, duration: 0.14, ease: 'power1.out' }, 0.18)
-      .to('#eco-scene-sun', { opacity: 1, scale: 1, duration: 0.18, ease: 'power2.out' }, 0.2)
-      .to('#eco-story-panels', { opacity: 1, duration: 0.16, ease: 'power2.out' }, 0.24)
-      .to('#eco-wire-pv-inv', { opacity: 1, duration: 0.12 }, 0.28)
-      .to('#eco-story-inverter', { opacity: 1, duration: 0.16, ease: 'power2.out' }, 0.3)
+    const tl = gsap.timeline({ paused: true });
 
-      // Stage 3 (0.45 -> 0.72): Energy flows to cut the bill (-88%), needle reverses to cyan
-      .to('#eco-wire-inv-bill', { opacity: 1, duration: 0.12 }, 0.45)
-      .to('#eco-cut-badge', { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.48)
-      .to('#eco-scene-bill-bar', { scaleX: 0.14, duration: 0.22, ease: 'power2.inOut' }, 0.48)
-      .to('#eco-meter-needle', { rotation: -58, duration: 0.24, ease: 'power2.inOut' }, 0.48)
-      .to('#eco-meter-arc-red', { opacity: 0.14, duration: 0.18 }, 0.5)
-      .to('#eco-meter-arc-cyan', { opacity: 1, duration: 0.18 }, 0.52)
-      .to('#eco-bill-alert-pill', { opacity: 0, duration: 0.1 }, 0.54)
-      .to('#eco-bill-safe-pill', { opacity: 1, duration: 0.12 }, 0.56)
+    // 0.00 -> 0.25: Passo 01 (Scanner sweeps across house blueprint + 3 checklist items light up)
+    tl.to('#proc-ribbon-fill', { scaleX: 1, duration: 1, ease: 'none' }, 0)
+      .to('#proc-scan-beam', { x: 270, duration: 0.22, ease: 'sine.inOut' }, 0.01)
+      .to('#proc-s1-item1', { opacity: 1, x: 0, duration: 0.07 }, 0.03)
+      .to('#proc-s1-item2', { opacity: 1, x: 0, duration: 0.07 }, 0.09)
+      .to('#proc-s1-item3', { opacity: 1, x: 0, duration: 0.07 }, 0.15)
 
-      // Stage 4 (0.64 -> 0.96): Green savings flow into vault, 1/5/10/25yr bars grow & gold R$ coins pop
-      .to('#eco-wire-inv-vault', { opacity: 1, duration: 0.12 }, 0.62)
-      .to('#eco-col-1', { scaleY: 1, duration: 0.12, ease: 'power2.out' }, 0.66)
-      .to('#eco-col-5', { scaleY: 1, duration: 0.13, ease: 'power2.out' }, 0.71)
-      .to('#eco-col-10', { scaleY: 1, duration: 0.14, ease: 'power2.out' }, 0.76)
-      .to('#eco-col-25', { scaleY: 1, duration: 0.16, ease: 'back.out(1.2)' }, 0.81)
-      .to('#eco-coins-group', { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: 'back.out(1.6)' }, 0.84)
-      .to('#eco-payback-pill', { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.88);
+      // 0.24 -> 0.50: Transition to Passo 02 (Transparent Proposal + growing scope bars + stamp)
+      .to('#proc-scene-1', { opacity: 0, y: -14, duration: 0.08, ease: 'power1.in' }, 0.23)
+      .to('#proc-scene-2', { opacity: 1, y: 0, duration: 0.09, ease: 'power2.out' }, 0.27)
+      .to('#proc-s2-bar1', { scaleX: 1, duration: 0.09, ease: 'power2.out' }, 0.31)
+      .to('#proc-s2-bar2', { scaleX: 1, duration: 0.09, ease: 'power2.out' }, 0.36)
+      .to('#proc-s2-bar3', { scaleX: 1, duration: 0.09, ease: 'power2.out' }, 0.41)
+      .to('#proc-s2-stamp', { opacity: 1, scale: 1, duration: 0.08, ease: 'back.out(1.6)' }, 0.45)
+
+      // 0.52 -> 0.76: Transition to Passo 03 (3 execution modules + progress beam)
+      .to('#proc-scene-2', { opacity: 0, y: -14, duration: 0.08, ease: 'power1.in' }, 0.52)
+      .to('#proc-scene-3', { opacity: 1, y: 0, duration: 0.09, ease: 'power2.out' }, 0.56)
+      .to('#proc-s3-mod1', { opacity: 1, y: 0, duration: 0.07, ease: 'power2.out' }, 0.59)
+      .to('#proc-s3-mod2', { opacity: 1, y: 0, duration: 0.07, ease: 'power2.out' }, 0.64)
+      .to('#proc-s3-mod3', { opacity: 1, y: 0, duration: 0.07, ease: 'power2.out' }, 0.69)
+      .to('#proc-s3-progress', { scaleX: 1, duration: 0.16, ease: 'power1.inOut' }, 0.6)
+
+      // 0.77 -> 1.00: Transition to Passo 04 (Final Delivery + Ketec Guarantee Seal draw-on)
+      .to('#proc-scene-3', { opacity: 0, y: -14, duration: 0.08, ease: 'power1.in' }, 0.77)
+      .to('#proc-scene-4', { opacity: 1, y: 0, duration: 0.09, ease: 'power2.out' }, 0.81)
+      .to('#proc-s4-seal', { scale: 1, opacity: 1, duration: 0.1, ease: 'back.out(1.6)' }, 0.84);
+
+    if (checkPath) {
+      tl.to(checkPath, { strokeDashoffset: 0, duration: 0.11, ease: 'power2.out' }, 0.88);
+    }
 
     let activeIdx = -1;
     let targetP = 0;
     let currentP = 0;
-    let rafId = null;
-
-    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    let rafId = 0;
 
     const applyProgress = (raw) => {
-      const p = clamp01(Number(raw) || 0);
-      ecoTl.progress(p);
+      const p = Math.max(0, Math.min(1, Number(raw) || 0));
+      tl.progress(p);
 
       const pct = Math.round(p * 100);
       if (progressFill) progressFill.style.width = `${pct}%`;
       if (progressPct) progressPct.textContent = `${pct}%`;
 
-      // Dynamic SVG numerical readouts synced to scroll
-      const billDropT = clamp01((p - 0.46) / 0.24);
-      const liveBill = Math.round(800 - billDropT * 705);
-      if (billValEl) {
-        billValEl.textContent = billDropT > 0.85 ? `~${formatBRL(liveBill)}` : formatBRL(liveBill);
-      }
-
-      const genT = clamp01((p - 0.22) / 0.34);
-      if (invReadoutEl) {
-        invReadoutEl.textContent = `${Math.round(genT * 858)} kWh`;
-      }
-
-      if (meterCaptionEl) {
-        meterCaptionEl.textContent = p >= 0.56 ? 'CRÉDITOS SOLARES ATIVOS' : 'CONSUMO DA REDE';
-      }
-
-      const saveT = clamp01((p - 0.58) / 0.4);
-      const easedSave = Math.pow(saveT, 1.35);
-      const liveSaved = Math.round(easedSave * 211500);
-      if (savedValEl) {
-        savedValEl.textContent = formatBRL(liveSaved);
-      }
-      if (savedSubEl) {
-        if (p < 0.25) savedSubEl.textContent = 'Aguardando geração solar...';
-        else if (p < 0.58) savedSubEl.textContent = 'Energia limpa sendo convertida no inversor';
-        else if (p < 0.82) savedSubEl.textContent = 'Economia mensal de ~R$ 705 acumulando';
-        else savedSubEl.textContent = 'Projeção acumulada em 25 anos';
-      }
-
-      const idx = p < 0.24 ? 0 : p < 0.52 ? 1 : p < 0.78 ? 2 : 3;
+      const idx = p < 0.25 ? 0 : p < 0.54 ? 1 : p < 0.79 ? 2 : 3;
       if (idx !== activeIdx) {
         activeIdx = idx;
-        const st = STAGES[idx];
+        const st = STEPS[idx];
         if (stepCodeEl) stepCodeEl.textContent = st.code;
         if (titleEl) titleEl.textContent = st.title;
         if (descEl) descEl.textContent = st.desc;
@@ -1366,46 +1478,52 @@
           pill.classList.toggle('is-completed', i < idx);
           pill.setAttribute('aria-selected', String(isAct));
         });
+
+        nodes.forEach((node, i) => {
+          if (!node) return;
+          node.setAttribute('fill', i <= idx ? '#F97316' : '#1E293B');
+          node.setAttribute('stroke', i <= idx ? '#FDBA74' : '#475569');
+        });
       }
     };
 
-    const readScrollTarget = () => {
+    const readTarget = () => {
       const rect = track.getBoundingClientRect();
-      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-      return clamp01(-rect.top / maxScroll);
+      const maxS = Math.max(1, track.offsetHeight - window.innerHeight);
+      return Math.max(0, Math.min(1, -rect.top / maxS));
     };
 
-    const renderLoop = () => {
+    const loop = () => {
       const diff = targetP - currentP;
-      if (Math.abs(diff) > 0.0005) {
+      if (Math.abs(diff) > 0.0006) {
         currentP += diff * 0.16;
         applyProgress(currentP);
-        rafId = window.requestAnimationFrame(renderLoop);
+        rafId = window.requestAnimationFrame(loop);
       } else {
         currentP = targetP;
         applyProgress(currentP);
-        rafId = null;
+        rafId = 0;
       }
     };
 
     const onScroll = () => {
-      targetP = readScrollTarget();
+      targetP = readTarget();
       if (prefersReducedMotion) {
         currentP = targetP;
         applyProgress(currentP);
         return;
       }
-      if (!rafId) rafId = window.requestAnimationFrame(renderLoop);
+      if (!rafId) rafId = window.requestAnimationFrame(loop);
     };
 
     pills.forEach((pill) => {
       pill.addEventListener('click', () => {
-        const idx = Number(pill.getAttribute('data-eco-story-target'));
-        if (!Number.isInteger(idx) || idx < 0 || idx >= STAGES.length) return;
-        const trackTop = track.getBoundingClientRect().top + window.scrollY;
-        const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+        const idx = Number(pill.getAttribute('data-process-target'));
+        if (!Number.isInteger(idx) || idx < 0 || idx >= STEPS.length) return;
+        const top = track.getBoundingClientRect().top + window.scrollY;
+        const maxS = Math.max(1, track.offsetHeight - window.innerHeight);
         window.scrollTo({
-          top: trackTop + STAGES[idx].stop * maxScroll,
+          top: top + STEPS[idx].stop * maxS,
           behavior: prefersReducedMotion ? 'auto' : 'smooth',
         });
       });
@@ -1413,86 +1531,11 @@
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
-    applyProgress(prefersReducedMotion ? 1 : readScrollTarget());
-
-    // Live Canvas 2D Solar & Golden Savings Particle Overlay
-    if (canvas && frame && !prefersReducedMotion) {
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      let w = 0;
-      let h = 0;
-      let isVis = false;
-      let pRaf = 0;
-
-      const resizeCanvas = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = frame.clientWidth || 960;
-        h = frame.clientHeight || 500;
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      };
-
-      const sparks = Array.from({ length: 28 }, (_, i) => ({
-        x: 0.72 + ((i * 37) % 24) / 100,
-        y: 0.32 + ((i * 53) % 44) / 100,
-        vy: 0.18 + (i % 5) * 0.08,
-        r: 1.4 + (i % 3) * 0.9,
-        phase: i * 0.7,
-      }));
-
-      const drawParticles = (t) => {
-        ctx.clearRect(0, 0, w, h);
-
-        // Golden rising savings sparkles when Stage 4 is building (currentP > 0.62)
-        const saveAlpha = clamp01((currentP - 0.62) / 0.25);
-        if (saveAlpha > 0.02) {
-          for (let i = 0; i < sparks.length; i++) {
-            const sp = sparks[i];
-            sp.y -= (sp.vy * 0.004);
-            if (sp.y < 0.22) sp.y = 0.74;
-            const px = (sp.x + Math.sin(t * 0.002 + sp.phase) * 0.008) * w;
-            const py = sp.y * h;
-            const pulse = 0.45 + 0.55 * Math.sin(t * 0.004 + sp.phase);
-            const alpha = saveAlpha * pulse * 0.75;
-
-            ctx.beginPath();
-            ctx.arc(px, py, sp.r, 0, Math.PI * 2);
-            ctx.fillStyle = i % 3 === 0
-              ? `rgba(134, 239, 172, ${alpha.toFixed(3)})`
-              : `rgba(253, 224, 71, ${alpha.toFixed(3)})`;
-            ctx.fill();
-          }
-        }
-
-        if (isVis) pRaf = window.requestAnimationFrame(drawParticles);
-        else pRaf = 0;
-      };
-
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              isVis = entry.isIntersecting;
-              if (isVis) {
-                resizeCanvas();
-                if (!pRaf) pRaf = window.requestAnimationFrame(drawParticles);
-              }
-            });
-          },
-          { threshold: 0.05 }
-        );
-        io.observe(track);
-      }
-
-      window.addEventListener('resize', resizeCanvas, { passive: true });
-      resizeCanvas();
-    }
+    applyProgress(prefersReducedMotion ? 1 : readTarget());
   }
 
   /* ========================================================================
-     5. INTERACTIVE ECONOMIA SOLAR SIMULATOR (WITH GSAP VISUAL ANIMATIONS)
+     5. ECONOMIA SOLAR UNIFICADA (SIMULADOR + ANIMAÇÃO GSAP AO VIVO)
      ======================================================================== */
   function initEconomiaSimulator() {
     const ecoSection = document.getElementById('economia');
@@ -1519,14 +1562,22 @@
     const waBtn = document.getElementById('eco-whatsapp-btn');
 
     const shimmerEl = document.getElementById('eco-card-shimmer');
-    const ringProgress = document.getElementById('eco-ring-progress');
-    const ringPctEl = document.getElementById('eco-ring-pct');
-    const chartCaption = document.getElementById('eco-chart-caption');
-    const savingsArea = document.getElementById('eco-savings-area');
-    const curveBefore = document.getElementById('eco-curve-before');
-    const curveAfter = document.getElementById('eco-curve-after');
-    const dotBefore = document.getElementById('eco-dot-before');
-    const dotAfter = document.getElementById('eco-dot-after');
+    const replayBtn = document.getElementById('eco-replay-btn');
+    const stagePills = document.querySelectorAll('.eco-story-pill');
+    const stageTitleEl = document.getElementById('eco-story-title');
+    const stageDescEl = document.getElementById('eco-story-desc');
+    const frame = document.getElementById('eco-story-frame');
+    const canvas = document.getElementById('eco-story-canvas');
+
+    const svgBillVal = document.getElementById('eco-scene-bill-val');
+    const svgDrainVal = document.getElementById('eco-scene-drain-val');
+    const svgPanelsLabel = document.getElementById('eco-scene-panels-label');
+    const svgInvReadout = document.getElementById('eco-inv-readout');
+    const svgCutText = document.getElementById('eco-scene-cut-text');
+    const svgMeterCaption = document.getElementById('eco-meter-caption');
+    const svgSavedVal = document.getElementById('eco-scene-saved-val');
+    const svgSavedSub = document.getElementById('eco-scene-saved-sub');
+    const colRects = document.querySelectorAll('[data-eco-col]');
 
     if (!billRange || !waBtn) return;
 
@@ -1537,7 +1588,6 @@
     const PANEL_KWP = 0.55;
     const BILL_MIN = 250;
     const BILL_MAX = 10000;
-    const RING_CIRCUMFERENCE = 238.76;
     const MIN_FEE = Object.freeze({
       Residencial: 65,
       Comercial: 95,
@@ -1546,15 +1596,40 @@
     });
     const VALID_ROOFS = new Set(['Cerâmico', 'Metálico', 'Fibrocimento', 'Laje / Solo']);
     const VALID_HORIZONS = new Set([1, 5, 10, 25]);
+    const STAGES = Object.freeze([
+      {
+        stop: 0,
+        title: 'Etapa 01 — Conta atual sem energia solar',
+        desc: 'Todo mês esse valor sai do bolso para a concessionária sem gerar retorno.',
+      },
+      {
+        stop: 0.38,
+        title: 'Etapa 02 — Painéis Ketec gerando energia limpa',
+        desc: 'O sol abastece o imóvel e o inversor converte a geração em créditos.',
+      },
+      {
+        stop: 0.72,
+        title: 'Etapa 03 — Fatura reduzida para a taxa mínima',
+        desc: 'O consumo da rede despenca e o relógio passa a injetar excedentes.',
+      },
+      {
+        stop: 1,
+        title: 'Etapa 04 — Economia acumulada em tempo real',
+        desc: 'Ajuste sua conta ao lado para ver o sistema e o retorno reagirem ao vivo.',
+      },
+    ]);
+
     const canAnimate = !prefersReducedMotion && typeof window.gsap !== 'undefined';
     let lastWaOpenAt = 0;
     let hasEntered = !canAnimate;
+    let currentStageProgress = canAnimate ? 0 : 1;
+    let sparkBoost = 0;
 
     const state = {
       profile: 'Residencial',
       roof: 'Cerâmico',
       bill: Number(billRange.value) || 800,
-      years: 1,
+      years: 25,
       lastRenderedTiles: -1,
       result: {
         panels: 12,
@@ -1563,7 +1638,7 @@
         monthlySavings: 705,
         residualBill: 95,
         reductionPct: 88,
-        projectedSavings: 8460,
+        projectedSavings: 211500,
         afterPct: 12,
       },
     };
@@ -1576,49 +1651,134 @@
       reduction: 0,
     };
 
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
     const formatBRL = (val) =>
       new Intl.NumberFormat('pt-BR', {
         style: 'currency',
         currency: 'BRL',
         maximumFractionDigits: 0,
       }).format(val);
-
     const formatDec = (val) =>
       new Intl.NumberFormat('pt-BR', {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       }).format(val);
 
-    const updateChartGeometry = (reductionPct, years) => {
-      if (chartCaption) {
-        chartCaption.textContent =
-          years === 1 ? 'Projeção acumulada (1 ano)' : `Projeção acumulada (${years} anos)`;
+    // Build GSAP visual timeline for the live SVG scene
+    let sceneTl = null;
+    const tlProxy = { p: canAnimate ? 0 : 1 };
+
+    const syncSvgNumbersForProgress = (p) => {
+      const r = state.result;
+      const billDropT = clamp01((p - 0.46) / 0.24);
+      const liveBill = Math.round(state.bill - billDropT * (state.bill - r.residualBill));
+
+      if (svgBillVal) {
+        svgBillVal.textContent = billDropT > 0.85 ? `~${formatBRL(liveBill)}` : formatBRL(liveBill);
+      }
+      if (svgDrainVal) {
+        svgDrainVal.textContent = `- ${formatBRL(state.bill * 12)}/ano`;
+      }
+      if (svgPanelsLabel) {
+        svgPanelsLabel.textContent = `${r.panels} PLACAS KETEC SOLAR`;
+      }
+      if (svgInvReadout) {
+        const genT = clamp01((p - 0.2) / 0.32);
+        svgInvReadout.textContent = `${Math.round(genT * r.monthlyGen).toLocaleString('pt-BR')} kWh`;
+      }
+      if (svgCutText) {
+        svgCutText.textContent = `CONTA −${r.reductionPct}%`;
+      }
+      if (svgMeterCaption) {
+        svgMeterCaption.textContent = p >= 0.56 ? 'CRÉDITOS SOLARES ATIVOS' : 'CONSUMO DA REDE';
       }
 
-      const horizonBoost = years === 1 ? 0 : years === 5 ? 0.35 : years === 10 ? 0.7 : 1;
-      const beforeMidY = Math.round(56 - horizonBoost * 10);
-      const beforeEndY = Math.round(18 - horizonBoost * 6);
-      const afterEndY = Math.max(54, Math.min(77, Math.round(82 - (100 - reductionPct) * 0.62)));
-      const afterMidY = Math.round((82 + afterEndY) / 2 + 2);
+      const saveT = clamp01((p - 0.56) / 0.42);
+      const shownSaved = p >= 0.99 ? Math.round(animNums.savings) : Math.round(Math.pow(saveT, 1.25) * r.projectedSavings);
+      if (svgSavedVal) {
+        svgSavedVal.textContent = formatBRL(shownSaved);
+      }
+      if (svgSavedSub) {
+        const horizonTxt = state.years === 1 ? '1 ano' : `${state.years} anos`;
+        if (p < 0.25) svgSavedSub.textContent = 'Aguardando geração solar...';
+        else if (p < 0.56) svgSavedSub.textContent = `Gerando ~${r.monthlyGen.toLocaleString('pt-BR')} kWh/mês`;
+        else if (p < 0.85) svgSavedSub.textContent = `Economia de ~${formatBRL(r.monthlySavings)}/mês`;
+        else svgSavedSub.textContent = `Projeção acumulada em ${horizonTxt}`;
+      }
 
-      if (curveBefore) {
-        curveBefore.setAttribute('d', `M8 82 Q155 ${beforeMidY} 308 ${beforeEndY}`);
+      // Dynamic bill bar scale at the end of Stage 3 matches real residual ratio!
+      const billBar = document.getElementById('eco-scene-bill-bar');
+      if (billBar && canAnimate) {
+        const minScale = Math.max(0.08, Math.min(0.36, r.afterPct / 100));
+        const scaleX = 1 - billDropT * (1 - minScale);
+        gsap.set(billBar, { scaleX });
       }
-      if (curveAfter) {
-        curveAfter.setAttribute('d', `M8 82 Q160 ${afterMidY} 308 ${afterEndY}`);
-      }
-      if (savingsArea) {
-        savingsArea.setAttribute(
-          'd',
-          `M8 82 Q155 ${beforeMidY} 308 ${beforeEndY} L308 ${afterEndY} Q160 ${afterMidY} 8 82 Z`
-        );
-      }
-      if (dotBefore) {
-        dotBefore.setAttribute('cy', String(beforeEndY));
-      }
-      if (dotAfter) {
-        dotAfter.setAttribute('cy', String(afterEndY));
-      }
+    };
+
+    const setActiveStageUI = (p) => {
+      const idx = p < 0.22 ? 0 : p < 0.55 ? 1 : p < 0.84 ? 2 : 3;
+      const st = STAGES[idx];
+      if (stageTitleEl) stageTitleEl.textContent = st.title;
+      if (stageDescEl) stageDescEl.textContent = st.desc;
+      stagePills.forEach((pill, i) => {
+        const isAct = i === idx;
+        pill.classList.toggle('is-active', isAct);
+        pill.classList.toggle('is-completed', i < idx);
+        pill.setAttribute('aria-selected', String(isAct));
+      });
+    };
+
+    const applySceneProgress = (raw) => {
+      const p = clamp01(Number(raw) || 0);
+      currentStageProgress = p;
+      if (sceneTl) sceneTl.progress(p);
+      syncSvgNumbersForProgress(p);
+      setActiveStageUI(p);
+    };
+
+    if (canAnimate) {
+      gsap.set('#eco-scene-sun', { opacity: 0, scale: 0.82, transformOrigin: '132px 88px' });
+      gsap.set('#eco-meter-needle', { rotation: 62, transformOrigin: '0px 8px' });
+      gsap.set('#eco-scene-bill-bar', { scaleX: 1, transformOrigin: 'left center' });
+      gsap.set(['#eco-col-1', '#eco-col-5', '#eco-col-10', '#eco-col-25'], {
+        scaleY: 0,
+        transformOrigin: 'bottom center',
+      });
+      gsap.set('#eco-coins-group', { opacity: 0, y: 18, scale: 0.85, transformOrigin: 'center center' });
+      gsap.set('#eco-payback-pill', { opacity: 0, y: 10 });
+      gsap.set('#eco-cut-badge', { opacity: 0, y: 8 });
+
+      sceneTl = gsap.timeline({ paused: true });
+      sceneTl
+        .to('#eco-money-drain', { opacity: 0, duration: 0.14, ease: 'power1.out' }, 0.18)
+        .to('#eco-scene-sun', { opacity: 1, scale: 1, duration: 0.18, ease: 'power2.out' }, 0.2)
+        .to('#eco-story-panels', { opacity: 1, duration: 0.16, ease: 'power2.out' }, 0.24)
+        .to('#eco-wire-pv-inv', { opacity: 1, duration: 0.12 }, 0.28)
+        .to('#eco-story-inverter', { opacity: 1, duration: 0.16, ease: 'power2.out' }, 0.3)
+        .to('#eco-wire-inv-bill', { opacity: 1, duration: 0.12 }, 0.45)
+        .to('#eco-cut-badge', { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.48)
+        .to('#eco-meter-needle', { rotation: -58, duration: 0.24, ease: 'power2.inOut' }, 0.48)
+        .to('#eco-meter-arc-red', { opacity: 0.14, duration: 0.18 }, 0.5)
+        .to('#eco-meter-arc-cyan', { opacity: 1, duration: 0.18 }, 0.52)
+        .to('#eco-bill-alert-pill', { opacity: 0, duration: 0.1 }, 0.54)
+        .to('#eco-bill-safe-pill', { opacity: 1, duration: 0.12 }, 0.56)
+        .to('#eco-wire-inv-vault', { opacity: 1, duration: 0.12 }, 0.62)
+        .to('#eco-col-1', { scaleY: 1, duration: 0.12, ease: 'power2.out' }, 0.66)
+        .to('#eco-col-5', { scaleY: 1, duration: 0.13, ease: 'power2.out' }, 0.71)
+        .to('#eco-col-10', { scaleY: 1, duration: 0.14, ease: 'power2.out' }, 0.76)
+        .to('#eco-col-25', { scaleY: 1, duration: 0.16, ease: 'back.out(1.2)' }, 0.81)
+        .to('#eco-coins-group', { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: 'back.out(1.6)' }, 0.84)
+        .to('#eco-payback-pill', { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.88);
+    }
+
+    const highlightActiveHorizonCol = () => {
+      colRects.forEach((rect) => {
+        const yrs = Number(rect.getAttribute('data-eco-col'));
+        const isCurrent = yrs === state.years;
+        rect.setAttribute('opacity', isCurrent ? '1' : '0.45');
+        if (isCurrent) rect.setAttribute('filter', 'url(#eco-glow)');
+        else rect.removeAttribute('filter');
+      });
     };
 
     const playShimmerSweep = () => {
@@ -1629,73 +1789,48 @@
         { x: '-110%', opacity: 0 },
         {
           x: '125%',
-          opacity: 0.9,
-          duration: 0.72,
+          opacity: 0.85,
+          duration: 0.7,
           ease: 'power2.inOut',
-          onComplete: () => {
-            gsap.set(shimmerEl, { opacity: 0, x: '-110%' });
-          },
+          onComplete: () => gsap.set(shimmerEl, { opacity: 0, x: '-110%' }),
         }
       );
     };
 
-    const animateChartReveal = () => {
+    const scrubSceneTo = (targetStop, duration = 0.85) => {
       if (!canAnimate) {
-        if (savingsArea) savingsArea.setAttribute('opacity', '1');
-        if (dotBefore) dotBefore.setAttribute('opacity', '1');
-        if (dotAfter) dotAfter.setAttribute('opacity', '1');
+        applySceneProgress(targetStop);
         return;
       }
+      gsap.killTweensOf(tlProxy);
+      gsap.to(tlProxy, {
+        p: targetStop,
+        duration,
+        ease: 'power2.inOut',
+        onUpdate: () => applySceneProgress(tlProxy.p),
+      });
+    };
 
-      if (curveBefore) {
-        gsap.killTweensOf(curveBefore);
-        gsap.fromTo(curveBefore, { opacity: 0.25 }, { opacity: 1, duration: 0.5, ease: 'power2.out' });
+    const playFullSequence = () => {
+      hasEntered = true;
+      sparkBoost = 1;
+      if (!canAnimate) {
+        applySceneProgress(1);
+        return;
       }
-
-      if (curveAfter) {
-        gsap.killTweensOf(curveAfter);
-        const len = typeof curveAfter.getTotalLength === 'function' ? curveAfter.getTotalLength() : 320;
-        gsap.fromTo(
-          curveAfter,
-          { strokeDasharray: len, strokeDashoffset: len },
-          {
-            strokeDasharray: len,
-            strokeDashoffset: 0,
-            duration: 0.85,
-            ease: 'power2.out',
-            onComplete: () => {
-              curveAfter.style.strokeDasharray = '';
-              curveAfter.style.strokeDashoffset = '';
-            },
-          }
-        );
+      tlProxy.p = 0;
+      applySceneProgress(0);
+      gsap.killTweensOf(tlProxy);
+      gsap.to(tlProxy, {
+        p: 1,
+        duration: 2.4,
+        ease: 'power2.inOut',
+        onUpdate: () => applySceneProgress(tlProxy.p),
+      });
+      if (barBeforeFill) {
+        gsap.fromTo(barBeforeFill, { scaleX: 0 }, { scaleX: 1, duration: 0.65, ease: 'power2.out' });
       }
-
-      if (savingsArea) {
-        gsap.killTweensOf(savingsArea);
-        gsap.fromTo(
-          savingsArea,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.65, delay: 0.18, ease: 'power2.out' }
-        );
-      }
-
-      const dots = [dotBefore, dotAfter].filter(Boolean);
-      if (dots.length) {
-        gsap.killTweensOf(dots);
-        gsap.fromTo(
-          dots,
-          { opacity: 0, scale: 0.35, transformOrigin: 'center center' },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 0.42,
-            stagger: 0.1,
-            delay: 0.32,
-            ease: 'back.out(2)',
-          }
-        );
-      }
+      playShimmerSweep();
     };
 
     const animatePanelTiles = () => {
@@ -1706,22 +1841,14 @@
       gsap.fromTo(
         tiles,
         { opacity: 0, y: 6, scale: 0.88 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.26,
-          stagger: 0.018,
-          ease: 'power2.out',
-        }
+        { opacity: 1, y: 0, scale: 1, duration: 0.24, stagger: 0.016, ease: 'power2.out' }
       );
     };
 
     const renderPanelTiles = (totalPanels, animate = false) => {
       if (!panelsVisual || totalPanels === state.lastRenderedTiles) return;
       state.lastRenderedTiles = totalPanels;
-
-      const maxVisible = window.innerWidth < 640 ? 14 : 20;
+      const maxVisible = window.innerWidth < 640 ? 12 : 16;
       const visibleCount = Math.min(totalPanels, maxVisible);
       const overflow = totalPanels - visibleCount;
 
@@ -1746,14 +1873,13 @@
       if (outMonthly) outMonthly.textContent = formatBRL(Math.round(animNums.monthly));
       if (outKwp) outKwp.textContent = `${formatDec(animNums.kwp)} kWp`;
       if (outGen) outGen.textContent = `${Math.round(animNums.gen).toLocaleString('pt-BR')} kWh`;
-      const roundedPct = Math.round(animNums.reduction);
-      if (ringPctEl) ringPctEl.textContent = `${roundedPct}%`;
-      if (reductionBadge) reductionBadge.textContent = `−${roundedPct}% na conta`;
+      if (reductionBadge) reductionBadge.textContent = `−${Math.round(animNums.reduction)}% na conta`;
+      if (currentStageProgress >= 0.96 && svgSavedVal) {
+        svgSavedVal.textContent = formatBRL(Math.round(animNums.savings));
+      }
     };
 
     const animateMetrics = (res, duration = 0.42) => {
-      const targetOffset = RING_CIRCUMFERENCE * (1 - Math.max(0, Math.min(100, res.reductionPct)) / 100);
-
       if (!canAnimate) {
         animNums.savings = res.projectedSavings;
         animNums.monthly = res.monthlySavings;
@@ -1761,8 +1887,6 @@
         animNums.gen = res.monthlyGen;
         animNums.reduction = res.reductionPct;
         applyNumericDisplay();
-        if (ringProgress) ringProgress.style.strokeDashoffset = String(targetOffset);
-        if (barBeforeFill) barBeforeFill.style.transform = 'scaleX(1)';
         if (barAfterFill) barAfterFill.style.width = `${res.afterPct}%`;
         return;
       }
@@ -1779,54 +1903,18 @@
         onUpdate: applyNumericDisplay,
       });
 
-      if (ringProgress) {
-        gsap.killTweensOf(ringProgress);
-        gsap.to(ringProgress, {
-          strokeDashoffset: targetOffset,
-          duration: Math.max(duration, 0.55),
-          ease: 'power3.out',
-        });
-      }
-
       if (barAfterFill) {
         gsap.killTweensOf(barAfterFill);
         gsap.to(barAfterFill, {
           width: `${res.afterPct}%`,
-          duration: Math.max(duration, 0.45),
+          duration: Math.max(duration, 0.42),
           ease: 'power2.out',
         });
       }
     };
 
-    const playEntranceAnimation = () => {
-      if (!canAnimate) return;
-      hasEntered = true;
-
-      animNums.savings = 0;
-      animNums.monthly = 0;
-      animNums.kwp = 0;
-      animNums.gen = 0;
-      animNums.reduction = 0;
-      applyNumericDisplay();
-
-      if (ringProgress) gsap.set(ringProgress, { strokeDashoffset: RING_CIRCUMFERENCE });
-      if (barBeforeFill) {
-        gsap.fromTo(
-          barBeforeFill,
-          { scaleX: 0 },
-          { scaleX: 1, duration: 0.65, ease: 'power2.out' }
-        );
-      }
-      if (barAfterFill) gsap.set(barAfterFill, { width: '0%' });
-
-      animateMetrics(state.result, 0.9);
-      animateChartReveal();
-      animatePanelTiles();
-      playShimmerSweep();
-    };
-
     const update = (options = {}) => {
-      const { fromInteraction = false, redrawChart = false, sweep = false } = options;
+      const { fromInteraction = false, sweep = false } = options;
       const bill = state.bill;
       const minVal = Number(billRange.min) || BILL_MIN;
       const maxVal = Number(billRange.max) || BILL_MAX;
@@ -1872,19 +1960,19 @@
         btn.classList.toggle('is-active', Number(btn.getAttribute('data-eco-preset')) === bill);
       });
 
-      updateChartGeometry(reductionPct, state.years);
-
-      if (fromInteraction && !hasEntered) {
-        renderPanelTiles(panels, false);
-        playEntranceAnimation();
-        return;
-      }
-
+      highlightActiveHorizonCol();
       renderPanelTiles(panels, hasEntered);
 
-      if (hasEntered) {
-        animateMetrics(state.result, 0.42);
-        if (redrawChart) animateChartReveal();
+      if (fromInteraction) {
+        sparkBoost = 1;
+        if (!hasEntered) {
+          hasEntered = true;
+          scrubSceneTo(1, 1.1);
+        } else if (currentStageProgress < 0.9) {
+          scrubSceneTo(1, 0.75);
+        }
+        animateMetrics(state.result, 0.38);
+        syncSvgNumbersForProgress(currentStageProgress);
         if (sweep) playShimmerSweep();
       } else {
         animNums.savings = projectedSavings;
@@ -1894,6 +1982,7 @@
         animNums.reduction = reductionPct;
         applyNumericDisplay();
         if (barAfterFill) barAfterFill.style.width = `${afterPct}%`;
+        syncSvgNumbersForProgress(currentStageProgress);
       }
     };
 
@@ -1970,9 +2059,24 @@
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-selected', String(active));
         });
-        update({ fromInteraction: true, redrawChart: true, sweep: true });
+        update({ fromInteraction: true, sweep: true });
       });
     });
+
+    stagePills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const idx = Number(pill.getAttribute('data-eco-story-target'));
+        if (!Number.isInteger(idx) || idx < 0 || idx >= STAGES.length) return;
+        hasEntered = true;
+        scrubSceneTo(STAGES[idx].stop, 0.75);
+      });
+    });
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', () => {
+        playFullSequence();
+      });
+    }
 
     waBtn.addEventListener('click', () => {
       const now = Date.now();
@@ -1999,10 +2103,6 @@
       window.open(safeUrl, '_blank', 'noopener,noreferrer');
     });
 
-    if (canAnimate && barBeforeFill) {
-      gsap.set(barBeforeFill, { scaleX: 0 });
-    }
-
     update();
 
     if (canAnimate && ecoSection && 'IntersectionObserver' in window) {
@@ -2010,17 +2110,128 @@
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting && !hasEntered) {
-              playEntranceAnimation();
+              playFullSequence();
               ecoObserver.disconnect();
             }
           });
         },
-        { threshold: 0.2 }
+        { threshold: 0.22 }
       );
       ecoObserver.observe(ecoSection);
-    } else if (canAnimate && !hasEntered) {
-      playEntranceAnimation();
+    } else {
+      applySceneProgress(1);
     }
+
+    // Live Canvas 2D Golden Savings Sparks Overlay
+    if (canvas && frame && !prefersReducedMotion) {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      let w = 0;
+      let h = 0;
+      let isVis = false;
+      let pRaf = 0;
+
+      const resizeCanvas = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = frame.clientWidth || 640;
+        h = frame.clientHeight || 333;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      const sparks = Array.from({ length: 26 }, (_, i) => ({
+        x: 0.7 + ((i * 37) % 24) / 100,
+        y: 0.32 + ((i * 53) % 44) / 100,
+        vy: 0.2 + (i % 5) * 0.08,
+        r: 1.3 + (i % 3) * 0.8,
+        phase: i * 0.7,
+      }));
+
+      const drawParticles = (t) => {
+        ctx.clearRect(0, 0, w, h);
+        sparkBoost *= 0.96;
+
+        const saveAlpha = clamp01((currentStageProgress - 0.62) / 0.25);
+        if (saveAlpha > 0.02) {
+          for (let i = 0; i < sparks.length; i++) {
+            const sp = sparks[i];
+            sp.y -= sp.vy * (0.004 + sparkBoost * 0.006);
+            if (sp.y < 0.22) sp.y = 0.74;
+            const px = (sp.x + Math.sin(t * 0.002 + sp.phase) * 0.008) * w;
+            const py = sp.y * h;
+            const pulse = 0.45 + 0.55 * Math.sin(t * 0.004 + sp.phase);
+            const alpha = saveAlpha * pulse * (0.7 + sparkBoost * 0.3);
+
+            ctx.beginPath();
+            ctx.arc(px, py, sp.r, 0, Math.PI * 2);
+            ctx.fillStyle =
+              i % 3 === 0
+                ? `rgba(134, 239, 172, ${Math.min(1, alpha).toFixed(3)})`
+                : `rgba(253, 224, 71, ${Math.min(1, alpha).toFixed(3)})`;
+            ctx.fill();
+          }
+        }
+
+        if (isVis) pRaf = window.requestAnimationFrame(drawParticles);
+        else pRaf = 0;
+      };
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              isVis = entry.isIntersecting;
+              if (isVis) {
+                resizeCanvas();
+                if (!pRaf) pRaf = window.requestAnimationFrame(drawParticles);
+              }
+            });
+          },
+          { threshold: 0.05 }
+        );
+        io.observe(ecoSection);
+      }
+
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      resizeCanvas();
+    }
+  }
+
+  /* ========================================================================
+     5.8 CONTATO — COPIAR ENDEREÇO / E-MAIL COM FEEDBACK TÁTIL
+     ======================================================================== */
+  function initContactCopyActions() {
+    const copyBtns = document.querySelectorAll('[data-copy-text]');
+    if (!copyBtns.length) return;
+
+    const ALLOWED_COPY = new Set([
+      'Rua Santa Faustina, 190, Jardim Bom Jesus, Toledo - MG',
+      'ketec.suporte@gmail.com',
+    ]);
+
+    copyBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-copy-text');
+        if (!text || !ALLOWED_COPY.has(text)) return;
+
+        const labelEl = btn.querySelector('[data-copy-label]');
+        const original = labelEl ? labelEl.textContent : '';
+
+        const showCopied = () => {
+          btn.classList.add('is-copied');
+          if (labelEl) labelEl.textContent = 'Copiado ✓';
+          window.setTimeout(() => {
+            btn.classList.remove('is-copied');
+            if (labelEl) labelEl.textContent = original;
+          }, 1800);
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(showCopied).catch(() => {});
+        }
+      });
+    });
   }
 
   /* ========================================================================
@@ -2874,6 +3085,7 @@
     initLogoFallback();
     initNavigation();
     initHeroBackgroundVideo();
+    initHeroScrollReveal();
     initHeroSolarCanvas();
     initSceneParticlesCanvas();
     initHouseTransformation();
@@ -2882,8 +3094,8 @@
     initSolarSystemsGuide();
     initPaintSprayAnimation();
     initProcessTimelineAnimation();
-    initEconomyScrollStory();
     initEconomiaSimulator();
+    initContactCopyActions();
     initSoundEngine();
     initCustomCursor();
     initPreloaderAndHero();

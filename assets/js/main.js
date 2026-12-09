@@ -188,6 +188,7 @@
     const unlockPage = () => {
       document.body.classList.remove('preloading');
       if (preloader) preloader.style.display = 'none';
+      window.dispatchEvent(new Event('ketec:preloader-done'));
       if (hasGSAP && typeof window.ScrollTrigger !== 'undefined') {
         window.ScrollTrigger.refresh();
       }
@@ -2064,32 +2065,84 @@
     const video = document.getElementById('hero-bg-video');
     if (!video) return;
 
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.loop = true;
+    const enforceMuteAndInline = () => {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.volume = 0;
+      video.playsInline = true;
+      video.loop = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+    };
 
-    if (prefersReducedMotion) {
-      video.pause();
-      return;
-    }
+    enforceMuteAndInline();
+
+    let isHeroVisible = true;
+    let reloadAttempted = false;
 
     const safePlay = () => {
+      if (!isHeroVisible) return;
+      enforceMuteAndInline();
       const p = video.play();
       if (p && typeof p.catch === 'function') {
         p.catch(() => {
-          // Poster fallback remains visible if browser blocks autoplay
+          // Will automatically retry on ready events or first user interaction
         });
       }
     };
 
+    const onFirstInteraction = () => {
+      safePlay();
+    };
+
+    const removeGestureListeners = () => {
+      window.removeEventListener('pointerdown', onFirstInteraction);
+      window.removeEventListener('touchstart', onFirstInteraction);
+      window.removeEventListener('click', onFirstInteraction);
+      window.removeEventListener('scroll', onFirstInteraction);
+      window.removeEventListener('keydown', onFirstInteraction);
+    };
+
+    window.addEventListener('pointerdown', onFirstInteraction, { passive: true });
+    window.addEventListener('touchstart', onFirstInteraction, { passive: true });
+    window.addEventListener('click', onFirstInteraction, { passive: true });
+    window.addEventListener('scroll', onFirstInteraction, { passive: true });
+    window.addEventListener('keydown', onFirstInteraction, { passive: true });
+
+    video.addEventListener('playing', removeGestureListeners);
+    video.addEventListener('loadedmetadata', safePlay);
+    video.addEventListener('loadeddata', safePlay);
+    video.addEventListener('canplay', safePlay);
+    video.addEventListener('ended', () => {
+      video.currentTime = 0;
+      safePlay();
+    });
+    video.addEventListener('error', () => {
+      if (reloadAttempted) return;
+      reloadAttempted = true;
+      video.load();
+      safePlay();
+    });
+
+    window.addEventListener('ketec:preloader-done', safePlay);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isHeroVisible) {
+        safePlay();
+      }
+    });
+
+    if (video.readyState === 0) {
+      video.load();
+    }
     safePlay();
 
     if (heroSection && 'IntersectionObserver' in window) {
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
+            isHeroVisible = entry.isIntersecting;
+            if (isHeroVisible) {
               safePlay();
             } else if (!video.paused) {
               video.pause();

@@ -31,7 +31,7 @@
   <script src="./assets/js/tailwind-config.js?v=2"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=17" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=18" />
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-solar/25 selection:text-white preloading">
 
@@ -266,7 +266,7 @@
     <!-- ===================================================================== -->
     <!-- 4. TRANSFORMAÇÃO COMPLETA KETEC (SCROLLYTELLING NA ROLAGEM)           -->
     <!-- ===================================================================== -->
-    <section id="transformacao" class="led-section relative h-[320vh] bg-obsidian/90">
+    <section id="transformacao" class="led-section relative h-[320vh] bg-obsidian">
       <div id="scrolly-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
         <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
           <!-- Header + Scroll Progress -->
@@ -759,7 +759,7 @@
     <!-- ===================================================================== -->
     <!-- 5. SERVIÇOS — SCROLL-MORPH 3D FLIP GALLERY                            -->
     <!-- ===================================================================== -->
-    <section id="servicos" class="led-section relative bg-obsidian/90">
+    <section id="servicos" class="led-section relative bg-obsidian">
       <div id="services-morph-track" class="relative">
         <div
           id="services-morph-sticky"
@@ -830,7 +830,7 @@
     <!-- ===================================================================== -->
     <!-- 5.1 LIMPEZA DE CAIXA D'ÁGUA (SCROLLYTELLING GSAP PASSO A PASSO)       -->
     <!-- ===================================================================== -->
-    <section id="caixa-dagua" class="led-section led-section-cyan relative bg-obsidian/90">
+    <section id="caixa-dagua" class="led-section led-section-cyan relative bg-obsidian">
       <!-- Sticky GSAP Scroll Animation Track -->
       <div id="water-scroll-track" class="relative">
         <div id="water-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
@@ -1124,7 +1124,7 @@
     <!-- ===================================================================== -->
     <!-- 5.15 COMO FUNCIONA A ENERGIA SOLAR (SCROLLYTELLING GSAP 3 MODELOS)    -->
     <!-- ===================================================================== -->
-    <section id="sistemas-solares" class="led-section relative bg-obsidian/90">
+    <section id="sistemas-solares" class="led-section relative bg-obsidian">
       <div id="solar-scroll-track" class="relative">
         <div id="solar-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
           <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
@@ -1317,7 +1317,7 @@
     <!-- ===================================================================== -->
     <!-- 5.16 ELÉTRICA, QUADROS NBR & ILUMINAÇÃO LED (PAINEL INTERATIVO)       -->
     <!-- ===================================================================== -->
-    <section id="eletrica" data-led-mode="dual" class="led-section led-section-cyan relative py-20 sm:py-28 bg-obsidian/90 overflow-hidden">
+    <section id="eletrica" data-led-mode="dual" class="led-section led-section-cyan relative py-20 sm:py-28 bg-obsidian overflow-hidden">
       <div class="eletrica-ambient-bg absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
       <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 flex flex-col gap-6 sm:gap-8">
@@ -1407,22 +1407,24 @@
                     <line x1="544" y1="0" x2="544" y2="410" />
                   </g>
 
-                  <!-- Perimeter Architectural LED Strip inside Schematic (Controlled by LED Breaker!) -->
+                  <!-- Perimeter Architectural LED Strip inside Schematic (Zero-filter crisp neon glow) -->
                   <g id="el-svg-led-strip" opacity="1">
-                    <rect x="14" y="14" width="652" height="6" rx="3" fill="url(#el-led-bar-grad)" filter="url(#el-neon-glow)" />
-                    <rect x="14" y="390" width="652" height="5" rx="2.5" fill="url(#el-led-bar-grad)" opacity="0.88" filter="url(#el-neon-glow)" />
+                    <rect x="14" y="11" width="652" height="12" rx="6" fill="url(#el-led-bar-grad)" opacity="0.22" />
+                    <rect x="14" y="14" width="652" height="5" rx="2.5" fill="url(#el-led-bar-grad)" />
+                    <rect x="14" y="388" width="652" height="10" rx="5" fill="url(#el-led-bar-grad)" opacity="0.2" />
+                    <rect x="14" y="390" width="652" height="4.5" rx="2.25" fill="url(#el-led-bar-grad)" opacity="0.92" />
                   </g>
 
                   <!-- Main Power Entry & Copper/Volt Busbar -->
                   <g id="el-main-bus">
                     <rect x="28" y="54" width="136" height="72" rx="12" fill="#0E1730" stroke="#FFD60A" stroke-width="1.8" />
-                    <circle cx="44" cy="74" r="3.5" fill="#00FF94" filter="url(#el-neon-glow)" />
+                    <circle cx="44" cy="74" r="3.5" fill="#00FF94" />
                     <text x="103" y="78" text-anchor="middle" fill="#FFD60A" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.1">ENTRADA GERAL</text>
                     <text x="96" y="103" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="16.5" font-weight="800">220V / 60Hz</text>
 
                     <!-- Main Vertical Energized Distribution Busbar -->
-                    <path d="M162 90 H248 V332" stroke="#FFD60A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.35" />
-                    <path class="el-bus-flow-fast" d="M162 90 H248 V332" stroke="#FFD60A" stroke-width="2.6" stroke-dasharray="14 14" stroke-linecap="round" stroke-linejoin="round" filter="url(#el-neon-glow)" />
+                    <path d="M162 90 H248 V332" stroke="#FFD60A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.2" />
+                    <path class="el-bus-flow-fast" d="M162 90 H248 V332" stroke="#FFD60A" stroke-width="2.6" stroke-dasharray="14 14" stroke-linecap="round" stroke-linejoin="round" />
 
                     <!-- Central QDC Smart Hub Node -->
                     <rect x="206" y="148" width="84" height="114" rx="12" fill="#0C152B" stroke="#00E5FF" stroke-width="1.8" />
@@ -1430,17 +1432,17 @@
                     <text x="248" y="191" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">NBR-5410</text>
                     <rect x="220" y="204" width="56" height="22" rx="5" fill="#050B18" stroke="#00FF94" stroke-opacity="0.7" stroke-width="1" />
                     <text id="el-svg-status-text" x="248" y="219" text-anchor="middle" fill="#00FF94" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800">ATIVO</text>
-                    <circle cx="232" cy="244" r="4" fill="#FF6B00" filter="url(#el-neon-glow)" />
-                    <circle cx="248" cy="244" r="4" fill="#FFD60A" filter="url(#el-neon-glow)" />
-                    <circle cx="264" cy="244" r="4" fill="#00E5FF" filter="url(#el-neon-glow)" />
+                    <circle cx="232" cy="244" r="4" fill="#FF6B00" />
+                    <circle cx="248" cy="244" r="4" fill="#FFD60A" />
+                    <circle cx="264" cy="244" r="4" fill="#00E5FF" />
                   </g>
 
                   <!-- CIRCUIT 1: ILUMINAÇÃO LED & PERFIS -->
                   <g id="el-circuit-led">
-                    <path d="M290 166 H364 V88 H436" stroke="#00E5FF" stroke-width="3" opacity="0.32" fill="none" />
-                    <path class="el-bus-flow" d="M290 166 H364 V88 H436" stroke="#00E5FF" stroke-width="2.4" stroke-dasharray="12 12" stroke-linecap="round" fill="none" filter="url(#el-neon-glow)" />
+                    <path d="M290 166 H364 V88 H436" stroke="#00E5FF" stroke-width="6" opacity="0.18" fill="none" />
+                    <path class="el-bus-flow" d="M290 166 H364 V88 H436" stroke="#00E5FF" stroke-width="2.4" stroke-dasharray="12 12" stroke-linecap="round" fill="none" />
                     <rect x="436" y="54" width="218" height="66" rx="12" fill="#0E1A36" stroke="#00E5FF" stroke-width="1.6" />
-                    <circle cx="458" cy="87" r="9" fill="#00E5FF" fill-opacity="0.22" stroke="#00E5FF" stroke-width="1.6" filter="url(#el-neon-glow)" />
+                    <circle cx="458" cy="87" r="9" fill="#00E5FF" fill-opacity="0.22" stroke="#00E5FF" stroke-width="1.6" />
                     <circle cx="458" cy="87" r="4" fill="#FFFFFF" />
                     <text x="478" y="82" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">ILUMINAÇÃO LED</text>
                     <text x="478" y="100" fill="#7DD3FC" font-family="Inter, sans-serif" font-size="9.5">Perfis, fitas RGB &amp; spots · 1.2 kW</text>
@@ -1448,30 +1450,30 @@
 
                   <!-- CIRCUIT 2: TOMADAS & FORÇA 220V -->
                   <g id="el-circuit-power">
-                    <path d="M290 192 H436" stroke="#FFD60A" stroke-width="3" opacity="0.32" fill="none" />
-                    <path class="el-bus-flow-fast" d="M290 192 H436" stroke="#FFD60A" stroke-width="2.4" stroke-dasharray="12 12" stroke-linecap="round" fill="none" filter="url(#el-neon-glow)" />
+                    <path d="M290 192 H436" stroke="#FFD60A" stroke-width="6" opacity="0.18" fill="none" />
+                    <path class="el-bus-flow-fast" d="M290 192 H436" stroke="#FFD60A" stroke-width="2.4" stroke-dasharray="12 12" stroke-linecap="round" fill="none" />
                     <rect x="436" y="138" width="218" height="66" rx="12" fill="#0E1A36" stroke="#FFD60A" stroke-width="1.6" />
-                    <path d="M460 158 L452 173 H460 L455 186 L468 169 H460 Z" fill="#FFD60A" filter="url(#el-neon-glow)" />
+                    <path d="M460 158 L452 173 H460 L455 186 L468 169 H460 Z" fill="#FFD60A" />
                     <text x="478" y="166" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">TOMADAS &amp; FORÇA</text>
                     <text x="478" y="184" fill="#FDE68A" font-family="Inter, sans-serif" font-size="9.5">Cargas 220V balanceadas · 2.8 kW</text>
                   </g>
 
                   <!-- CIRCUIT 3: INVERSOR SOLAR & BACKUP -->
                   <g id="el-circuit-solar">
-                    <path d="M290 220 H364 V254 H436" stroke="#FF6B00" stroke-width="3" opacity="0.35" fill="none" />
-                    <path class="el-bus-flow" d="M290 220 H364 V254 H436" stroke="#FF6B00" stroke-width="2.4" stroke-dasharray="12 12" stroke-linecap="round" fill="none" filter="url(#el-neon-glow)" />
+                    <path d="M290 220 H364 V254 H436" stroke="#FF6B00" stroke-width="6" opacity="0.2" fill="none" />
+                    <path class="el-bus-flow" d="M290 220 H364 V254 H436" stroke="#FF6B00" stroke-width="2.4" stroke-dasharray="12 12" stroke-linecap="round" fill="none" />
                     <rect x="436" y="222" width="218" height="66" rx="12" fill="#0E1A36" stroke="#FF6B00" stroke-width="1.6" />
-                    <circle cx="458" cy="255" r="8" fill="#FF6B00" filter="url(#el-neon-glow)" />
+                    <circle cx="458" cy="255" r="8" fill="#FF6B00" />
                     <text x="478" y="250" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">SOLAR &amp; INVERSOR</text>
                     <text x="478" y="268" fill="#FDBA74" font-family="Inter, sans-serif" font-size="9.5">String box CC/CA &amp; backup · 3.4 kW</text>
                   </g>
 
                   <!-- CIRCUIT 4: PROTEÇÃO DPS + DR + ATERRAMENTO -->
                   <g id="el-circuit-dps">
-                    <path d="M248 262 V338 H436" stroke="#00FF94" stroke-width="3" opacity="0.35" fill="none" />
-                    <path class="el-bus-flow" d="M248 262 V338 H436" stroke="#00FF94" stroke-width="2.4" stroke-dasharray="12 12" stroke-linecap="round" fill="none" filter="url(#el-neon-glow)" />
+                    <path d="M248 262 V338 H436" stroke="#00FF94" stroke-width="6" opacity="0.2" fill="none" />
+                    <path class="el-bus-flow" d="M248 262 V338 H436" stroke="#00FF94" stroke-width="2.4" stroke-dasharray="12 12" stroke-linecap="round" fill="none" />
                     <rect x="436" y="306" width="218" height="66" rx="12" fill="#0B1E28" stroke="#00FF94" stroke-width="1.6" />
-                    <path d="M458 324 L469 329 V339 C469 346 464 351 458 354 C452 351 447 346 447 339 V329 Z" fill="#00FF94" fill-opacity="0.22" stroke="#00FF94" stroke-width="1.6" filter="url(#el-neon-glow)" />
+                    <path d="M458 324 L469 329 V339 C469 346 464 351 458 354 C452 351 447 346 447 339 V329 Z" fill="#00FF94" fill-opacity="0.22" stroke="#00FF94" stroke-width="1.6" />
                     <text x="478" y="334" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">DPS + DR + TERRA</text>
                     <text x="478" y="352" fill="#86EFAC" font-family="Inter, sans-serif" font-size="9.5">Bloqueio de surtos e choques</text>
                   </g>
@@ -1670,7 +1672,7 @@
     <!-- ===================================================================== -->
     <!-- 5.18 PINTURA & ACABAMENTO (PISTOLA DE TINTA NA ROLAGEM GSAP)          -->
     <!-- ===================================================================== -->
-    <section id="pintura" class="led-section relative bg-obsidian/90">
+    <section id="pintura" class="led-section relative bg-obsidian">
       <div id="paint-scroll-track" class="relative">
         <div id="paint-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
           <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
@@ -2103,7 +2105,7 @@
     <!-- ===================================================================== -->
     <!-- 5.2 COMO A KETEC TRABALHA (4 PASSOS ANIMADOS NA ROLAGEM)              -->
     <!-- ===================================================================== -->
-    <section id="processo" class="led-section relative bg-obsidian/90">
+    <section id="processo" class="led-section relative bg-obsidian">
       <div id="process-scroll-track" class="relative">
         <div id="process-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
           <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
@@ -2413,7 +2415,7 @@
     <!-- ===================================================================== -->
     <!-- 5.5 ECONOMIA SOLAR — ANIMAÇÃO GSAP NA ROLAGEM (4 ETAPAS)              -->
     <!-- ===================================================================== -->
-    <section id="economia" class="led-section relative bg-obsidian/90">
+    <section id="economia" class="led-section relative bg-obsidian">
       <div id="eco-scroll-track" class="relative">
         <div id="eco-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-20 sm:pt-24 pb-4 sm:pb-6 overflow-hidden">
           <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
@@ -2693,7 +2695,7 @@
     <!-- ===================================================================== -->
     <!-- 6. CONTATO & LOCALIZAÇÃO                                             -->
     <!-- ===================================================================== -->
-    <section id="contato" class="led-section py-24 sm:py-32 bg-obsidian/90">
+    <section id="contato" class="led-section py-24 sm:py-32 bg-obsidian">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <!-- Left Direct CTA + Highlights -->
@@ -3014,6 +3016,6 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   ></script>
-  <script src="./assets/js/main.js?v=19" defer></script>
+  <script src="./assets/js/main.js?v=20" defer></script>
 </body>
 </html>

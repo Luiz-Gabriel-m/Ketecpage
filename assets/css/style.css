@@ -25,13 +25,11 @@ body {
 }
 
 body {
+  background-color: var(--bg-obsidian);
   background-image:
-    radial-gradient(ellipse 68% 42% at 15% 18%, rgba(255, 107, 0, 0.13) 0%, transparent 65%),
-    radial-gradient(ellipse 64% 40% at 85% 32%, rgba(0, 229, 255, 0.12) 0%, transparent 65%),
-    linear-gradient(rgba(0, 229, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
-  background-attachment: fixed;
+    radial-gradient(circle at 18% 0%, rgba(255, 107, 0, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 18%, rgba(0, 229, 255, 0.12) 0%, transparent 45%);
+  background-repeat: no-repeat;
 }
 
 body.preloading {
@@ -57,12 +55,11 @@ body.preloading {
 }
 
 /* ==========================================================================
-   LED LIGHT STRIPS, ELECTRIC DIVIDERS & GLOWING CTAs
+   LED LIGHT STRIPS, ELECTRIC DIVIDERS & GLOWING CTAs (GPU-LIGHTWEIGHT)
    ========================================================================== */
 .led-section {
   position: relative;
-  border-top: 1px solid rgba(255, 107, 0, 0.32) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 214, 10, 0.24), inset 0 26px 54px -26px rgba(255, 107, 0, 0.24);
+  border-top: 1px solid rgba(255, 107, 0, 0.36) !important;
 }
 
 .led-section::before {
@@ -75,43 +72,34 @@ body.preloading {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 107, 0, 0.25) 18%,
-    #ff6b00 38%,
+    rgba(255, 107, 0, 0.35) 15%,
+    #ff6b00 36%,
     #ffd60a 50%,
     #00e5ff 64%,
-    rgba(0, 229, 255, 0.25) 82%,
+    rgba(0, 229, 255, 0.35) 85%,
     transparent 100%
   );
-  background-size: 200% 100%;
-  box-shadow: 0 0 14px rgba(255, 107, 0, 0.72), 0 0 28px rgba(0, 229, 255, 0.42);
+  box-shadow: 0 0 12px rgba(255, 107, 0, 0.65);
   pointer-events: none;
   z-index: 25;
-  animation: ledPulseRun 5.5s linear infinite;
 }
 
 .led-section-cyan {
-  border-top-color: rgba(0, 229, 255, 0.42) !important;
-  box-shadow: inset 0 1px 0 rgba(0, 229, 255, 0.32), inset 0 28px 58px -26px rgba(0, 229, 255, 0.28);
+  border-top-color: rgba(0, 229, 255, 0.44) !important;
 }
 
 .led-section-cyan::before {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 229, 255, 0.25) 16%,
+    rgba(0, 229, 255, 0.35) 15%,
     #00e5ff 42%,
     #ffffff 50%,
-    #00ff94 62%,
-    rgba(0, 229, 255, 0.25) 84%,
+    #00ff94 60%,
+    rgba(0, 229, 255, 0.35) 85%,
     transparent 100%
   );
-  background-size: 200% 100%;
-  box-shadow: 0 0 16px rgba(0, 229, 255, 0.85), 0 0 32px rgba(0, 255, 148, 0.38);
-}
-
-@keyframes ledPulseRun {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.72);
 }
 
 /* Preloader LED Halo & Electric Charge */
@@ -122,23 +110,15 @@ body.preloading {
 .preloader-led-ring::before {
   content: '';
   position: absolute;
-  inset: -16px;
+  inset: -14px;
   border-radius: 999px;
-  background: conic-gradient(from 0deg, #ff6b00, #ffd60a, #00e5ff, #ff6b00);
-  opacity: 0.52;
-  filter: blur(18px);
-  animation: preloaderRingSpin 3.6s linear infinite;
+  background: radial-gradient(circle, rgba(255, 107, 0, 0.45) 0%, rgba(0, 229, 255, 0.22) 55%, transparent 72%);
   pointer-events: none;
-}
-
-@keyframes preloaderRingSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
 }
 
 #preloader-bar {
   background: linear-gradient(90deg, #ff6b00 0%, #ffd60a 55%, #00e5ff 100%);
-  box-shadow: 0 0 14px rgba(255, 107, 0, 0.9), 0 0 24px rgba(0, 229, 255, 0.65);
+  box-shadow: 0 0 12px rgba(255, 107, 0, 0.85);
 }
 
 /* Glowing High-Voltage Buttons */
@@ -148,20 +128,13 @@ body.preloading {
   background: linear-gradient(135deg, #ff5500 0%, #ff7b00 50%, #ffb703 100%);
   color: #060914;
   border: 1px solid rgba(255, 224, 102, 0.65);
-  box-shadow:
-    0 0 22px rgba(255, 107, 0, 0.55),
-    0 8px 28px rgba(255, 107, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  box-shadow: 0 0 18px rgba(255, 107, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-led-solar:hover {
   transform: translateY(-2px);
-  filter: brightness(1.08);
-  box-shadow:
-    0 0 32px rgba(255, 120, 0, 0.85),
-    0 12px 34px rgba(255, 107, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 26px rgba(255, 120, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .btn-led-cyan {
@@ -170,44 +143,42 @@ body.preloading {
   background: linear-gradient(135deg, rgba(0, 229, 255, 0.2) 0%, rgba(0, 180, 255, 0.32) 100%);
   color: #e0fbff;
   border: 1px solid rgba(0, 229, 255, 0.72);
-  box-shadow:
-    0 0 22px rgba(0, 229, 255, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
 .btn-led-cyan:hover {
   transform: translateY(-2px);
   background: linear-gradient(135deg, #00e5ff 0%, #38bdf8 100%);
   color: #060914;
-  box-shadow: 0 0 32px rgba(0, 229, 255, 0.78), 0 10px 28px rgba(0, 229, 255, 0.38);
+  box-shadow: 0 0 26px rgba(0, 229, 255, 0.72);
 }
 
-/* Pulsing Status LED Dot */
+/* Pulsing Status LED Dot (Opacity-only for GPU compositing) */
 .led-dot {
   display: inline-block;
   border-radius: 999px;
-  animation: ledDotBlink 1.8s ease-in-out infinite;
+  animation: ledDotBlink 2.2s ease-in-out infinite;
 }
 
 .led-dot-solar {
   background-color: #ff7b00;
-  box-shadow: 0 0 8px #ff6b00, 0 0 16px rgba(255, 107, 0, 0.85);
+  box-shadow: 0 0 8px #ff6b00;
 }
 
 .led-dot-cyan {
   background-color: #00e5ff;
-  box-shadow: 0 0 8px #00e5ff, 0 0 16px rgba(0, 229, 255, 0.85);
+  box-shadow: 0 0 8px #00e5ff;
 }
 
 .led-dot-lime {
   background-color: #00ff94;
-  box-shadow: 0 0 8px #00ff94, 0 0 16px rgba(0, 255, 148, 0.9);
+  box-shadow: 0 0 8px #00ff94;
 }
 
 @keyframes ledDotBlink {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.55; transform: scale(0.86); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
 }
 
 /* ==========================================================================
@@ -216,14 +187,13 @@ body.preloading {
 .hero-bg-video {
   opacity: 0.9;
   transform: scale(1.015);
-  filter: saturate(1.25) contrast(1.08) brightness(1.04);
   transition: opacity 0.6s ease;
-  will-change: opacity;
+  will-change: transform;
 }
 
 .hero-video-scrim {
   background:
-    radial-gradient(ellipse 74% 54% at 50% 34%, rgba(255, 107, 0, 0.22) 0%, rgba(0, 229, 255, 0.08) 48%, rgba(6, 9, 20, 0.56) 100%),
+    radial-gradient(ellipse 74% 54% at 50% 34%, rgba(255, 107, 0, 0.2) 0%, rgba(0, 229, 255, 0.08) 48%, rgba(6, 9, 20, 0.56) 100%),
     linear-gradient(180deg, rgba(6, 9, 20, 0.44) 0%, rgba(6, 9, 20, 0.06) 34%, rgba(6, 9, 20, 0.56) 74%, #060914 100%);
 }
 
@@ -232,38 +202,29 @@ body.preloading {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter:
-    drop-shadow(0 0 26px rgba(255, 120, 0, 0.58))
-    drop-shadow(0 10px 28px rgba(0, 0, 0, 0.82));
 }
 
 .hero-led-rule {
-  box-shadow: 0 0 14px rgba(255, 107, 0, 0.9), 0 0 28px rgba(0, 229, 255, 0.65);
+  box-shadow: 0 0 12px rgba(255, 107, 0, 0.85);
 }
 
 /* ==========================================================================
    FLOATING GLASS NAVIGATION BAR WITH LED RIM & NEON ACTIVE PILL
    ========================================================================== */
 .nav-shell {
-  background: linear-gradient(180deg, rgba(14, 22, 41, 0.86) 0%, rgba(8, 13, 28, 0.9) 100%) !important;
-  border-color: rgba(0, 229, 255, 0.26) !important;
-  box-shadow:
-    0 14px 44px rgba(0, 0, 0, 0.58),
-    0 0 26px rgba(0, 229, 255, 0.12),
-    inset 0 1px 0 rgba(255, 158, 0, 0.34) !important;
+  background: rgba(10, 16, 32, 0.9) !important;
+  border-color: rgba(0, 229, 255, 0.28) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 158, 0, 0.34) !important;
 }
 
 #site-header.is-scrolled .nav-shell {
-  background: rgba(8, 13, 28, 0.94) !important;
+  background: rgba(8, 13, 28, 0.95) !important;
   border-color: rgba(255, 107, 0, 0.44) !important;
-  box-shadow:
-    0 18px 54px rgba(0, 0, 0, 0.72),
-    0 0 30px rgba(255, 107, 0, 0.18),
-    0 0 24px rgba(0, 229, 255, 0.12) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62) !important;
 }
 
 #nav-scroll-progress {
-  box-shadow: 0 0 12px rgba(255, 107, 0, 0.95), 0 0 22px rgba(0, 229, 255, 0.85);
+  box-shadow: 0 0 8px rgba(255, 107, 0, 0.85);
 }
 
 .nav-active-pill {
@@ -275,15 +236,13 @@ body.preloading {
   border-radius: 0.55rem;
   background: linear-gradient(135deg, rgba(255, 107, 0, 0.28) 0%, rgba(255, 184, 0, 0.18) 100%);
   border: 1px solid rgba(255, 136, 0, 0.8);
-  box-shadow: 0 0 18px rgba(255, 107, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 12px rgba(255, 107, 0, 0.42);
   opacity: 0;
   transition:
     transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
     width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.22s ease,
-    background 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    border-color 0.25s ease;
 }
 
 .nav-active-pill.is-visible {
@@ -293,7 +252,7 @@ body.preloading {
 .nav-active-pill.is-cyan {
   background: linear-gradient(135deg, rgba(0, 229, 255, 0.26) 0%, rgba(0, 255, 148, 0.14) 100%);
   border-color: rgba(0, 229, 255, 0.85);
-  box-shadow: 0 0 18px rgba(0, 229, 255, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.48);
 }
 
 .nav-link.is-active {
@@ -330,19 +289,13 @@ body.preloading {
 #paint-scene-frame,
 #process-scene-frame,
 #eco-story-frame {
-  border-color: rgba(255, 107, 0, 0.36) !important;
-  box-shadow:
-    0 0 0 1px rgba(255, 158, 0, 0.18),
-    0 0 38px rgba(255, 107, 0, 0.18),
-    0 24px 64px rgba(0, 0, 0, 0.65);
+  border-color: rgba(255, 107, 0, 0.42) !important;
+  box-shadow: 0 0 22px rgba(255, 107, 0, 0.18), 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
 #water-scene-frame {
-  border-color: rgba(0, 229, 255, 0.44) !important;
-  box-shadow:
-    0 0 0 1px rgba(0, 229, 255, 0.22),
-    0 0 42px rgba(0, 229, 255, 0.22),
-    0 24px 64px rgba(0, 0, 0, 0.65);
+  border-color: rgba(0, 229, 255, 0.48) !important;
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.2), 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
 #scene-frame {
@@ -1585,19 +1538,16 @@ body.preloading {
 .eletrica-panel-shell {
   position: relative;
   border-color: var(--el-led-primary);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 0 42px var(--el-led-glow-soft),
-    0 24px 70px rgba(0, 0, 0, 0.72);
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 0 24px var(--el-led-glow-soft), 0 16px 40px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .eletrica-led-tube-top {
   height: 3px;
   width: 100%;
   background: linear-gradient(90deg, var(--el-led-secondary) 0%, var(--el-led-primary) 50%, var(--el-led-secondary) 100%);
-  box-shadow: 0 0 16px var(--el-led-glow), 0 0 32px var(--el-led-glow);
-  transition: background 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 0 12px var(--el-led-glow);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .eletrica-breaker-btn {

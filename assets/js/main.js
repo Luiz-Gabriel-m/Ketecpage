@@ -338,6 +338,7 @@
   function initHeroSolarCanvas() {
     const canvas = document.getElementById('hero-solar-canvas');
     const hero = document.getElementById('hero');
+    const sticky = document.getElementById('hero-sticky');
     if (!canvas || !hero || prefersReducedMotion) return;
 
     const ctx = canvas.getContext('2d');
@@ -347,20 +348,28 @@
     let height = 0;
     let visible = true;
     let rafId = null;
+    let cachedGlow = null;
 
     const particles = [];
-    const COUNT = window.innerWidth < 640 ? 22 : 40;
+    const COUNT = window.innerWidth < 640 ? 14 : 24;
     const arcs = [];
-    let nextArcAt = 40;
+    let nextArcAt = 45;
     let frameTick = 0;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = hero.clientWidth;
-      height = hero.clientHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const box = sticky || hero;
+      width = box.clientWidth;
+      height = box.clientHeight;
+      canvas.width = Math.max(1, Math.floor(width));
+      canvas.height = Math.max(1, Math.floor(height));
+
+      const sunX = width * 0.5;
+      const sunY = Math.min(200, height * 0.22);
+      cachedGlow = ctx.createRadialGradient(sunX, sunY, 12, sunX, sunY, Math.max(width * 0.45, 280));
+      cachedGlow.addColorStop(0, 'rgba(255, 115, 0, 0.24)');
+      cachedGlow.addColorStop(0.42, 'rgba(255, 200, 0, 0.08)');
+      cachedGlow.addColorStop(0.75, 'rgba(0, 229, 255, 0.04)');
+      cachedGlow.addColorStop(1, 'rgba(6, 9, 20, 0)');
     };
 
     const spawn = (initial = false) => {
@@ -374,9 +383,9 @@
         x: width * 0.5 + (Math.random() - 0.5) * Math.min(460, width * 0.72),
         y: initial ? Math.random() * height : height * 0.14 + Math.random() * 80,
         vx: (Math.random() - 0.5) * 0.42,
-        vy: 0.45 + Math.random() * 0.95,
-        r: 1.1 + Math.random() * 2.1,
-        alpha: 0.32 + Math.random() * 0.52,
+        vy: 0.45 + Math.random() * 0.9,
+        r: 1.2 + Math.random() * 2,
+        alpha: 0.34 + Math.random() * 0.5,
         phase: Math.random() * Math.PI * 2,
         color,
       };
@@ -389,19 +398,19 @@
       const x2 = x1 + side * (70 + Math.random() * 140);
       const y2 = y1 + (Math.random() - 0.3) * 110;
       const pts = [{ x: x1, y: y1 }];
-      const segs = 7;
+      const segs = 6;
       for (let i = 1; i < segs; i++) {
         const f = i / segs;
         pts.push({
-          x: x1 + (x2 - x1) * f + (Math.random() - 0.5) * 26,
-          y: y1 + (y2 - y1) * f + (Math.random() - 0.5) * 24,
+          x: x1 + (x2 - x1) * f + (Math.random() - 0.5) * 24,
+          y: y1 + (y2 - y1) * f + (Math.random() - 0.5) * 22,
         });
       }
       pts.push({ x: x2, y: y2 });
       arcs.push({
         pts,
         life: 1,
-        decay: 0.055 + Math.random() * 0.035,
+        decay: 0.06 + Math.random() * 0.035,
         cyan: Math.random() > 0.35,
       });
     };
@@ -416,49 +425,15 @@
       frameTick += 1;
       ctx.clearRect(0, 0, width, height);
 
-      const sunX = width * 0.5;
-      const sunY = Math.min(200, height * 0.22);
+      if (cachedGlow) {
+        ctx.fillStyle = cachedGlow;
+        ctx.fillRect(0, 0, width, height);
+      }
 
-      // Dual-tone vibrant solar + electric cyan ambient bloom
-      const glow = ctx.createRadialGradient(sunX, sunY, 12, sunX, sunY, Math.max(width * 0.48, 320));
-      glow.addColorStop(0, 'rgba(255, 115, 0, 0.28)');
-      glow.addColorStop(0.42, 'rgba(255, 200, 0, 0.11)');
-      glow.addColorStop(0.72, 'rgba(0, 229, 255, 0.06)');
-      glow.addColorStop(1, 'rgba(6, 9, 20, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, width, height);
-
-      const rayAngles = [-0.46, -0.22, 0.0, 0.22, 0.46];
-      rayAngles.forEach((base, idx) => {
-        const angle = Math.PI / 2 + base + Math.sin(t + idx) * 0.024;
-        const spread = 0.068;
-        const len = height * 0.88;
-        const isElectricWing = idx === 0 || idx === 4;
-
-        const grad = ctx.createLinearGradient(sunX, sunY, sunX, height);
-        if (isElectricWing) {
-          grad.addColorStop(0, 'rgba(0, 229, 255, 0.06)');
-          grad.addColorStop(0.55, 'rgba(0, 229, 255, 0.018)');
-          grad.addColorStop(1, 'rgba(0, 229, 255, 0)');
-        } else {
-          grad.addColorStop(0, 'rgba(255, 115, 0, 0.07)');
-          grad.addColorStop(0.58, 'rgba(255, 214, 10, 0.02)');
-          grad.addColorStop(1, 'rgba(255, 107, 0, 0)');
-        }
-
-        ctx.beginPath();
-        ctx.moveTo(sunX, sunY);
-        ctx.lineTo(sunX + Math.cos(angle - spread) * len, sunY + Math.sin(angle - spread) * len);
-        ctx.lineTo(sunX + Math.cos(angle + spread) * len, sunY + Math.sin(angle + spread) * len);
-        ctx.closePath();
-        ctx.fillStyle = grad;
-        ctx.fill();
-      });
-
-      // Live electric lightning filaments
+      // Live electric lightning filaments (zero shadowBlur — ultra-fast layered strokes)
       if (frameTick >= nextArcAt) {
         spawnHeroArc();
-        nextArcAt = frameTick + 36 + Math.floor(Math.random() * 58);
+        nextArcAt = frameTick + 44 + Math.floor(Math.random() * 64);
       }
 
       for (let i = arcs.length - 1; i >= 0; i--) {
@@ -468,30 +443,32 @@
           arcs.splice(i, 1);
           continue;
         }
-        ctx.save();
         ctx.beginPath();
         ctx.moveTo(arc.pts[0].x, arc.pts[0].y);
         for (let j = 1; j < arc.pts.length; j++) {
           ctx.lineTo(arc.pts[j].x, arc.pts[j].y);
         }
-        ctx.shadowBlur = 14;
-        ctx.shadowColor = arc.cyan ? '#00E5FF' : '#FFD60A';
         ctx.strokeStyle = arc.cyan
-          ? `rgba(0, 229, 255, ${(arc.life * 0.85).toFixed(3)})`
-          : `rgba(255, 214, 10, ${(arc.life * 0.85).toFixed(3)})`;
-        ctx.lineWidth = 2;
+          ? `rgba(0, 229, 255, ${(arc.life * 0.28).toFixed(3)})`
+          : `rgba(255, 214, 10, ${(arc.life * 0.28).toFixed(3)})`;
+        ctx.lineWidth = 6;
         ctx.stroke();
 
-        ctx.strokeStyle = `rgba(255, 255, 255, ${(arc.life * 0.75).toFixed(3)})`;
+        ctx.strokeStyle = arc.cyan
+          ? `rgba(0, 229, 255, ${(arc.life * 0.9).toFixed(3)})`
+          : `rgba(255, 214, 10, ${(arc.life * 0.9).toFixed(3)})`;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(arc.life * 0.8).toFixed(3)})`;
         ctx.lineWidth = 0.8;
         ctx.stroke();
-        ctx.restore();
       }
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.y += p.vy;
-        p.x += p.vx + Math.sin(t * 1.4 + p.phase) * 0.18;
+        p.x += p.vx + Math.sin(t * 1.4 + p.phase) * 0.16;
         if (p.y > height + 8) {
           particles[i] = spawn(false);
           continue;
@@ -3101,26 +3078,28 @@
     const sparks = [];
     const bolts = [];
     let surgeTimer = null;
+    let wakeCanvas = () => {};
 
-    const emitSparks = (normX, normY, color, count = 14) => {
+    const emitSparks = (normX, normY, color, count = 12) => {
       if (!canvas) return;
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
-        const spd = 1.4 + Math.random() * 4.2;
+        const spd = 1.4 + Math.random() * 4;
         sparks.push({
           x: normX,
           y: normY,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd,
           life: 1,
-          decay: 0.032 + Math.random() * 0.03,
+          decay: 0.036 + Math.random() * 0.03,
           color,
           size: 1.5 + Math.random() * 2,
         });
       }
+      wakeCanvas();
     };
 
-    const emitBolt = (x1n, y1n, x2n, y2n, color, durationDecay = 0.045) => {
+    const emitBolt = (x1n, y1n, x2n, y2n, color, durationDecay = 0.05) => {
       bolts.push({
         x1n,
         y1n,
@@ -3129,8 +3108,8 @@
         color,
         life: 1,
         decay: durationDecay,
-        seed: Math.random() * 100,
       });
+      wakeCanvas();
     };
 
     const syncPanelState = (customMessage, customTone) => {
@@ -3266,55 +3245,50 @@
     let height = 0;
     let visible = false;
     let rafId = null;
-    let tickCount = 0;
+    let ambientTimer = null;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = svgWrap.clientWidth;
       height = svgWrap.clientHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = Math.max(1, Math.floor(width));
+      canvas.height = Math.max(1, Math.floor(height));
     };
 
     const drawJaggedBolt = (x1, y1, x2, y2, color, alpha) => {
-      const steps = 8;
-      ctx.save();
+      const steps = 7;
       ctx.beginPath();
       ctx.moveTo(x1, y1);
       for (let i = 1; i < steps; i++) {
         const t = i / steps;
-        const jx = (Math.random() - 0.5) * 18;
-        const jy = (Math.random() - 0.5) * 18;
+        const jx = (Math.random() - 0.5) * 16;
+        const jy = (Math.random() - 0.5) * 16;
         ctx.lineTo(x1 + (x2 - x1) * t + jx, y1 + (y2 - y1) * t + jy);
       }
       ctx.lineTo(x2, y2);
-      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-      ctx.shadowBlur = 16;
-      ctx.shadowColor = color;
+      const a = Math.max(0, Math.min(1, alpha));
+      ctx.globalAlpha = a * 0.3;
       ctx.strokeStyle = color;
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 7;
       ctx.stroke();
 
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 1;
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.2;
       ctx.stroke();
-      ctx.restore();
+
+      ctx.globalAlpha = a * 0.85;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
     };
 
     const render = () => {
-      if (!visible) return;
-      tickCount += 1;
-      ctx.clearRect(0, 0, width, height);
-
-      // Ambient periodic micro-arc along active main QDC busbar
-      if (tickCount % 55 === 0) {
-        const activeKeys = Object.keys(circuitMap).filter((k) => circuitMap[k].on);
-        if (activeKeys.length > 0) {
-          const pick = circuitMap[activeKeys[Math.floor(Math.random() * activeKeys.length)]];
-          emitBolt(248 / 680, 205 / 410, pick.nx, pick.ny, pick.color, 0.08);
-        }
+      if (!visible) {
+        rafId = null;
+        return;
       }
+      ctx.clearRect(0, 0, width, height);
 
       for (let i = bolts.length - 1; i >= 0; i--) {
         const b = bolts[i];
@@ -3336,18 +3310,25 @@
         s.x += s.vx / Math.max(1, width);
         s.y += s.vy / Math.max(1, height);
         s.vy += 0.08;
-        ctx.save();
         ctx.globalAlpha = s.life;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = s.color;
         ctx.fillStyle = s.color;
         ctx.beginPath();
         ctx.arc(s.x * width, s.y * height, s.size, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
       }
+      ctx.globalAlpha = 1;
 
-      rafId = window.requestAnimationFrame(render);
+      if (bolts.length > 0 || sparks.length > 0) {
+        rafId = window.requestAnimationFrame(render);
+      } else {
+        rafId = null;
+      }
+    };
+
+    wakeCanvas = () => {
+      if (visible && !rafId) {
+        rafId = window.requestAnimationFrame(render);
+      }
     };
 
     const observer = new IntersectionObserver(
@@ -3356,10 +3337,26 @@
           visible = entry.isIntersecting;
           if (visible) {
             resize();
-            if (!rafId) render();
-          } else if (rafId) {
-            window.cancelAnimationFrame(rafId);
-            rafId = null;
+            if (!ambientTimer) {
+              ambientTimer = window.setInterval(() => {
+                if (!visible) return;
+                const activeKeys = Object.keys(circuitMap).filter((k) => circuitMap[k].on);
+                if (activeKeys.length > 0) {
+                  const pick = circuitMap[activeKeys[Math.floor(Math.random() * activeKeys.length)]];
+                  emitBolt(248 / 680, 205 / 410, pick.nx, pick.ny, pick.color, 0.09);
+                }
+              }, 1400);
+            }
+            wakeCanvas();
+          } else {
+            if (rafId) {
+              window.cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            if (ambientTimer) {
+              window.clearInterval(ambientTimer);
+              ambientTimer = null;
+            }
           }
         });
       },

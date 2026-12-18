@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ketec Instalações e Manutenção | Energia Solar, Caixa d'Água e Elétrica</title>
   <meta name="description" content="Ketec Instalações e Manutenção — atendemos toda São Paulo e Minas Gerais. Energia Solar (On-Grid, Off-Grid e Híbrido), Limpeza de Caixa d'Água, Manutenção, Elétrica e Pintura (Airless, projetados, texturas, chão queimado e marmorizado)." />
-  <meta name="theme-color" content="#09090B" />
+  <meta name="theme-color" content="#060914" />
   <meta name="robots" content="index, follow" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
@@ -28,10 +28,10 @@
 
   <!-- Tailwind CSS via CDN (external config — zero inline scripts for strict CSP) -->
   <script src="https://cdn.tailwindcss.com" referrerpolicy="no-referrer"></script>
-  <script src="./assets/js/tailwind-config.js?v=1"></script>
+  <script src="./assets/js/tailwind-config.js?v=2"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=16" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=17" />
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-solar/25 selection:text-white preloading">
 
@@ -40,26 +40,26 @@
   <!-- ===================================================================== -->
   <div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-obsidian px-6" role="status" aria-live="polite" aria-label="Carregando Ketec">
     <div class="flex flex-col items-center">
-      <div class="ketec-logo-wrap w-28 h-36 sm:w-32 sm:h-40 flex items-center justify-center">
+      <div class="preloader-led-ring ketec-logo-wrap w-28 h-36 sm:w-32 sm:h-40 flex items-center justify-center">
         <img
           src="./assets/ketec-logo.png"
           alt="Ketec Instalações e Manutenção"
-          class="ketec-logo-img w-full h-full object-contain"
+          class="ketec-logo-img relative z-10 w-full h-full object-contain drop-shadow-[0_0_24px_rgba(255,107,0,0.55)]"
           data-ketec-logo
         />
-        <svg class="ketec-logo-fallback hidden w-24 h-24" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ketec">
-          <circle cx="94" cy="40" r="16" fill="#F97316" />
-          <path d="M24 22H46V64L80 26H104L64 69L108 118H82L46 76V118H24V22Z" fill="#1E3A5F" stroke="#F8FAFC" stroke-width="3" />
+        <svg class="ketec-logo-fallback hidden relative z-10 w-24 h-24" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ketec">
+          <circle cx="94" cy="40" r="16" fill="#FF6B00" />
+          <path d="M24 22H46V64L80 26H104L64 69L108 118H82L46 76V118H24V22Z" fill="#1E4A7A" stroke="#00E5FF" stroke-width="3" />
         </svg>
       </div>
 
-      <div class="mt-8 w-44 sm:w-52">
-        <div class="h-[2px] w-full bg-white/10 overflow-hidden rounded-full">
+      <div class="mt-8 w-48 sm:w-56">
+        <div class="h-[3px] w-full bg-white/10 overflow-hidden rounded-full">
           <div id="preloader-bar" class="h-full w-0 bg-solar"></div>
         </div>
-        <div class="mt-3 flex items-center justify-between text-[11px] font-medium tracking-[0.18em] uppercase text-zinc-500">
-          <span>Ketec</span>
-          <span id="preloader-percent" class="tabular-nums text-zinc-300">0%</span>
+        <div class="mt-3 flex items-center justify-between text-[11px] font-semibold tracking-[0.18em] uppercase text-cyanvolt/80">
+          <span class="inline-flex items-center gap-2"><span class="led-dot led-dot-solar w-1.5 h-1.5"></span>Energizando</span>
+          <span id="preloader-percent" class="tabular-nums text-volt">0%</span>
         </div>
       </div>
     </div>
@@ -94,18 +94,19 @@
         <!-- Desktop Nav with Sliding Active Pill -->
         <nav
           id="desktop-nav"
-          class="hidden lg:flex relative items-center gap-0.5 p-1 rounded-xl bg-white/[0.03] border border-white/[0.06]"
+          class="hidden lg:flex relative items-center gap-0.5 p-1 rounded-xl bg-white/[0.04] border border-cyanvolt/20"
           aria-label="Navegação principal"
         >
           <span id="nav-active-pill" class="nav-active-pill pointer-events-none" aria-hidden="true"></span>
-          <a href="#transformacao" data-nav-section="transformacao" class="nav-link relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-colors whitespace-nowrap">Transformação</a>
-          <a href="#servicos" data-nav-section="servicos" class="nav-link relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-colors whitespace-nowrap">Serviços</a>
-          <a href="#caixa-dagua" data-nav-section="caixa-dagua" class="nav-link relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-colors whitespace-nowrap">Caixa d'Água</a>
-          <a href="#sistemas-solares" data-nav-section="sistemas-solares" class="nav-link relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-colors whitespace-nowrap">Solar</a>
-          <a href="#pintura" data-nav-section="pintura" class="nav-link relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-colors whitespace-nowrap">Pintura</a>
-          <a href="#processo" data-nav-section="processo" class="nav-link relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-colors whitespace-nowrap">4 Passos</a>
-          <a href="#economia" data-nav-section="economia" class="nav-link relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-colors whitespace-nowrap">Economia</a>
-          <a href="#contato" data-nav-section="contato" class="nav-link relative z-10 px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-colors whitespace-nowrap">Contato</a>
+          <a href="#transformacao" data-nav-section="transformacao" class="nav-link relative z-10 px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap">Transformação</a>
+          <a href="#servicos" data-nav-section="servicos" class="nav-link relative z-10 px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap">Serviços</a>
+          <a href="#caixa-dagua" data-nav-section="caixa-dagua" class="nav-link relative z-10 px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap">Caixa d'Água</a>
+          <a href="#sistemas-solares" data-nav-section="sistemas-solares" class="nav-link relative z-10 px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap">Solar</a>
+          <a href="#eletrica" data-nav-section="eletrica" class="nav-link relative z-10 px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-medium text-cyanvolt hover:text-white transition-colors whitespace-nowrap">Elétrica &amp; LED</a>
+          <a href="#pintura" data-nav-section="pintura" class="nav-link relative z-10 px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap">Pintura</a>
+          <a href="#processo" data-nav-section="processo" class="nav-link relative z-10 px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap">4 Passos</a>
+          <a href="#economia" data-nav-section="economia" class="nav-link relative z-10 px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap">Economia</a>
+          <a href="#contato" data-nav-section="contato" class="nav-link relative z-10 px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap">Contato</a>
         </nav>
 
         <!-- Action + Mobile Menu Button -->
@@ -114,16 +115,16 @@
             href="https://wa.me/5511933251331?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ketec%20e%20gostaria%20de%20um%20or%C3%A7amento."
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-solar hover:bg-[#ea6a12] text-obsidian text-xs font-display font-bold transition-colors duration-200 shadow-[0_6px_20px_rgba(249,115,22,0.28)]"
+            class="btn-led-solar hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-display font-extrabold"
           >
-            <span class="w-1.5 h-1.5 rounded-full bg-obsidian/70"></span>
+            <span class="led-dot led-dot-lime w-2 h-2"></span>
             <span>Orçamento</span>
           </a>
 
           <button
             id="mobile-menu-btn"
             type="button"
-            class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.1] text-zinc-200 hover:text-white hover:border-solar/50 transition-colors"
+            class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/[0.06] border border-cyanvolt/30 text-cyanvolt hover:text-white hover:border-solar transition-colors shadow-[0_0_12px_rgba(0,229,255,0.2)]"
             aria-label="Abrir menu"
             aria-expanded="false"
             aria-controls="mobile-menu"
@@ -138,29 +139,30 @@
         </div>
       </div>
 
-      <!-- Hairline Page Scroll Progress Bar -->
-      <div class="h-[2px] w-full bg-white/[0.04] overflow-hidden" aria-hidden="true">
-        <div id="nav-scroll-progress" class="h-full w-0 bg-gradient-to-r from-solar via-amber-300 to-cyanvolt"></div>
+      <!-- Hairline Glowing LED Page Scroll Progress Bar -->
+      <div class="h-[3px] w-full bg-white/[0.06] overflow-hidden" aria-hidden="true">
+        <div id="nav-scroll-progress" class="h-full w-0 bg-gradient-to-r from-[#FF6B00] via-[#FFD60A] to-[#00E5FF]"></div>
       </div>
     </div>
 
     <!-- Floating Mobile Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden pointer-events-auto max-w-6xl mx-auto mt-2 rounded-2xl bg-[#0D1017]/95 backdrop-blur-2xl border border-white/[0.1] shadow-[0_24px_60px_rgba(0,0,0,0.75)] p-3.5">
+    <div id="mobile-menu" class="hidden lg:hidden pointer-events-auto max-w-6xl mx-auto mt-2 rounded-2xl bg-[#0B1224]/96 backdrop-blur-2xl border border-cyanvolt/35 shadow-[0_24px_60px_rgba(0,0,0,0.82),0_0_26px_rgba(0,229,255,0.16)] p-3.5">
       <div class="grid grid-cols-2 gap-2">
-        <a href="#transformacao" data-nav-section="transformacao" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06] px-3 py-2.5 text-xs font-medium text-zinc-200"><span class="text-[10px] font-bold text-solar">01</span><span>Transformação</span></a>
-        <a href="#servicos" data-nav-section="servicos" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06] px-3 py-2.5 text-xs font-medium text-zinc-200"><span class="text-[10px] font-bold text-solar">02</span><span>Serviços</span></a>
-        <a href="#caixa-dagua" data-nav-section="caixa-dagua" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06] px-3 py-2.5 text-xs font-medium text-zinc-200"><span class="text-[10px] font-bold text-cyanvolt">03</span><span>Caixa d'Água</span></a>
-        <a href="#sistemas-solares" data-nav-section="sistemas-solares" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06] px-3 py-2.5 text-xs font-medium text-zinc-200"><span class="text-[10px] font-bold text-solar">04</span><span>Energia Solar</span></a>
-        <a href="#pintura" data-nav-section="pintura" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06] px-3 py-2.5 text-xs font-medium text-zinc-200"><span class="text-[10px] font-bold text-solar">05</span><span>Pintura</span></a>
-        <a href="#processo" data-nav-section="processo" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06] px-3 py-2.5 text-xs font-medium text-zinc-200"><span class="text-[10px] font-bold text-solar">06</span><span>4 Passos</span></a>
-        <a href="#economia" data-nav-section="economia" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06] px-3 py-2.5 text-xs font-medium text-zinc-200"><span class="text-[10px] font-bold text-solar">07</span><span>Economia</span></a>
-        <a href="#contato" data-nav-section="contato" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06] px-3 py-2.5 text-xs font-medium text-zinc-200"><span class="text-[10px] font-bold text-solar">08</span><span>Contato</span></a>
+        <a href="#transformacao" data-nav-section="transformacao" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] px-3 py-2.5 text-xs font-medium text-slate-100"><span class="text-[10px] font-bold text-solar">01</span><span>Transformação</span></a>
+        <a href="#servicos" data-nav-section="servicos" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] px-3 py-2.5 text-xs font-medium text-slate-100"><span class="text-[10px] font-bold text-solar">02</span><span>Serviços</span></a>
+        <a href="#caixa-dagua" data-nav-section="caixa-dagua" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] px-3 py-2.5 text-xs font-medium text-slate-100"><span class="text-[10px] font-bold text-cyanvolt">03</span><span>Caixa d'Água</span></a>
+        <a href="#sistemas-solares" data-nav-section="sistemas-solares" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] px-3 py-2.5 text-xs font-medium text-slate-100"><span class="text-[10px] font-bold text-solar">04</span><span>Energia Solar</span></a>
+        <a href="#eletrica" data-nav-section="eletrica" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-cyanvolt/[0.10] hover:bg-cyanvolt/[0.18] border border-cyanvolt/35 px-3 py-2.5 text-xs font-semibold text-white"><span class="text-[10px] font-bold text-cyanvolt">05</span><span>Elétrica &amp; LED</span></a>
+        <a href="#pintura" data-nav-section="pintura" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] px-3 py-2.5 text-xs font-medium text-slate-100"><span class="text-[10px] font-bold text-solar">06</span><span>Pintura</span></a>
+        <a href="#processo" data-nav-section="processo" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] px-3 py-2.5 text-xs font-medium text-slate-100"><span class="text-[10px] font-bold text-solar">07</span><span>4 Passos</span></a>
+        <a href="#economia" data-nav-section="economia" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] px-3 py-2.5 text-xs font-medium text-slate-100"><span class="text-[10px] font-bold text-solar">08</span><span>Economia</span></a>
+        <a href="#contato" data-nav-section="contato" class="mobile-nav-link col-span-2 flex items-center justify-center gap-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] px-3 py-2.5 text-xs font-medium text-slate-100"><span class="text-[10px] font-bold text-volt">09</span><span>Contato &amp; Localização</span></a>
       </div>
       <a
         href="https://wa.me/5511933251331?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ketec%20e%20gostaria%20de%20um%20or%C3%A7amento."
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-3 block text-center py-3 rounded-xl bg-solar text-obsidian font-display font-bold text-xs tracking-wide uppercase"
+        class="btn-led-solar mt-3 block text-center py-3 rounded-xl font-display font-extrabold text-xs tracking-wide uppercase"
       >
         Solicitar orçamento no WhatsApp
       </a>
@@ -193,61 +195,66 @@
           <div class="hero-video-scrim absolute inset-0"></div>
         </div>
 
-        <!-- Subtle Solar Rays Canvas -->
-        <canvas id="hero-solar-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-60" aria-hidden="true"></canvas>
+        <!-- Radiant Solar Rays & Live Electric Arcs Canvas -->
+        <canvas id="hero-solar-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-90" aria-hidden="true"></canvas>
 
-        <!-- Scroll-Reactive Solar Transition Rays leading to the House Scene -->
-        <div id="hero-solar-bridge" class="absolute inset-x-0 bottom-0 h-[52%] pointer-events-none overflow-hidden" aria-hidden="true">
-          <svg class="w-full h-full" viewBox="0 0 1440 480" preserveAspectRatio="none" fill="none">
+        <!-- Scroll-Reactive Soft Volumetric Solar & Electric LED Glow Bridge -->
+        <div id="hero-solar-bridge" class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+          <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
             <defs>
-              <linearGradient id="hero-ray-center" x1="720" y1="0" x2="720" y2="480" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#F97316" stop-opacity="0.24" />
-                <stop offset="60%" stop-color="#F97316" stop-opacity="0.07" />
-                <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
-              </linearGradient>
-              <linearGradient id="hero-ray-wing" x1="720" y1="0" x2="720" y2="480" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FB923C" stop-opacity="0.11" />
-                <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
-              </linearGradient>
+              <radialGradient id="hero-glow-center" cx="50%" cy="66%" r="46%">
+                <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.22" />
+                <stop offset="48%" stop-color="#FFD60A" stop-opacity="0.06" />
+                <stop offset="100%" stop-color="#FF6B00" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="hero-glow-left" cx="22%" cy="74%" r="36%">
+                <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="hero-glow-right" cx="78%" cy="74%" r="36%">
+                <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+              </radialGradient>
             </defs>
-            <polygon points="720,0 540,480 900,480" fill="url(#hero-ray-center)" />
-            <polygon points="720,0 280,480 540,480" fill="url(#hero-ray-wing)" />
-            <polygon points="720,0 900,480 1160,480" fill="url(#hero-ray-wing)" />
+            <rect width="1440" height="900" fill="url(#hero-glow-center)" />
+            <rect width="1440" height="900" fill="url(#hero-glow-left)" />
+            <rect width="1440" height="900" fill="url(#hero-glow-right)" />
           </svg>
         </div>
 
         <!-- Content (Anchored Lower over Video -> Smaller Editorial Copy Reveals on Scroll) -->
         <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center flex flex-col items-center mb-2 sm:mb-4">
-          <!-- Main Bold Editorial Headline with Warm Solar Orange Tone -->
+          <!-- Main Bold Editorial Headline with Vibrant LED Solar Glow -->
           <h1
             id="hero-main-title"
-            class="hero-stagger hero-solar-headline font-display font-bold text-3xl sm:text-5xl lg:text-[3.75rem] tracking-[-0.035em] leading-[1.06] max-w-4xl"
+            class="hero-stagger hero-solar-headline font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.75rem] tracking-[-0.035em] leading-[1.06] max-w-4xl"
           >
             Energia solar, elétrica e acabamento em uma única entrega.
           </h1>
 
-          <!-- Expanding Solar Accent Hairline (Reveals on Scroll) -->
+          <!-- Expanding Glowing LED Accent Bar (Reveals on Scroll) -->
           <div
             id="hero-reveal-rule"
-            class="mt-5 h-[2px] w-24 rounded-full bg-gradient-to-r from-transparent via-solar to-transparent"
+            class="hero-led-rule mt-5 h-[3px] w-32 rounded-full bg-gradient-to-r from-[#FF6B00] via-[#FFD60A] to-[#00E5FF]"
             aria-hidden="true"
           ></div>
 
           <!-- Objective Subtitle (Reveals Smoothly on Scroll) -->
           <p
             id="hero-reveal-sub"
-            class="mt-4 text-sm sm:text-base lg:text-lg text-orange-100/90 max-w-2xl leading-relaxed drop-shadow-[0_6px_22px_rgba(0,0,0,0.85)]"
+            class="mt-4 text-sm sm:text-base lg:text-lg text-slate-100 max-w-2xl leading-relaxed drop-shadow-[0_6px_22px_rgba(0,0,0,0.9)]"
           >
             A Ketec atende toda São Paulo e Minas Gerais com projetos residenciais, comerciais, prediais e usinas — do telhado à energia limpa.
           </p>
         </div>
 
-        <!-- Minimal Bottom Scroll Cue -->
+        <!-- Glowing Bottom Scroll Cue -->
         <a
           id="hero-scroll-cue"
           href="#transformacao"
-          class="hero-stagger absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 text-[11px] tracking-[0.18em] uppercase text-orange-200/80 hover:text-solar transition-colors"
+          class="hero-stagger absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 rounded-full bg-[#0E1629]/80 backdrop-blur-md border border-solar/50 shadow-[0_0_20px_rgba(255,107,0,0.35)] px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase text-volt hover:text-white hover:border-cyanvolt transition-colors"
         >
+          <span class="led-dot led-dot-solar w-1.5 h-1.5"></span>
           <span>Role para explorar</span>
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
@@ -259,7 +266,7 @@
     <!-- ===================================================================== -->
     <!-- 4. TRANSFORMAÇÃO COMPLETA KETEC (SCROLLYTELLING NA ROLAGEM)           -->
     <!-- ===================================================================== -->
-    <section id="transformacao" class="relative h-[320vh] border-t border-white/[0.08] bg-obsidian">
+    <section id="transformacao" class="led-section relative h-[320vh] bg-obsidian/90">
       <div id="scrolly-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
         <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
           <!-- Header + Scroll Progress -->
@@ -689,9 +696,14 @@
               </g>
             </g>
 
-            <!-- Stage 4: House Illumination -->
+            <!-- Stage 4: House Illumination + Architectural LED Strips -->
             <g id="layer-lights" opacity="0">
-              <rect x="220" y="314" width="94" height="62" rx="2" fill="url(#window-warm-glow)" opacity="0.92" />
+              <!-- Architectural Roofline & Facade Neon LED Tubes -->
+              <line x1="150" y1="274" x2="672" y2="274" stroke="#00E5FF" stroke-width="3.2" stroke-linecap="round" filter="url(#glow-cyan)" />
+              <line x1="644" y1="316" x2="794" y2="316" stroke="#FF9E00" stroke-width="2.8" stroke-linecap="round" filter="url(#glow-solar)" />
+              <line x1="184" y1="464" x2="640" y2="464" stroke="#00E5FF" stroke-width="2.4" stroke-linecap="round" opacity="0.88" filter="url(#glow-cyan)" />
+
+              <rect x="220" y="314" width="94" height="62" rx="2" fill="url(#window-warm-glow)" opacity="0.96" />
               <line x1="267" y1="314" x2="267" y2="376" stroke="#1E293B" stroke-width="2.5" />
 
               <rect x="474" y="314" width="128" height="68" rx="2" fill="url(#window-warm-glow)" opacity="0.94" />
@@ -747,7 +759,7 @@
     <!-- ===================================================================== -->
     <!-- 5. SERVIÇOS — SCROLL-MORPH 3D FLIP GALLERY                            -->
     <!-- ===================================================================== -->
-    <section id="servicos" class="relative border-t border-white/[0.08] bg-obsidian">
+    <section id="servicos" class="led-section relative bg-obsidian/90">
       <div id="services-morph-track" class="relative">
         <div
           id="services-morph-sticky"
@@ -818,7 +830,7 @@
     <!-- ===================================================================== -->
     <!-- 5.1 LIMPEZA DE CAIXA D'ÁGUA (SCROLLYTELLING GSAP PASSO A PASSO)       -->
     <!-- ===================================================================== -->
-    <section id="caixa-dagua" class="relative border-t border-white/[0.08] bg-obsidian">
+    <section id="caixa-dagua" class="led-section led-section-cyan relative bg-obsidian/90">
       <!-- Sticky GSAP Scroll Animation Track -->
       <div id="water-scroll-track" class="relative">
         <div id="water-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
@@ -1099,7 +1111,7 @@
               href="https://wa.me/5511933251331?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ketec%20e%20gostaria%20de%20agendar%20uma%20limpeza%20de%20caixa%20d%27%C3%A1gua."
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-cyanvolt/15 hover:bg-cyanvolt text-cyanvolt hover:text-obsidian border border-cyanvolt/40 font-display font-semibold text-xs sm:text-sm transition-colors duration-200 shrink-0"
+              class="btn-led-cyan inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-display font-bold text-xs sm:text-sm shrink-0"
             >
               <span>Agendar limpeza de caixa d'água</span>
               <span aria-hidden="true">&rarr;</span>
@@ -1112,7 +1124,7 @@
     <!-- ===================================================================== -->
     <!-- 5.15 COMO FUNCIONA A ENERGIA SOLAR (SCROLLYTELLING GSAP 3 MODELOS)    -->
     <!-- ===================================================================== -->
-    <section id="sistemas-solares" class="relative border-t border-white/[0.08] bg-obsidian">
+    <section id="sistemas-solares" class="led-section relative bg-obsidian/90">
       <div id="solar-scroll-track" class="relative">
         <div id="solar-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
           <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
@@ -1303,9 +1315,362 @@
     </section>
 
     <!-- ===================================================================== -->
+    <!-- 5.16 ELÉTRICA, QUADROS NBR & ILUMINAÇÃO LED (PAINEL INTERATIVO)       -->
+    <!-- ===================================================================== -->
+    <section id="eletrica" data-led-mode="dual" class="led-section led-section-cyan relative py-20 sm:py-28 bg-obsidian/90 overflow-hidden">
+      <div class="eletrica-ambient-bg absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 flex flex-col gap-6 sm:gap-8">
+        <!-- Section Header + Live Telemetry Badges -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-cyanvolt/12 border border-cyanvolt/45 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-cyanvolt shadow-[0_0_20px_rgba(0,229,255,0.22)]">
+              <span class="led-dot led-dot-cyan w-2 h-2"></span>
+              <span>Elétrica de Alto Padrão &middot; NBR-5410 &amp; LED</span>
+            </div>
+            <h2 class="mt-3 font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-white">
+              Quadros elétricos, proteção DPS/DR e <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00E5FF] via-[#FFD60A] to-[#FF6B00]">iluminação LED</span> sob controle.
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
+              Acione os disjuntores do painel interativo abaixo, alterne as fitas de LED ou simule um surto elétrico para ver a proteção Ketec em ação.
+            </p>
+          </div>
+
+          <!-- Live Electrical Telemetry Pill -->
+          <div class="inline-flex flex-wrap items-center gap-3 rounded-2xl bg-surface/95 border border-cyanvolt/35 px-4 py-2.5 shadow-[0_0_24px_rgba(0,229,255,0.16)] self-start lg:self-auto shrink-0">
+            <div class="flex items-center gap-2">
+              <span id="el-master-led" class="led-dot led-dot-lime w-2.5 h-2.5"></span>
+              <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-300">Tensão</span>
+              <span class="font-display font-extrabold text-sm text-cyanvolt tabular-nums">220V</span>
+            </div>
+            <span class="text-white/20" aria-hidden="true">|</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-300">Carga</span>
+              <span id="el-live-kw" class="font-display font-extrabold text-sm text-volt tabular-nums">7.4 kW</span>
+            </div>
+            <span class="text-white/20" aria-hidden="true">|</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-300">Circuitos</span>
+              <span id="el-live-count" class="font-display font-extrabold text-sm text-neonlime tabular-nums">4/4 ON</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Interactive Electrical Panel + Live Breaker Rack -->
+        <div id="eletrica-panel-frame" class="eletrica-panel-shell rounded-2xl bg-surface/95 border overflow-hidden">
+          <!-- Glowing Top LED Strip Tube -->
+          <div class="eletrica-led-tube-top" aria-hidden="true"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left Visual Stage: Illuminated QDC Schematic + Canvas 2D High-Voltage Arcs -->
+            <div class="lg:col-span-7 relative bg-[#070C1B] border-b lg:border-b-0 lg:border-r border-cyanvolt/20 p-3 sm:p-4 flex flex-col justify-between min-h-[340px] sm:min-h-[410px]">
+              <div id="eletrica-svg-wrap" class="relative w-full aspect-[680/410] rounded-xl overflow-hidden bg-[#050814] border border-cyanvolt/25">
+                <svg
+                  id="eletrica-svg"
+                  class="w-full h-full block"
+                  viewBox="0 0 680 410"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label="Painel elétrico interativo Ketec com barramento principal, proteção DPS e DR, circuitos de iluminação LED, tomadas 220V e inversor solar"
+                >
+                  <defs>
+                    <linearGradient id="el-panel-bg" x1="0" y1="0" x2="680" y2="410" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#070D1F" />
+                      <stop offset="55%" stop-color="#0B142C" />
+                      <stop offset="100%" stop-color="#060A17" />
+                    </linearGradient>
+                    <linearGradient id="el-led-bar-grad" x1="0" y1="0" x2="1" y2="0">
+                      <stop id="el-led-stop-1" offset="0%" stop-color="#FF6B00" />
+                      <stop id="el-led-stop-2" offset="50%" stop-color="#FFD60A" />
+                      <stop id="el-led-stop-3" offset="100%" stop-color="#00E5FF" />
+                    </linearGradient>
+                    <filter id="el-neon-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="680" height="410">
+                      <feGaussianBlur stdDeviation="4" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- PCB / Blueprint Grid Background -->
+                  <rect width="680" height="410" fill="url(#el-panel-bg)" />
+                  <g stroke="rgba(0,229,255,0.06)" stroke-width="1">
+                    <line x1="0" y1="82" x2="680" y2="82" />
+                    <line x1="0" y1="164" x2="680" y2="164" />
+                    <line x1="0" y1="246" x2="680" y2="246" />
+                    <line x1="0" y1="328" x2="680" y2="328" />
+                    <line x1="136" y1="0" x2="136" y2="410" />
+                    <line x1="272" y1="0" x2="272" y2="410" />
+                    <line x1="408" y1="0" x2="408" y2="410" />
+                    <line x1="544" y1="0" x2="544" y2="410" />
+                  </g>
+
+                  <!-- Perimeter Architectural LED Strip inside Schematic (Controlled by LED Breaker!) -->
+                  <g id="el-svg-led-strip" opacity="1">
+                    <rect x="14" y="14" width="652" height="6" rx="3" fill="url(#el-led-bar-grad)" filter="url(#el-neon-glow)" />
+                    <rect x="14" y="390" width="652" height="5" rx="2.5" fill="url(#el-led-bar-grad)" opacity="0.88" filter="url(#el-neon-glow)" />
+                  </g>
+
+                  <!-- Main Power Entry & Copper/Volt Busbar -->
+                  <g id="el-main-bus">
+                    <rect x="28" y="54" width="136" height="72" rx="12" fill="#0E1730" stroke="#FFD60A" stroke-width="1.8" />
+                    <circle cx="44" cy="74" r="3.5" fill="#00FF94" filter="url(#el-neon-glow)" />
+                    <text x="103" y="78" text-anchor="middle" fill="#FFD60A" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.1">ENTRADA GERAL</text>
+                    <text x="96" y="103" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="16.5" font-weight="800">220V / 60Hz</text>
+
+                    <!-- Main Vertical Energized Distribution Busbar -->
+                    <path d="M162 90 H248 V332" stroke="#FFD60A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.35" />
+                    <path class="el-bus-flow-fast" d="M162 90 H248 V332" stroke="#FFD60A" stroke-width="2.6" stroke-dasharray="14 14" stroke-linecap="round" stroke-linejoin="round" filter="url(#el-neon-glow)" />
+
+                    <!-- Central QDC Smart Hub Node -->
+                    <rect x="206" y="148" width="84" height="114" rx="12" fill="#0C152B" stroke="#00E5FF" stroke-width="1.8" />
+                    <text x="248" y="174" text-anchor="middle" fill="#00E5FF" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" letter-spacing="1">QDC</text>
+                    <text x="248" y="191" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">NBR-5410</text>
+                    <rect x="220" y="204" width="56" height="22" rx="5" fill="#050B18" stroke="#00FF94" stroke-opacity="0.7" stroke-width="1" />
+                    <text id="el-svg-status-text" x="248" y="219" text-anchor="middle" fill="#00FF94" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800">ATIVO</text>
+                    <circle cx="232" cy="244" r="4" fill="#FF6B00" filter="url(#el-neon-glow)" />
+                    <circle cx="248" cy="244" r="4" fill="#FFD60A" filter="url(#el-neon-glow)" />
+                    <circle cx="264" cy="244" r="4" fill="#00E5FF" filter="url(#el-neon-glow)" />
+                  </g>
+
+                  <!-- CIRCUIT 1: ILUMINAÇÃO LED & PERFIS -->
+                  <g id="el-circuit-led">
+                    <path d="M290 166 H364 V88 H436" stroke="#00E5FF" stroke-width="3" opacity="0.32" fill="none" />
+                    <path class="el-bus-flow" d="M290 166 H364 V88 H436" stroke="#00E5FF" stroke-width="2.4" stroke-dasharray="12 12" stroke-linecap="round" fill="none" filter="url(#el-neon-glow)" />
+                    <rect x="436" y="54" width="218" height="66" rx="12" fill="#0E1A36" stroke="#00E5FF" stroke-width="1.6" />
+                    <circle cx="458" cy="87" r="9" fill="#00E5FF" fill-opacity="0.22" stroke="#00E5FF" stroke-width="1.6" filter="url(#el-neon-glow)" />
+                    <circle cx="458" cy="87" r="4" fill="#FFFFFF" />
+                    <text x="478" y="82" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">ILUMINAÇÃO LED</text>
+                    <text x="478" y="100" fill="#7DD3FC" font-family="Inter, sans-serif" font-size="9.5">Perfis, fitas RGB &amp; spots · 1.2 kW</text>
+                  </g>
+
+                  <!-- CIRCUIT 2: TOMADAS & FORÇA 220V -->
+                  <g id="el-circuit-power">
+                    <path d="M290 192 H436" stroke="#FFD60A" stroke-width="3" opacity="0.32" fill="none" />
+                    <path class="el-bus-flow-fast" d="M290 192 H436" stroke="#FFD60A" stroke-width="2.4" stroke-dasharray="12 12" stroke-linecap="round" fill="none" filter="url(#el-neon-glow)" />
+                    <rect x="436" y="138" width="218" height="66" rx="12" fill="#0E1A36" stroke="#FFD60A" stroke-width="1.6" />
+                    <path d="M460 158 L452 173 H460 L455 186 L468 169 H460 Z" fill="#FFD60A" filter="url(#el-neon-glow)" />
+                    <text x="478" y="166" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">TOMADAS &amp; FORÇA</text>
+                    <text x="478" y="184" fill="#FDE68A" font-family="Inter, sans-serif" font-size="9.5">Cargas 220V balanceadas · 2.8 kW</text>
+                  </g>
+
+                  <!-- CIRCUIT 3: INVERSOR SOLAR & BACKUP -->
+                  <g id="el-circuit-solar">
+                    <path d="M290 220 H364 V254 H436" stroke="#FF6B00" stroke-width="3" opacity="0.35" fill="none" />
+                    <path class="el-bus-flow" d="M290 220 H364 V254 H436" stroke="#FF6B00" stroke-width="2.4" stroke-dasharray="12 12" stroke-linecap="round" fill="none" filter="url(#el-neon-glow)" />
+                    <rect x="436" y="222" width="218" height="66" rx="12" fill="#0E1A36" stroke="#FF6B00" stroke-width="1.6" />
+                    <circle cx="458" cy="255" r="8" fill="#FF6B00" filter="url(#el-neon-glow)" />
+                    <text x="478" y="250" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">SOLAR &amp; INVERSOR</text>
+                    <text x="478" y="268" fill="#FDBA74" font-family="Inter, sans-serif" font-size="9.5">String box CC/CA &amp; backup · 3.4 kW</text>
+                  </g>
+
+                  <!-- CIRCUIT 4: PROTEÇÃO DPS + DR + ATERRAMENTO -->
+                  <g id="el-circuit-dps">
+                    <path d="M248 262 V338 H436" stroke="#00FF94" stroke-width="3" opacity="0.35" fill="none" />
+                    <path class="el-bus-flow" d="M248 262 V338 H436" stroke="#00FF94" stroke-width="2.4" stroke-dasharray="12 12" stroke-linecap="round" fill="none" filter="url(#el-neon-glow)" />
+                    <rect x="436" y="306" width="218" height="66" rx="12" fill="#0B1E28" stroke="#00FF94" stroke-width="1.6" />
+                    <path d="M458 324 L469 329 V339 C469 346 464 351 458 354 C452 351 447 346 447 339 V329 Z" fill="#00FF94" fill-opacity="0.22" stroke="#00FF94" stroke-width="1.6" filter="url(#el-neon-glow)" />
+                    <text x="478" y="334" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">DPS + DR + TERRA</text>
+                    <text x="478" y="352" fill="#86EFAC" font-family="Inter, sans-serif" font-size="9.5">Bloqueio de surtos e choques</text>
+                  </g>
+
+                  <!-- Grounding Electrode Icon (Bottom Left) -->
+                  <g id="el-ground-rod">
+                    <path d="M98 126 V324" stroke="#00FF94" stroke-width="2" stroke-dasharray="6 6" opacity="0.65" />
+                    <line x1="76" y1="324" x2="120" y2="324" stroke="#00FF94" stroke-width="2.6" stroke-linecap="round" />
+                    <line x1="83" y1="333" x2="113" y2="333" stroke="#00FF94" stroke-width="2.2" stroke-linecap="round" />
+                    <line x1="90" y1="342" x2="106" y2="342" stroke="#00FF94" stroke-width="2" stroke-linecap="round" />
+                    <text x="98" y="362" text-anchor="middle" fill="#86EFAC" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8">ATERRAMENTO</text>
+                  </g>
+
+                  <!-- DPS Surge Shield Flash Overlay (Visible when testing surge) -->
+                  <g id="el-surge-shield" opacity="0">
+                    <rect x="200" y="142" width="96" height="126" rx="14" fill="rgba(0,255,148,0.16)" stroke="#00FF94" stroke-width="3" filter="url(#el-neon-glow)" />
+                    <rect x="128" y="28" width="424" height="30" rx="15" fill="#061F18" stroke="#00FF94" stroke-width="1.6" />
+                    <text x="340" y="47" text-anchor="middle" fill="#00FF94" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" letter-spacing="0.9">SURTO ELÉTRICO BLOQUEADO PELO DPS &middot; IMÓVEL SEGURO!</text>
+                  </g>
+                </svg>
+
+                <!-- Real-Time High-Voltage Electric Arcs Canvas Overlay -->
+                <canvas id="eletrica-arc-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+              </div>
+
+              <!-- LED Mode Selector + DPS Surge Test Action Row -->
+              <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="inline-flex items-center gap-1.5 flex-wrap" role="radiogroup" aria-label="Escolher modo de iluminação LED do painel">
+                  <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 mr-1">Modo LED</span>
+                  <button type="button" class="led-mode-btn is-selected" data-led-mode-btn="dual" aria-pressed="true">Dual LED</button>
+                  <button type="button" class="led-mode-btn" data-led-mode-btn="solar" aria-pressed="false">Solar Neon</button>
+                  <button type="button" class="led-mode-btn" data-led-mode-btn="cyan" aria-pressed="false">Volt Cyan</button>
+                </div>
+
+                <button
+                  id="el-surge-test-btn"
+                  type="button"
+                  class="inline-flex items-center gap-2 rounded-xl bg-volt/15 hover:bg-volt text-volt hover:text-obsidian border border-volt/65 px-3.5 py-2 text-xs font-display font-extrabold transition-all shadow-[0_0_18px_rgba(255,214,10,0.28)] cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" />
+                  </svg>
+                  <span>Simular surto (Testar DPS)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Interactive Circuit Breaker Rack -->
+            <div class="lg:col-span-5 p-4 sm:p-6 flex flex-col justify-between gap-4 bg-[#0B1226]/90">
+              <div>
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-cyanvolt/20">
+                  <div>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-cyanvolt">Quadro de Disjuntores</p>
+                    <h3 class="mt-0.5 font-display font-bold text-base sm:text-lg text-white">Clique para ligar / desligar</h3>
+                  </div>
+                  <span class="rounded-lg bg-neonlime/15 border border-neonlime/45 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-neonlime">NBR-5410</span>
+                </div>
+
+                <!-- 4 Interactive Circuit Breaker Switches -->
+                <div class="mt-4 space-y-2.5">
+                  <button
+                    type="button"
+                    class="eletrica-breaker-btn is-on"
+                    data-breaker="led"
+                    data-kw="1.2"
+                    aria-pressed="true"
+                    style="--breaker-accent:#00E5FF; --breaker-glow:rgba(0,229,255,0.34);"
+                  >
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="breaker-led-indicator"></span>
+                      <div class="min-w-0">
+                        <p class="font-display font-bold text-xs sm:text-sm text-white truncate">01 &middot; Iluminação LED &amp; Perfis</p>
+                        <p class="text-[11px] text-slate-400 truncate">Fitas LED, sancas, fachadas e automação</p>
+                      </div>
+                    </div>
+                    <span class="breaker-switch-track" aria-hidden="true"><span class="breaker-switch-knob"></span></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="eletrica-breaker-btn is-on"
+                    data-breaker="power"
+                    data-kw="2.8"
+                    aria-pressed="true"
+                    style="--breaker-accent:#FFD60A; --breaker-glow:rgba(255,214,10,0.34);"
+                  >
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="breaker-led-indicator"></span>
+                      <div class="min-w-0">
+                        <p class="font-display font-bold text-xs sm:text-sm text-white truncate">02 &middot; Tomadas &amp; Força 220V</p>
+                        <p class="text-[11px] text-slate-400 truncate">Circuitos dedicados e balanceamento de fases</p>
+                      </div>
+                    </div>
+                    <span class="breaker-switch-track" aria-hidden="true"><span class="breaker-switch-knob"></span></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="eletrica-breaker-btn is-on"
+                    data-breaker="solar"
+                    data-kw="3.4"
+                    aria-pressed="true"
+                    style="--breaker-accent:#FF6B00; --breaker-glow:rgba(255,107,0,0.38);"
+                  >
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="breaker-led-indicator"></span>
+                      <div class="min-w-0">
+                        <p class="font-display font-bold text-xs sm:text-sm text-white truncate">03 &middot; Inversor Solar &amp; String Box</p>
+                        <p class="text-[11px] text-slate-400 truncate">Integração fotovoltaica e chave de transferência</p>
+                      </div>
+                    </div>
+                    <span class="breaker-switch-track" aria-hidden="true"><span class="breaker-switch-knob"></span></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="eletrica-breaker-btn is-on"
+                    data-breaker="dps"
+                    data-kw="0"
+                    aria-pressed="true"
+                    style="--breaker-accent:#00FF94; --breaker-glow:rgba(0,255,148,0.34);"
+                  >
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="breaker-led-indicator"></span>
+                      <div class="min-w-0">
+                        <p class="font-display font-bold text-xs sm:text-sm text-white truncate">04 &middot; Proteção DPS, DR &amp; Terra</p>
+                        <p class="text-[11px] text-slate-400 truncate">Contra descargas elétricas e choques</p>
+                      </div>
+                    </div>
+                    <span class="breaker-switch-track" aria-hidden="true"><span class="breaker-switch-knob"></span></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Status Feedback Strip -->
+              <div id="eletrica-surge-alert" class="rounded-xl bg-[#070D1D] border border-cyanvolt/30 px-3.5 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span id="el-feedback-dot" class="led-dot led-dot-lime w-2 h-2 shrink-0"></span>
+                  <p id="el-feedback-text" class="text-xs font-medium text-slate-200 truncate">
+                    Todos os circuitos energizados e protegidos por DPS/DR.
+                  </p>
+                </div>
+                <span id="el-live-amps" class="font-display font-extrabold text-xs text-cyanvolt tabular-nums shrink-0">33.6 A</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Electrical Specialties + Direct WhatsApp CTA Strip -->
+        <div class="rounded-2xl bg-surface/95 border border-cyanvolt/25 shadow-[0_0_30px_rgba(0,229,255,0.1)] p-6 sm:p-7">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-6 border-b border-white/[0.08]">
+            <div>
+              <p class="text-xs font-display font-bold uppercase tracking-[0.14em] text-cyanvolt">Quadros NBR-5410</p>
+              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                Montagem e reforma de quadros de distribuição organizados, identificados e seguros.
+              </p>
+            </div>
+            <div>
+              <p class="text-xs font-display font-bold uppercase tracking-[0.14em] text-volt">Iluminação LED</p>
+              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                Fitas LED, perfis embutidos, fachadas iluminadas, refletores e projetos de alto impacto.
+              </p>
+            </div>
+            <div>
+              <p class="text-xs font-display font-bold uppercase tracking-[0.14em] text-solar">Proteção DPS &amp; DR</p>
+              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                Proteção contra raios, surtos na rede elétrica, fugas de corrente e aterramento técnico.
+              </p>
+            </div>
+            <div>
+              <p class="text-xs font-display font-bold uppercase tracking-[0.14em] text-neonlime">Padrão &amp; Carga</p>
+              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                Troca de fiação antiga, aumento de carga, infraestrutura para carregador veicular e ar-condicionado.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-sm text-slate-200">
+              Precisa modernizar sua elétrica, instalar iluminação LED ou proteger seu imóvel contra surtos em SP ou MG?
+            </p>
+            <a
+              href="https://wa.me/5511933251331?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ketec%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20el%C3%A9trica%20e%20ilumina%C3%A7%C3%A3o%20LED."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-led-cyan inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-display font-bold text-xs sm:text-sm shrink-0"
+            >
+              <span>Solicitar orçamento elétrico</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
     <!-- 5.18 PINTURA & ACABAMENTO (PISTOLA DE TINTA NA ROLAGEM GSAP)          -->
     <!-- ===================================================================== -->
-    <section id="pintura" class="relative border-t border-white/[0.08] bg-obsidian">
+    <section id="pintura" class="led-section relative bg-obsidian/90">
       <div id="paint-scroll-track" class="relative">
         <div id="paint-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
           <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
@@ -1725,7 +2090,7 @@
               href="https://wa.me/5511933251331?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ketec%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20pintura%20e%20acabamento."
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-solar/15 hover:bg-solar text-solar hover:text-obsidian border border-solar/40 font-display font-semibold text-xs sm:text-sm transition-colors duration-200 shrink-0"
+              class="btn-led-solar inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-display font-bold text-xs sm:text-sm shrink-0"
             >
               <span>Solicitar orçamento de pintura</span>
               <span aria-hidden="true">&rarr;</span>
@@ -1738,7 +2103,7 @@
     <!-- ===================================================================== -->
     <!-- 5.2 COMO A KETEC TRABALHA (4 PASSOS ANIMADOS NA ROLAGEM)              -->
     <!-- ===================================================================== -->
-    <section id="processo" class="relative border-t border-white/[0.08] bg-obsidian">
+    <section id="processo" class="led-section relative bg-obsidian/90">
       <div id="process-scroll-track" class="relative">
         <div id="process-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
           <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
@@ -2048,7 +2413,7 @@
     <!-- ===================================================================== -->
     <!-- 5.5 ECONOMIA SOLAR — ANIMAÇÃO GSAP NA ROLAGEM (4 ETAPAS)              -->
     <!-- ===================================================================== -->
-    <section id="economia" class="relative border-t border-white/[0.08] bg-obsidian">
+    <section id="economia" class="led-section relative bg-obsidian/90">
       <div id="eco-scroll-track" class="relative">
         <div id="eco-sticky" class="sticky top-0 h-[100svh] w-full flex flex-col justify-center pt-20 sm:pt-24 pb-4 sm:pb-6 overflow-hidden">
           <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col gap-3 sm:gap-4">
@@ -2328,23 +2693,23 @@
     <!-- ===================================================================== -->
     <!-- 6. CONTATO & LOCALIZAÇÃO                                             -->
     <!-- ===================================================================== -->
-    <section id="contato" class="py-24 sm:py-32 border-t border-white/[0.08] bg-obsidian">
+    <section id="contato" class="led-section py-24 sm:py-32 bg-obsidian/90">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <!-- Left Direct CTA + Highlights -->
           <div class="lg:col-span-5 flex flex-col justify-between gap-8">
             <div>
-              <span class="inline-flex items-center gap-2 rounded-full bg-surface border border-white/[0.08] px-3 py-1 text-[11px] font-medium tracking-[0.14em] uppercase text-zinc-300">
-                <span class="w-1.5 h-1.5 rounded-full bg-solar"></span>
+              <span class="inline-flex items-center gap-2 rounded-full bg-surface border border-solar/45 shadow-[0_0_20px_rgba(255,107,0,0.22)] px-3.5 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-volt">
+                <span class="led-dot led-dot-solar w-2 h-2"></span>
                 <span>São Paulo &amp; Minas Gerais &middot; Segunda a Sábado</span>
               </span>
 
-              <h2 class="mt-5 font-display font-bold text-3xl sm:text-4xl tracking-tight text-white leading-[1.12]">
+              <h2 class="mt-5 font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white leading-[1.12]">
                 Agende sua avaliação técnica diretamente com a Ketec.
               </h2>
 
-              <p class="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
-                Fale no WhatsApp para tirar dúvidas, agendar visita técnica com hora marcada ou receber orçamento para energia solar, caixa d'água, elétrica, manutenção e pintura.
+              <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Fale no WhatsApp para tirar dúvidas, agendar visita técnica com hora marcada ou receber orçamento para energia solar, caixa d'água, elétrica, iluminação LED, manutenção e pintura.
               </p>
 
               <div class="mt-7 flex flex-col sm:flex-row gap-3">
@@ -2352,7 +2717,7 @@
                   href="https://wa.me/5511933251331?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ketec%20e%20gostaria%20de%20um%20or%C3%A7amento."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-solar hover:bg-[#ea6a12] text-obsidian font-display font-semibold text-sm transition-colors duration-200"
+                  class="btn-led-solar inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-display font-extrabold text-sm"
                 >
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.34-1.66a11.86 11.86 0 005.72 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 01-1.52-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.87-9.86 9.87z"/>
@@ -2362,7 +2727,7 @@
 
                 <a
                   href="mailto:ketec.suporte@gmail.com"
-                  class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-surface hover:bg-white/[0.06] text-zinc-200 border border-white/[0.08] font-display font-medium text-sm transition-colors duration-200"
+                  class="btn-led-cyan inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-display font-bold text-sm"
                 >
                   <span>Enviar e-mail</span>
                 </a>
@@ -2649,6 +3014,6 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   ></script>
-  <script src="./assets/js/main.js?v=18" defer></script>
+  <script src="./assets/js/main.js?v=19" defer></script>
 </body>
 </html>

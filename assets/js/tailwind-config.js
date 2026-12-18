@@ -4,11 +4,14 @@ window.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        obsidian: '#09090B',
-        surface: '#111318',
-        solar: '#F97316',
-        cyanvolt: '#38BDF8',
-        pvblue: '#1E3A5F',
+        obsidian: '#060914',
+        surface: '#0E1629',
+        solar: '#FF6B00',
+        solarglow: '#FF9E00',
+        volt: '#FFD60A',
+        cyanvolt: '#00E5FF',
+        neonlime: '#00FF94',
+        pvblue: '#1E4A7A',
       },
       fontFamily: {
         display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],

@@ -56,6 +56,7 @@
       'servicos',
       'caixa-dagua',
       'sistemas-solares',
+      'eletrica',
       'pintura',
       'processo',
       'economia',
@@ -81,7 +82,7 @@
       activePill.style.width = `${Math.round(linkRect.width)}px`;
       activePill.style.transform = `translate3d(${Math.round(offsetX)}px, 0, 0)`;
       activePill.classList.add('is-visible');
-      activePill.classList.toggle('is-cyan', id === 'caixa-dagua');
+      activePill.classList.toggle('is-cyan', id === 'caixa-dagua' || id === 'eletrica');
     };
 
     const setActiveSection = (id) => {
@@ -348,7 +349,10 @@
     let rafId = null;
 
     const particles = [];
-    const COUNT = window.innerWidth < 640 ? 16 : 28;
+    const COUNT = window.innerWidth < 640 ? 22 : 40;
+    const arcs = [];
+    let nextArcAt = 40;
+    let frameTick = 0;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -359,15 +363,48 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const spawn = (initial = false) => ({
-      x: width * 0.5 + (Math.random() - 0.5) * Math.min(240, width * 0.4),
-      y: initial ? Math.random() * height : height * 0.16 + Math.random() * 60,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: 0.35 + Math.random() * 0.75,
-      r: 0.9 + Math.random() * 1.6,
-      alpha: 0.16 + Math.random() * 0.38,
-      phase: Math.random() * Math.PI * 2,
-    });
+    const spawn = (initial = false) => {
+      const palette = [
+        [255, 136, 0],
+        [255, 214, 10],
+        [0, 229, 255],
+      ];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      return {
+        x: width * 0.5 + (Math.random() - 0.5) * Math.min(460, width * 0.72),
+        y: initial ? Math.random() * height : height * 0.14 + Math.random() * 80,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: 0.45 + Math.random() * 0.95,
+        r: 1.1 + Math.random() * 2.1,
+        alpha: 0.32 + Math.random() * 0.52,
+        phase: Math.random() * Math.PI * 2,
+        color,
+      };
+    };
+
+    const spawnHeroArc = () => {
+      const side = Math.random() > 0.5 ? 1 : -1;
+      const x1 = width * (0.5 + side * (0.08 + Math.random() * 0.24));
+      const y1 = height * (0.14 + Math.random() * 0.22);
+      const x2 = x1 + side * (70 + Math.random() * 140);
+      const y2 = y1 + (Math.random() - 0.3) * 110;
+      const pts = [{ x: x1, y: y1 }];
+      const segs = 7;
+      for (let i = 1; i < segs; i++) {
+        const f = i / segs;
+        pts.push({
+          x: x1 + (x2 - x1) * f + (Math.random() - 0.5) * 26,
+          y: y1 + (y2 - y1) * f + (Math.random() - 0.5) * 24,
+        });
+      }
+      pts.push({ x: x2, y: y2 });
+      arcs.push({
+        pts,
+        life: 1,
+        decay: 0.055 + Math.random() * 0.035,
+        cyan: Math.random() > 0.35,
+      });
+    };
 
     resize();
     for (let i = 0; i < COUNT; i++) particles.push(spawn(true));
@@ -375,29 +412,39 @@
     let t = 0;
     const render = () => {
       if (!visible) return;
-      t += 0.008;
+      t += 0.01;
+      frameTick += 1;
       ctx.clearRect(0, 0, width, height);
 
       const sunX = width * 0.5;
-      const sunY = Math.min(195, height * 0.22);
+      const sunY = Math.min(200, height * 0.22);
 
-      const glow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, Math.max(width * 0.42, 280));
-      glow.addColorStop(0, 'rgba(249, 115, 22, 0.16)');
-      glow.addColorStop(0.45, 'rgba(249, 115, 22, 0.05)');
-      glow.addColorStop(1, 'rgba(9, 9, 11, 0)');
+      // Dual-tone vibrant solar + electric cyan ambient bloom
+      const glow = ctx.createRadialGradient(sunX, sunY, 12, sunX, sunY, Math.max(width * 0.48, 320));
+      glow.addColorStop(0, 'rgba(255, 115, 0, 0.28)');
+      glow.addColorStop(0.42, 'rgba(255, 200, 0, 0.11)');
+      glow.addColorStop(0.72, 'rgba(0, 229, 255, 0.06)');
+      glow.addColorStop(1, 'rgba(6, 9, 20, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
 
-      const rayAngles = [-0.42, -0.18, 0.0, 0.18, 0.42];
+      const rayAngles = [-0.46, -0.22, 0.0, 0.22, 0.46];
       rayAngles.forEach((base, idx) => {
-        const angle = Math.PI / 2 + base + Math.sin(t + idx) * 0.02;
-        const spread = 0.048;
-        const len = height * 0.9;
+        const angle = Math.PI / 2 + base + Math.sin(t + idx) * 0.024;
+        const spread = 0.068;
+        const len = height * 0.88;
+        const isElectricWing = idx === 0 || idx === 4;
 
         const grad = ctx.createLinearGradient(sunX, sunY, sunX, height);
-        grad.addColorStop(0, 'rgba(249, 115, 22, 0.09)');
-        grad.addColorStop(0.6, 'rgba(249, 115, 22, 0.025)');
-        grad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+        if (isElectricWing) {
+          grad.addColorStop(0, 'rgba(0, 229, 255, 0.06)');
+          grad.addColorStop(0.55, 'rgba(0, 229, 255, 0.018)');
+          grad.addColorStop(1, 'rgba(0, 229, 255, 0)');
+        } else {
+          grad.addColorStop(0, 'rgba(255, 115, 0, 0.07)');
+          grad.addColorStop(0.58, 'rgba(255, 214, 10, 0.02)');
+          grad.addColorStop(1, 'rgba(255, 107, 0, 0)');
+        }
 
         ctx.beginPath();
         ctx.moveTo(sunX, sunY);
@@ -408,18 +455,52 @@
         ctx.fill();
       });
 
+      // Live electric lightning filaments
+      if (frameTick >= nextArcAt) {
+        spawnHeroArc();
+        nextArcAt = frameTick + 36 + Math.floor(Math.random() * 58);
+      }
+
+      for (let i = arcs.length - 1; i >= 0; i--) {
+        const arc = arcs[i];
+        arc.life -= arc.decay;
+        if (arc.life <= 0) {
+          arcs.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(arc.pts[0].x, arc.pts[0].y);
+        for (let j = 1; j < arc.pts.length; j++) {
+          ctx.lineTo(arc.pts[j].x, arc.pts[j].y);
+        }
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = arc.cyan ? '#00E5FF' : '#FFD60A';
+        ctx.strokeStyle = arc.cyan
+          ? `rgba(0, 229, 255, ${(arc.life * 0.85).toFixed(3)})`
+          : `rgba(255, 214, 10, ${(arc.life * 0.85).toFixed(3)})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(arc.life * 0.75).toFixed(3)})`;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        ctx.restore();
+      }
+
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.y += p.vy;
-        p.x += p.vx + Math.sin(t * 1.4 + p.phase) * 0.14;
+        p.x += p.vx + Math.sin(t * 1.4 + p.phase) * 0.18;
         if (p.y > height + 8) {
           particles[i] = spawn(false);
           continue;
         }
         const fade = Math.max(0, 1 - p.y / height);
+        const [r, g, b] = p.color;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(251, 146, 60, ${(p.alpha * fade).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(p.alpha * fade).toFixed(3)})`;
         ctx.fill();
       }
 
@@ -2228,19 +2309,19 @@
       {
         num: '07',
         tag: 'Normas NBR',
-        title: 'Elétrica',
-        desc: 'Quadros de distribuição, dimensionamento de carga e cabeamento seguro.',
+        title: 'Elétrica & LED',
+        desc: 'Quadros NBR-5410, projetos de iluminação LED, dimensionamento de carga e cabeamento seguro.',
         img: './assets/services/eletrica.jpg',
-        href: '#contato',
-        accent: 'solar',
+        href: '#eletrica',
+        accent: 'cyan',
       },
       {
         num: '08',
         tag: 'Proteção',
         title: 'Infra & DPS',
-        desc: 'Proteção contra surtos, aterramento e eletrodutos alinhados com precisão.',
+        desc: 'Proteção contra surtos (DPS), DR, aterramento e eletrodutos alinhados com precisão.',
         img: './assets/services/protecao-eletrica.jpg',
-        href: '#contato',
+        href: '#eletrica',
         accent: 'cyan',
       },
       {
@@ -2265,6 +2346,7 @@
 
     const VALID_SECTION_LINKS = new Set([
       '#sistemas-solares',
+      '#eletrica',
       '#economia',
       '#caixa-dagua',
       '#pintura',
@@ -2728,6 +2810,18 @@
       playTone(783.99, 783.99, 0.28, 'triangle', 0.22, 0.1);
     };
 
+    const playBreakerSnap = () => {
+      playTone(190, 82, 0.048, 'square', 0.22);
+      playNoiseBurst(1900, 1.8, 0.055, 0.18, 'bandpass');
+      playTone(120, 120, 0.09, 'sawtooth', 0.08, 0.025);
+    };
+
+    const playElectricZap = () => {
+      playNoiseBurst(3200, 1.1, 0.16, 0.32, 'bandpass');
+      playTone(880, 160, 0.14, 'sawtooth', 0.2, 0);
+      playTone(540, 1240, 0.11, 'triangle', 0.16, 0.06);
+    };
+
     const updateToggleUI = () => {
       if (!toggleBtn) return;
       toggleBtn.setAttribute('aria-pressed', String(enabled));
@@ -2794,7 +2888,13 @@
 
       ensureContext();
       window.setTimeout(() => {
-        if (target.classList.contains('morph-card')) {
+        if (target.id === 'el-surge-test-btn') {
+          playElectricZap();
+        } else if (target.classList.contains('eletrica-breaker-btn')) {
+          playBreakerSnap();
+        } else if (target.classList.contains('led-mode-btn')) {
+          playStageStep(true);
+        } else if (target.classList.contains('morph-card')) {
           playCardFlip();
         } else if (target.hasAttribute('data-eco-years')) {
           playHorizonChime();
@@ -2861,6 +2961,9 @@
 
     const resolveCursorLabel = (el) => {
       if (!el) return '';
+      if (el.classList.contains('eletrica-breaker-btn')) return 'LIGAR';
+      if (el.classList.contains('led-mode-btn')) return 'LED';
+      if (el.id === 'el-surge-test-btn') return 'SURTO';
       if (el.classList.contains('morph-card')) return 'VIRAR';
       if (el.id === 'eco-bill-range') return 'ARRASTE';
       if (el.id === 'sound-toggle-btn') return 'SOM';
@@ -2874,6 +2977,7 @@
       if (!(target instanceof Element)) return false;
       return Boolean(
         target.closest('#caixa-dagua') ||
+          target.closest('#eletrica') ||
           target.closest('.water-pill') ||
           target.closest('.is-cyan')
       );
@@ -2958,6 +3062,316 @@
   }
 
   /* ========================================================================
+     ELÉTRICA, QUADROS NBR & ILUMINAÇÃO LED — INTERACTIVE CONTROL PANEL
+     ======================================================================== */
+  function initEletricaPanel() {
+    const section = document.getElementById('eletrica');
+    const svgWrap = document.getElementById('eletrica-svg-wrap');
+    const canvas = document.getElementById('eletrica-arc-canvas');
+    const breakerBtns = document.querySelectorAll('.eletrica-breaker-btn');
+    const ledModeBtns = document.querySelectorAll('[data-led-mode-btn]');
+    const surgeBtn = document.getElementById('el-surge-test-btn');
+    const surgeShield = document.getElementById('el-surge-shield');
+    const liveKwEl = document.getElementById('el-live-kw');
+    const liveCountEl = document.getElementById('el-live-count');
+    const liveAmpsEl = document.getElementById('el-live-amps');
+    const svgStatusText = document.getElementById('el-svg-status-text');
+    const feedbackText = document.getElementById('el-feedback-text');
+    const feedbackDot = document.getElementById('el-feedback-dot');
+    const ledStripSvg = document.getElementById('el-svg-led-strip');
+    const ledStop1 = document.getElementById('el-led-stop-1');
+    const ledStop2 = document.getElementById('el-led-stop-2');
+    const ledStop3 = document.getElementById('el-led-stop-3');
+
+    if (!section || !breakerBtns.length) return;
+
+    const circuitMap = {
+      led: { el: document.getElementById('el-circuit-led'), on: true, kw: 1.2, nx: 442 / 680, ny: 88 / 410, color: '#00E5FF' },
+      power: { el: document.getElementById('el-circuit-power'), on: true, kw: 2.8, nx: 442 / 680, ny: 192 / 410, color: '#FFD60A' },
+      solar: { el: document.getElementById('el-circuit-solar'), on: true, kw: 3.4, nx: 442 / 680, ny: 254 / 410, color: '#FF6B00' },
+      dps: { el: document.getElementById('el-circuit-dps'), on: true, kw: 0, nx: 442 / 680, ny: 338 / 410, color: '#00FF94' },
+    };
+
+    const LED_THEMES = {
+      dual: ['#FF6B00', '#FFD60A', '#00E5FF'],
+      solar: ['#FF5500', '#FF8C00', '#FFD60A'],
+      cyan: ['#00E5FF', '#38BDF8', '#00FF94'],
+    };
+
+    const sparks = [];
+    const bolts = [];
+    let surgeTimer = null;
+
+    const emitSparks = (normX, normY, color, count = 14) => {
+      if (!canvas) return;
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 1.4 + Math.random() * 4.2;
+        sparks.push({
+          x: normX,
+          y: normY,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 1,
+          decay: 0.032 + Math.random() * 0.03,
+          color,
+          size: 1.5 + Math.random() * 2,
+        });
+      }
+    };
+
+    const emitBolt = (x1n, y1n, x2n, y2n, color, durationDecay = 0.045) => {
+      bolts.push({
+        x1n,
+        y1n,
+        x2n,
+        y2n,
+        color,
+        life: 1,
+        decay: durationDecay,
+        seed: Math.random() * 100,
+      });
+    };
+
+    const syncPanelState = (customMessage, customTone) => {
+      let activeCount = 0;
+      let totalKw = 0;
+
+      Object.keys(circuitMap).forEach((key) => {
+        const c = circuitMap[key];
+        if (c.on) {
+          activeCount += 1;
+          totalKw += c.kw;
+        }
+        if (c.el) {
+          c.el.style.transition = 'opacity 0.26s ease, filter 0.26s ease';
+          c.el.style.opacity = c.on ? '1' : '0.22';
+          c.el.style.filter = c.on ? 'none' : 'grayscale(0.85)';
+        }
+      });
+
+      if (ledStripSvg) {
+        ledStripSvg.style.transition = 'opacity 0.3s ease';
+        ledStripSvg.style.opacity = circuitMap.led.on ? '1' : '0.08';
+      }
+
+      const amps = (totalKw * 1000) / 220;
+      if (liveKwEl) liveKwEl.textContent = `${totalKw.toFixed(1)} kW`;
+      if (liveCountEl) liveCountEl.textContent = `${activeCount}/4 ON`;
+      if (liveAmpsEl) liveAmpsEl.textContent = `${amps.toFixed(1)} A`;
+      if (svgStatusText) {
+        svgStatusText.textContent = activeCount === 0 ? 'STANDBY' : circuitMap.dps.on ? 'ATIVO' : 'SEM DPS';
+        svgStatusText.setAttribute('fill', activeCount === 0 ? '#94A3B8' : circuitMap.dps.on ? '#00FF94' : '#FFD60A');
+      }
+
+      if (feedbackText) {
+        if (customMessage) {
+          feedbackText.textContent = customMessage;
+        } else if (activeCount === 4) {
+          feedbackText.textContent = 'Todos os circuitos energizados e protegidos por DPS/DR.';
+        } else if (activeCount === 0) {
+          feedbackText.textContent = 'Todos os disjuntores desligados — painel em modo manutenção.';
+        } else if (!circuitMap.dps.on) {
+          feedbackText.textContent = 'Aviso: disjuntor DPS/DR desligado. Religue para proteção total.';
+        } else {
+          feedbackText.textContent = `${activeCount} de 4 circuitos ativos com tensão estável de 220V.`;
+        }
+      }
+
+      if (feedbackDot) {
+        feedbackDot.classList.remove('led-dot-lime', 'led-dot-solar', 'led-dot-cyan');
+        if (customTone === 'solar' || !circuitMap.dps.on) {
+          feedbackDot.classList.add('led-dot-solar');
+        } else if (customTone === 'cyan') {
+          feedbackDot.classList.add('led-dot-cyan');
+        } else {
+          feedbackDot.classList.add('led-dot-lime');
+        }
+      }
+    };
+
+    breakerBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-breaker');
+        if (!key || !circuitMap[key]) return;
+        circuitMap[key].on = !circuitMap[key].on;
+        const isOn = circuitMap[key].on;
+        btn.classList.toggle('is-on', isOn);
+        btn.setAttribute('aria-pressed', String(isOn));
+
+        if (isOn) {
+          emitBolt(248 / 680, 205 / 410, circuitMap[key].nx, circuitMap[key].ny, circuitMap[key].color, 0.055);
+          emitSparks(circuitMap[key].nx, circuitMap[key].ny, circuitMap[key].color, 16);
+        } else {
+          emitSparks(248 / 680, 205 / 410, '#94A3B8', 8);
+        }
+        syncPanelState();
+      });
+    });
+
+    ledModeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-led-mode-btn');
+        if (!mode || !LED_THEMES[mode]) return;
+        section.setAttribute('data-led-mode', mode);
+        ledModeBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-selected', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        const [c1, c2, c3] = LED_THEMES[mode];
+        if (ledStop1) ledStop1.setAttribute('stop-color', c1);
+        if (ledStop2) ledStop2.setAttribute('stop-color', c2);
+        if (ledStop3) ledStop3.setAttribute('stop-color', c3);
+        emitSparks(0.5, 0.05, c1, 18);
+        emitSparks(0.5, 0.95, c3, 18);
+      });
+    });
+
+    if (surgeBtn) {
+      surgeBtn.addEventListener('click', () => {
+        // Dramatic incoming lightning bolt from entry -> QDC
+        emitBolt(30 / 680, 30 / 410, 98 / 680, 90 / 410, '#FFD60A', 0.032);
+        emitBolt(98 / 680, 90 / 410, 248 / 680, 195 / 410, '#00E5FF', 0.032);
+        emitSparks(98 / 680, 90 / 410, '#FFD60A', 22);
+
+        if (circuitMap.dps.on) {
+          emitBolt(248 / 680, 262 / 410, 98 / 680, 330 / 410, '#00FF94', 0.03);
+          emitSparks(98 / 680, 330 / 410, '#00FF94', 24);
+          if (surgeShield) {
+            surgeShield.style.transition = 'opacity 0.18s ease';
+            surgeShield.style.opacity = '1';
+          }
+          syncPanelState('Surto de 4.2 kV desviado para o aterramento pelo DPS!', 'lime');
+        } else {
+          emitSparks(248 / 680, 205 / 410, '#FF6B00', 26);
+          syncPanelState('Atenção: DPS desligado! Religue o disjuntor 04 para proteção.', 'solar');
+        }
+
+        if (surgeTimer) window.clearTimeout(surgeTimer);
+        surgeTimer = window.setTimeout(() => {
+          if (surgeShield) surgeShield.style.opacity = '0';
+          syncPanelState();
+        }, 2600);
+      });
+    }
+
+    syncPanelState();
+
+    if (!canvas || !svgWrap || prefersReducedMotion) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let visible = false;
+    let rafId = null;
+    let tickCount = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = svgWrap.clientWidth;
+      height = svgWrap.clientHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const drawJaggedBolt = (x1, y1, x2, y2, color, alpha) => {
+      const steps = 8;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      for (let i = 1; i < steps; i++) {
+        const t = i / steps;
+        const jx = (Math.random() - 0.5) * 18;
+        const jy = (Math.random() - 0.5) * 18;
+        ctx.lineTo(x1 + (x2 - x1) * t + jx, y1 + (y2 - y1) * t + jy);
+      }
+      ctx.lineTo(x2, y2);
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.shadowBlur = 16;
+      ctx.shadowColor = color;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    const render = () => {
+      if (!visible) return;
+      tickCount += 1;
+      ctx.clearRect(0, 0, width, height);
+
+      // Ambient periodic micro-arc along active main QDC busbar
+      if (tickCount % 55 === 0) {
+        const activeKeys = Object.keys(circuitMap).filter((k) => circuitMap[k].on);
+        if (activeKeys.length > 0) {
+          const pick = circuitMap[activeKeys[Math.floor(Math.random() * activeKeys.length)]];
+          emitBolt(248 / 680, 205 / 410, pick.nx, pick.ny, pick.color, 0.08);
+        }
+      }
+
+      for (let i = bolts.length - 1; i >= 0; i--) {
+        const b = bolts[i];
+        b.life -= b.decay;
+        if (b.life <= 0) {
+          bolts.splice(i, 1);
+          continue;
+        }
+        drawJaggedBolt(b.x1n * width, b.y1n * height, b.x2n * width, b.y2n * height, b.color, b.life);
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.life -= s.decay;
+        if (s.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        s.x += s.vx / Math.max(1, width);
+        s.y += s.vy / Math.max(1, height);
+        s.vy += 0.08;
+        ctx.save();
+        ctx.globalAlpha = s.life;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = s.color;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x * width, s.y * height, s.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      rafId = window.requestAnimationFrame(render);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          visible = entry.isIntersecting;
+          if (visible) {
+            resize();
+            if (!rafId) render();
+          } else if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(section);
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+  }
+
+  /* ========================================================================
      BOOTSTRAP
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
@@ -2971,6 +3385,7 @@
     initServicesScrollMorph();
     initWaterTankAnimation();
     initSolarSystemsGuide();
+    initEletricaPanel();
     initPaintSprayAnimation();
     initProcessTimelineAnimation();
     initEconomiaSimulator();

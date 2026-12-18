@@ -1,79 +1,269 @@
 /* ==========================================================================
-   KETEC INSTALAÇÕES E MANUTENÇÃO — EDITORIAL DARK & SOLAR
-   Palette: #09090B | #111318 | rgba(255,255,255,0.08) | #F97316 | #38BDF8
+   KETEC INSTALAÇÕES E MANUTENÇÃO — HIGH-VOLTAGE LED & ELECTRIC SOLAR
+   Palette: #060914 | #0E1629 | #FF6B00 | #FFD60A | #00E5FF | #00FF94
    ========================================================================== */
 
 :root {
-  --bg-obsidian: #09090b;
-  --bg-surface: #111318;
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --accent-solar: #f97316;
-  --accent-cyan: #38bdf8;
+  --bg-obsidian: #060914;
+  --bg-surface: #0e1629;
+  --bg-surface-lit: #131e38;
+  --border-hairline: rgba(0, 229, 255, 0.16);
+  --accent-solar: #ff6b00;
+  --accent-solar-bright: #ff9e00;
+  --accent-volt: #ffd60a;
+  --accent-cyan: #00e5ff;
+  --accent-lime: #00ff94;
 }
 
-/* Base Safety & Overflow Control */
+/* Base Safety, Ambient Electric Grid & Overflow Control */
 html,
 body {
   background-color: var(--bg-obsidian);
-  color: #f4f4f5;
+  color: #f8fafc;
   overflow-x: clip;
   max-width: 100%;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 68% 42% at 15% 18%, rgba(255, 107, 0, 0.13) 0%, transparent 65%),
+    radial-gradient(ellipse 64% 40% at 85% 32%, rgba(0, 229, 255, 0.12) 0%, transparent 65%),
+    linear-gradient(rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  background-attachment: fixed;
 }
 
 body.preloading {
   overflow: hidden;
 }
 
-/* Discreet Dark Scrollbar */
+/* Glowing Electric Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #060914;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, #ff6b00 0%, #ffd60a 50%, #00e5ff 100%);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-solar);
+  background: linear-gradient(180deg, #ff8800 0%, #00e5ff 100%);
 }
 
 /* ==========================================================================
-   HERO BACKGROUND VIDEO & EDITORIAL SCRIM
+   LED LIGHT STRIPS, ELECTRIC DIVIDERS & GLOWING CTAs
+   ========================================================================== */
+.led-section {
+  position: relative;
+  border-top: 1px solid rgba(255, 107, 0, 0.32) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 214, 10, 0.24), inset 0 26px 54px -26px rgba(255, 107, 0, 0.24);
+}
+
+.led-section::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 107, 0, 0.25) 18%,
+    #ff6b00 38%,
+    #ffd60a 50%,
+    #00e5ff 64%,
+    rgba(0, 229, 255, 0.25) 82%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  box-shadow: 0 0 14px rgba(255, 107, 0, 0.72), 0 0 28px rgba(0, 229, 255, 0.42);
+  pointer-events: none;
+  z-index: 25;
+  animation: ledPulseRun 5.5s linear infinite;
+}
+
+.led-section-cyan {
+  border-top-color: rgba(0, 229, 255, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(0, 229, 255, 0.32), inset 0 28px 58px -26px rgba(0, 229, 255, 0.28);
+}
+
+.led-section-cyan::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 229, 255, 0.25) 16%,
+    #00e5ff 42%,
+    #ffffff 50%,
+    #00ff94 62%,
+    rgba(0, 229, 255, 0.25) 84%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.85), 0 0 32px rgba(0, 255, 148, 0.38);
+}
+
+@keyframes ledPulseRun {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Preloader LED Halo & Electric Charge */
+.preloader-led-ring {
+  position: relative;
+}
+
+.preloader-led-ring::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border-radius: 999px;
+  background: conic-gradient(from 0deg, #ff6b00, #ffd60a, #00e5ff, #ff6b00);
+  opacity: 0.52;
+  filter: blur(18px);
+  animation: preloaderRingSpin 3.6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes preloaderRingSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+#preloader-bar {
+  background: linear-gradient(90deg, #ff6b00 0%, #ffd60a 55%, #00e5ff 100%);
+  box-shadow: 0 0 14px rgba(255, 107, 0, 0.9), 0 0 24px rgba(0, 229, 255, 0.65);
+}
+
+/* Glowing High-Voltage Buttons */
+.btn-led-solar {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff5500 0%, #ff7b00 50%, #ffb703 100%);
+  color: #060914;
+  border: 1px solid rgba(255, 224, 102, 0.65);
+  box-shadow:
+    0 0 22px rgba(255, 107, 0, 0.55),
+    0 8px 28px rgba(255, 107, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.btn-led-solar:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 0 32px rgba(255, 120, 0, 0.85),
+    0 12px 34px rgba(255, 107, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.btn-led-cyan {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.2) 0%, rgba(0, 180, 255, 0.32) 100%);
+  color: #e0fbff;
+  border: 1px solid rgba(0, 229, 255, 0.72);
+  box-shadow:
+    0 0 22px rgba(0, 229, 255, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
+}
+
+.btn-led-cyan:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #00e5ff 0%, #38bdf8 100%);
+  color: #060914;
+  box-shadow: 0 0 32px rgba(0, 229, 255, 0.78), 0 10px 28px rgba(0, 229, 255, 0.38);
+}
+
+/* Pulsing Status LED Dot */
+.led-dot {
+  display: inline-block;
+  border-radius: 999px;
+  animation: ledDotBlink 1.8s ease-in-out infinite;
+}
+
+.led-dot-solar {
+  background-color: #ff7b00;
+  box-shadow: 0 0 8px #ff6b00, 0 0 16px rgba(255, 107, 0, 0.85);
+}
+
+.led-dot-cyan {
+  background-color: #00e5ff;
+  box-shadow: 0 0 8px #00e5ff, 0 0 16px rgba(0, 229, 255, 0.85);
+}
+
+.led-dot-lime {
+  background-color: #00ff94;
+  box-shadow: 0 0 8px #00ff94, 0 0 16px rgba(0, 255, 148, 0.9);
+}
+
+@keyframes ledDotBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.86); }
+}
+
+/* ==========================================================================
+   HERO BACKGROUND VIDEO & RADIANT ELECTRIC SOLAR SCRIM
    ========================================================================== */
 .hero-bg-video {
-  opacity: 0.84;
+  opacity: 0.9;
   transform: scale(1.015);
-  filter: saturate(1.06) contrast(1.04);
+  filter: saturate(1.25) contrast(1.08) brightness(1.04);
   transition: opacity 0.6s ease;
   will-change: opacity;
 }
 
 .hero-video-scrim {
   background:
-    radial-gradient(ellipse 72% 52% at 50% 42%, rgba(9, 9, 11, 0.14) 0%, rgba(9, 9, 11, 0.42) 100%),
-    linear-gradient(180deg, rgba(9, 9, 11, 0.56) 0%, rgba(9, 9, 11, 0.08) 32%, rgba(9, 9, 11, 0.58) 72%, #09090b 100%);
+    radial-gradient(ellipse 74% 54% at 50% 34%, rgba(255, 107, 0, 0.22) 0%, rgba(0, 229, 255, 0.08) 48%, rgba(6, 9, 20, 0.56) 100%),
+    linear-gradient(180deg, rgba(6, 9, 20, 0.44) 0%, rgba(6, 9, 20, 0.06) 34%, rgba(6, 9, 20, 0.56) 74%, #060914 100%);
 }
 
 .hero-solar-headline {
-  background: linear-gradient(180deg, #fff7ed 0%, #fdba74 52%, #f97316 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #ffe66d 38%, #ff8c00 76%, #ff5500 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.72));
+  filter:
+    drop-shadow(0 0 26px rgba(255, 120, 0, 0.58))
+    drop-shadow(0 10px 28px rgba(0, 0, 0, 0.82));
+}
+
+.hero-led-rule {
+  box-shadow: 0 0 14px rgba(255, 107, 0, 0.9), 0 0 28px rgba(0, 229, 255, 0.65);
 }
 
 /* ==========================================================================
-   FLOATING GLASS NAVIGATION BAR & SLIDING ACTIVE PILL
+   FLOATING GLASS NAVIGATION BAR WITH LED RIM & NEON ACTIVE PILL
    ========================================================================== */
+.nav-shell {
+  background: linear-gradient(180deg, rgba(14, 22, 41, 0.86) 0%, rgba(8, 13, 28, 0.9) 100%) !important;
+  border-color: rgba(0, 229, 255, 0.26) !important;
+  box-shadow:
+    0 14px 44px rgba(0, 0, 0, 0.58),
+    0 0 26px rgba(0, 229, 255, 0.12),
+    inset 0 1px 0 rgba(255, 158, 0, 0.34) !important;
+}
+
 #site-header.is-scrolled .nav-shell {
-  background-color: rgba(9, 9, 11, 0.88);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.68);
+  background: rgba(8, 13, 28, 0.94) !important;
+  border-color: rgba(255, 107, 0, 0.44) !important;
+  box-shadow:
+    0 18px 54px rgba(0, 0, 0, 0.72),
+    0 0 30px rgba(255, 107, 0, 0.18),
+    0 0 24px rgba(0, 229, 255, 0.12) !important;
+}
+
+#nav-scroll-progress {
+  box-shadow: 0 0 12px rgba(255, 107, 0, 0.95), 0 0 22px rgba(0, 229, 255, 0.85);
 }
 
 .nav-active-pill {
@@ -83,15 +273,17 @@ body.preloading {
   left: 0;
   width: 0;
   border-radius: 0.55rem;
-  background-color: rgba(249, 115, 22, 0.16);
-  border: 1px solid rgba(249, 115, 22, 0.42);
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.28) 0%, rgba(255, 184, 0, 0.18) 100%);
+  border: 1px solid rgba(255, 136, 0, 0.8);
+  box-shadow: 0 0 18px rgba(255, 107, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   opacity: 0;
   transition:
     transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
     width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.22s ease,
-    background-color 0.25s ease,
-    border-color 0.25s ease;
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .nav-active-pill.is-visible {
@@ -99,17 +291,20 @@ body.preloading {
 }
 
 .nav-active-pill.is-cyan {
-  background-color: rgba(56, 189, 248, 0.16);
-  border-color: rgba(56, 189, 248, 0.48);
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.26) 0%, rgba(0, 255, 148, 0.14) 100%);
+  border-color: rgba(0, 229, 255, 0.85);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .nav-link.is-active {
   color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
 }
 
 .mobile-nav-link.is-active {
-  background-color: rgba(249, 115, 22, 0.12);
-  border-color: rgba(249, 115, 22, 0.42);
+  background-color: rgba(255, 107, 0, 0.2);
+  border-color: rgba(255, 120, 0, 0.72);
+  box-shadow: 0 0 16px rgba(255, 107, 0, 0.28);
   color: #ffffff;
 }
 
@@ -129,6 +324,27 @@ body.preloading {
   height: 100svh;
 }
 
+#scene-frame,
+#water-scene-frame,
+#solar-scene-frame,
+#paint-scene-frame,
+#process-scene-frame,
+#eco-story-frame {
+  border-color: rgba(255, 107, 0, 0.36) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 158, 0, 0.18),
+    0 0 38px rgba(255, 107, 0, 0.18),
+    0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+#water-scene-frame {
+  border-color: rgba(0, 229, 255, 0.44) !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 229, 255, 0.22),
+    0 0 42px rgba(0, 229, 255, 0.22),
+    0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
 #scene-frame {
   width: 100%;
   max-width: min(100%, calc(58vh * 960 / 580));
@@ -136,18 +352,31 @@ body.preloading {
 }
 
 .stage-card-btn {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
   padding: 0.6rem 0.75rem;
   border-radius: 0.75rem;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  color: #a1a1aa;
+  background: linear-gradient(155deg, rgba(19, 30, 56, 0.92) 0%, rgba(10, 16, 32, 0.96) 100%);
+  border: 1px solid rgba(0, 229, 255, 0.18);
+  color: #cbd5e1;
   min-width: 0;
-  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+  transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
   cursor: pointer;
+}
+
+.stage-card-btn::after {
+  content: '';
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: rgba(148, 163, 184, 0.35);
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 @media (max-width: 639px) {
@@ -157,25 +386,47 @@ body.preloading {
     padding: 0.45rem 0.35rem;
   }
 
+  .stage-card-btn::after {
+    top: 0.35rem;
+    right: 0.35rem;
+    width: 5px;
+    height: 5px;
+  }
+
   .stage-card-title {
     font-size: 0.68rem;
   }
 }
 
 .stage-card-btn:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #f4f4f5;
+  border-color: rgba(255, 136, 0, 0.55);
+  box-shadow: 0 0 18px rgba(255, 107, 0, 0.18);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .stage-card-btn.is-active {
-  background-color: rgba(249, 115, 22, 0.1);
+  background: linear-gradient(145deg, rgba(255, 107, 0, 0.24) 0%, rgba(255, 158, 0, 0.1) 100%);
   border-color: var(--accent-solar);
+  box-shadow:
+    0 0 22px rgba(255, 107, 0, 0.38),
+    inset 0 1px 0 rgba(255, 224, 102, 0.4);
   color: #ffffff;
 }
 
+.stage-card-btn.is-active::after {
+  background-color: #ffd60a;
+  box-shadow: 0 0 8px #ffd60a, 0 0 16px #ff6b00;
+}
+
 .stage-card-btn.is-completed {
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #e4e4e7;
+  border-color: rgba(0, 255, 148, 0.32);
+  color: #f1f5f9;
+}
+
+.stage-card-btn.is-completed::after {
+  background-color: #00ff94;
+  box-shadow: 0 0 8px rgba(0, 255, 148, 0.75);
 }
 
 .stage-card-num {
@@ -183,11 +434,12 @@ body.preloading {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #71717a;
+  color: #94a3b8;
 }
 
 .stage-card-btn.is-active .stage-card-num {
-  color: var(--accent-solar);
+  color: #ffd60a;
+  text-shadow: 0 0 10px rgba(255, 214, 10, 0.65);
 }
 
 .stage-card-title {
@@ -263,15 +515,19 @@ body.preloading {
 }
 
 /* ==========================================================================
-   SERVICES CARD HOVER RESTRAINT
+   SERVICES CARD HOVER WITH LED GLOW
    ========================================================================== */
 .service-item {
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  background: linear-gradient(155deg, rgba(16, 26, 48, 0.94) 0%, rgba(10, 16, 32, 0.96) 100%);
+  border-color: rgba(0, 229, 255, 0.18);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .service-item:hover {
-  border-color: rgba(255, 255, 255, 0.18);
-  transform: translateY(-2px);
+  border-color: rgba(255, 107, 0, 0.68);
+  box-shadow: 0 0 26px rgba(255, 107, 0, 0.24), 0 14px 36px rgba(0, 0, 0, 0.5);
+  transform: translateY(-3px);
 }
 
 /* ==========================================================================
@@ -290,8 +546,8 @@ body.preloading {
 
 .services-morph-aura {
   background:
-    radial-gradient(ellipse 52% 42% at 50% 48%, rgba(249, 115, 22, 0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 46% 36% at 50% 78%, rgba(56, 189, 248, 0.06) 0%, transparent 72%);
+    radial-gradient(ellipse 58% 46% at 50% 48%, rgba(255, 107, 0, 0.24) 0%, transparent 68%),
+    radial-gradient(ellipse 52% 40% at 50% 78%, rgba(0, 229, 255, 0.2) 0%, transparent 70%);
 }
 
 #services-morph-stage {
@@ -358,8 +614,9 @@ body.preloading {
 }
 
 .morph-card-front {
-  background-color: #111318;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: #0e1629;
+  border: 1px solid rgba(255, 158, 0, 0.42);
+  box-shadow: 0 0 18px rgba(255, 107, 0, 0.22), 0 14px 32px rgba(0, 0, 0, 0.62);
 }
 
 .morph-card-front img {
@@ -372,7 +629,7 @@ body.preloading {
 .morph-card-front-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(9, 9, 11, 0.08) 0%, rgba(9, 9, 11, 0.22) 52%, rgba(9, 9, 11, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(6, 9, 20, 0.05) 0%, rgba(6, 9, 20, 0.2) 50%, rgba(6, 9, 20, 0.92) 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -384,12 +641,14 @@ body.preloading {
   font-size: 7.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #f97316;
+  color: #ff9e00;
+  text-shadow: 0 0 8px rgba(255, 107, 0, 0.75);
   line-height: 1;
 }
 
 .morph-card-num.is-cyan {
-  color: #38bdf8;
+  color: #00e5ff;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.75);
 }
 
 .morph-card-title {
@@ -402,8 +661,9 @@ body.preloading {
 }
 
 .morph-card-back {
-  background: linear-gradient(155deg, #161a24 0%, #0d0f15 100%);
-  border: 1px solid rgba(249, 115, 22, 0.45);
+  background: linear-gradient(155deg, #162340 0%, #091022 100%);
+  border: 1.5px solid rgba(255, 107, 0, 0.85);
+  box-shadow: 0 0 26px rgba(255, 107, 0, 0.45), inset 0 0 16px rgba(255, 107, 0, 0.16);
   transform: rotateY(180deg);
   display: flex;
   flex-direction: column;
@@ -413,7 +673,8 @@ body.preloading {
 }
 
 .morph-card-back.is-cyan {
-  border-color: rgba(56, 189, 248, 0.48);
+  border-color: rgba(0, 229, 255, 0.88);
+  box-shadow: 0 0 26px rgba(0, 229, 255, 0.48), inset 0 0 16px rgba(0, 229, 255, 0.16);
 }
 
 .morph-card-back-tag {
@@ -422,11 +683,11 @@ body.preloading {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #f97316;
+  color: #ffd60a;
 }
 
 .morph-card-back.is-cyan .morph-card-back-tag {
-  color: #38bdf8;
+  color: #00e5ff;
 }
 
 .morph-card-back-title {
@@ -442,7 +703,7 @@ body.preloading {
   margin-top: 4px;
   font-size: 7.5px;
   line-height: 1.32;
-  color: #cbd5e1;
+  color: #e2e8f0;
 }
 
 .morph-card-back-cta {
@@ -453,12 +714,12 @@ body.preloading {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 7.5px;
   font-weight: 700;
-  color: #f97316;
+  color: #ff9e00;
   text-decoration: none;
 }
 
 .morph-card-back.is-cyan .morph-card-back-cta {
-  color: #38bdf8;
+  color: #00e5ff;
 }
 
 /* ==========================================================================
@@ -484,13 +745,20 @@ body.preloading {
 }
 
 .water-pill.is-active {
-  background-color: rgba(56, 189, 248, 0.12);
+  background: linear-gradient(145deg, rgba(0, 229, 255, 0.24) 0%, rgba(0, 180, 255, 0.1) 100%);
   border-color: var(--accent-cyan);
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   color: #ffffff;
+}
+
+.water-pill.is-active::after {
+  background-color: #00e5ff;
+  box-shadow: 0 0 8px #00e5ff, 0 0 16px #00e5ff;
 }
 
 .water-pill.is-active .stage-card-num {
   color: var(--accent-cyan);
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.72);
 }
 
 .stink-wave {
@@ -1065,18 +1333,18 @@ body.preloading {
     position: fixed;
     top: 0;
     left: 0;
-    width: 220px;
-    height: 220px;
-    margin-left: -110px;
-    margin-top: -110px;
+    width: 260px;
+    height: 260px;
+    margin-left: -130px;
+    margin-top: -130px;
     border-radius: 999px;
-    background: radial-gradient(circle, rgba(249, 115, 22, 0.13) 0%, rgba(249, 115, 22, 0.03) 48%, transparent 72%);
+    background: radial-gradient(circle, rgba(255, 107, 0, 0.22) 0%, rgba(255, 214, 10, 0.06) 46%, transparent 72%);
     will-change: transform;
     transition: background 0.3s ease;
   }
 
   .ketec-cursor.is-cyan .ketec-cursor-aura {
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0.03) 48%, transparent 72%);
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.24) 0%, rgba(0, 255, 148, 0.06) 46%, transparent 72%);
   }
 
   .ketec-cursor-ring {
@@ -1088,8 +1356,9 @@ body.preloading {
     margin-left: -17px;
     margin-top: -17px;
     border-radius: 999px;
-    border: 1.5px solid rgba(249, 115, 22, 0.58);
-    background-color: rgba(249, 115, 22, 0.04);
+    border: 1.5px solid rgba(255, 120, 0, 0.85);
+    background-color: rgba(255, 107, 0, 0.08);
+    box-shadow: 0 0 16px rgba(255, 107, 0, 0.45);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1099,7 +1368,8 @@ body.preloading {
       height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
       margin 0.24s cubic-bezier(0.22, 1, 0.36, 1),
       border-color 0.22s ease,
-      background-color 0.22s ease;
+      background-color 0.22s ease,
+      box-shadow 0.22s ease;
   }
 
   .ketec-cursor.is-hover .ketec-cursor-ring {
@@ -1107,8 +1377,9 @@ body.preloading {
     height: 52px;
     margin-left: -26px;
     margin-top: -26px;
-    border-color: rgba(249, 115, 22, 0.88);
-    background-color: rgba(249, 115, 22, 0.12);
+    border-color: #ffd60a;
+    background-color: rgba(255, 107, 0, 0.16);
+    box-shadow: 0 0 24px rgba(255, 136, 0, 0.72);
   }
 
   .ketec-cursor.is-labeled .ketec-cursor-ring {
@@ -1116,20 +1387,23 @@ body.preloading {
     height: 68px;
     margin-left: -34px;
     margin-top: -34px;
-    background-color: rgba(9, 9, 11, 0.82);
-    border-color: rgba(249, 115, 22, 0.92);
+    background-color: rgba(6, 9, 20, 0.88);
+    border-color: #ff6b00;
+    box-shadow: 0 0 24px rgba(255, 107, 0, 0.72);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
   }
 
   .ketec-cursor.is-cyan .ketec-cursor-ring {
-    border-color: rgba(56, 189, 248, 0.72);
-    background-color: rgba(56, 189, 248, 0.08);
+    border-color: #00e5ff;
+    background-color: rgba(0, 229, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.65);
   }
 
   .ketec-cursor.is-cyan.is-labeled .ketec-cursor-ring {
-    background-color: rgba(9, 9, 11, 0.84);
-    border-color: rgba(56, 189, 248, 0.95);
+    background-color: rgba(6, 9, 20, 0.88);
+    border-color: #00e5ff;
+    box-shadow: 0 0 26px rgba(0, 229, 255, 0.8);
   }
 
   .ketec-cursor.is-down .ketec-cursor-ring {
@@ -1267,5 +1541,207 @@ body.preloading {
   #sound-toggle-btn.is-sound-on .sound-eq-bar {
     animation: none;
     height: 9px;
+  }
+}
+
+/* ==========================================================================
+   ELÉTRICA, QUADROS NBR & ILUMINAÇÃO LED — INTERACTIVE CONTROL PANEL
+   ========================================================================== */
+#eletrica {
+  --el-led-primary: #00e5ff;
+  --el-led-secondary: #ff6b00;
+  --el-led-glow: rgba(0, 229, 255, 0.42);
+  --el-led-glow-soft: rgba(0, 229, 255, 0.16);
+}
+
+#eletrica[data-led-mode='solar'] {
+  --el-led-primary: #ff6b00;
+  --el-led-secondary: #ffd60a;
+  --el-led-glow: rgba(255, 107, 0, 0.52);
+  --el-led-glow-soft: rgba(255, 107, 0, 0.2);
+}
+
+#eletrica[data-led-mode='cyan'] {
+  --el-led-primary: #00e5ff;
+  --el-led-secondary: #00ff94;
+  --el-led-glow: rgba(0, 229, 255, 0.52);
+  --el-led-glow-soft: rgba(0, 229, 255, 0.2);
+}
+
+#eletrica[data-led-mode='dual'] {
+  --el-led-primary: #00e5ff;
+  --el-led-secondary: #ff6b00;
+  --el-led-glow: rgba(255, 107, 0, 0.48);
+  --el-led-glow-soft: rgba(0, 229, 255, 0.22);
+}
+
+.eletrica-ambient-bg {
+  background:
+    radial-gradient(ellipse 56% 42% at 22% 28%, var(--el-led-glow-soft) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 42% at 80% 72%, rgba(255, 107, 0, 0.18) 0%, transparent 72%);
+  transition: background 0.45s ease;
+}
+
+.eletrica-panel-shell {
+  position: relative;
+  border-color: var(--el-led-primary);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 42px var(--el-led-glow-soft),
+    0 24px 70px rgba(0, 0, 0, 0.72);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.eletrica-led-tube-top {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--el-led-secondary) 0%, var(--el-led-primary) 50%, var(--el-led-secondary) 100%);
+  box-shadow: 0 0 16px var(--el-led-glow), 0 0 32px var(--el-led-glow);
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.eletrica-breaker-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.78rem 0.9rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(155deg, rgba(16, 26, 48, 0.96) 0%, rgba(9, 14, 28, 0.98) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.2s ease, background 0.24s ease;
+}
+
+.eletrica-breaker-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(0, 229, 255, 0.55);
+}
+
+.eletrica-breaker-btn.is-on {
+  border-color: var(--breaker-accent, #00e5ff);
+  background: linear-gradient(155deg, rgba(20, 35, 64, 0.98) 0%, rgba(10, 17, 34, 0.98) 100%);
+  box-shadow: 0 0 22px var(--breaker-glow, rgba(0, 229, 255, 0.24)), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.breaker-led-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+  flex-shrink: 0;
+}
+
+.eletrica-breaker-btn.is-on .breaker-led-indicator {
+  background-color: #00ff94;
+  box-shadow: 0 0 10px #00ff94, 0 0 18px rgba(0, 255, 148, 0.9);
+}
+
+.breaker-switch-track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background-color: #090e1a;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  padding: 2px;
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+  flex-shrink: 0;
+}
+
+.eletrica-breaker-btn.is-on .breaker-switch-track {
+  background-color: rgba(0, 229, 255, 0.16);
+  border-color: var(--breaker-accent, #00e5ff);
+  box-shadow: 0 0 12px var(--breaker-glow, rgba(0, 229, 255, 0.45));
+}
+
+.breaker-switch-knob {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #64748b;
+  transform: translateX(0);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.eletrica-breaker-btn.is-on .breaker-switch-knob {
+  transform: translateX(20px);
+  background: var(--breaker-accent, #00e5ff);
+  box-shadow: 0 0 10px var(--breaker-accent, #00e5ff);
+}
+
+.led-mode-btn {
+  padding: 0.44rem 0.72rem;
+  border-radius: 0.65rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #cbd5e1;
+  background: rgba(9, 14, 28, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.led-mode-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.led-mode-btn.is-selected {
+  color: #060914;
+  background: linear-gradient(135deg, var(--el-led-primary) 0%, var(--el-led-secondary) 100%);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 18px var(--el-led-glow);
+}
+
+.el-bus-flow {
+  animation: energyFlowAC 1.25s linear infinite;
+}
+
+.el-bus-flow-fast {
+  animation: energyFlowDC 0.9s linear infinite;
+}
+
+#eletrica-surge-alert {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Luminous Floating Controls (WhatsApp & Sound Engine) */
+#whatsapp-float {
+  background: linear-gradient(135deg, #ff5500 0%, #ff7b00 55%, #ffb703 100%) !important;
+  color: #060914 !important;
+  border-color: rgba(255, 230, 109, 0.78) !important;
+  box-shadow: 0 0 24px rgba(255, 107, 0, 0.65), 0 12px 30px rgba(0, 0, 0, 0.55) !important;
+}
+
+#whatsapp-float:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 36px rgba(255, 130, 0, 0.92), 0 14px 36px rgba(0, 0, 0, 0.65) !important;
+}
+
+#sound-toggle-btn.is-sound-on {
+  border-color: rgba(0, 229, 255, 0.52) !important;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.28), 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+}
+
+#sound-toggle-btn.is-sound-on .sound-eq-bar {
+  background-color: #00e5ff;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .led-section::before,
+  .preloader-led-ring::before,
+  .led-dot,
+  .el-bus-flow,
+  .el-bus-flow-fast {
+    animation: none !important;
   }
 }

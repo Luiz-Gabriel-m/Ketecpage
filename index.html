@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ketec Instalações e Manutenção | Energia Solar, Caixa d'Água e Elétrica</title>
-  <meta name="description" content="Ketec Instalações e Manutenção — atendemos toda São Paulo e Minas Gerais. Energia Solar (On-Grid, Off-Grid e Híbrido), Limpeza de Caixa d'Água, Manutenção, Elétrica e Pintura (Airless, projetados, texturas, chão queimado e marmorizado)." />
-  <meta name="theme-color" content="#060914" />
+  <title>Ketec Instalações e Manutenção | Energia Solar, Elétrica &amp; LEDs, Caixa d'Água e Pintura</title>
+  <meta name="description" content="Ketec Instalações e Manutenção — atendemos toda São Paulo e Minas Gerais. Energia Solar (On-Grid, Off-Grid e Híbrido), Elétrica NBR-5410 e LEDs (instalação, iluminação e acabamentos em LED), Limpeza de Caixa d'Água, Manutenção e Pintura." />
+  <meta name="theme-color" content="#F3F6FC" />
   <meta name="robots" content="index, follow" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Ketec Instalações e Manutenção" />
-  <meta property="og:title" content="Ketec Instalações e Manutenção | Energia Solar, Caixa d'Água e Elétrica" />
-  <meta property="og:description" content="Projetos e execução completos em energia solar, limpeza de caixa d'água, manutenção, elétrica e pintura em toda São Paulo e Minas Gerais. Atendimento de segunda a sábado e visitas com hora marcada." />
+  <meta property="og:title" content="Ketec Instalações e Manutenção | Energia Solar, Elétrica &amp; LEDs e Acabamento" />
+  <meta property="og:description" content="Projetos e execução completos em energia solar, elétrica e iluminação LED (instalação, sancas, perfis e acabamentos em LED), limpeza de caixa d'água, manutenção e pintura em toda São Paulo e Minas Gerais." />
   <meta property="og:image" content="./assets/ketec-logo.png" />
   <meta property="og:locale" content="pt_BR" />
 
@@ -28,10 +28,10 @@
 
   <!-- Tailwind CSS via CDN (external config — zero inline scripts for strict CSP) -->
   <script src="https://cdn.tailwindcss.com" referrerpolicy="no-referrer"></script>
-  <script src="./assets/js/tailwind-config.js?v=2"></script>
+  <script src="./assets/js/tailwind-config.js?v=4"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=18" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=20" />
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-solar/25 selection:text-white preloading">
 
@@ -146,7 +146,7 @@
     </div>
 
     <!-- Floating Mobile Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden pointer-events-auto max-w-6xl mx-auto mt-2 rounded-2xl bg-[#0B1224]/96 backdrop-blur-2xl border border-cyanvolt/35 shadow-[0_24px_60px_rgba(0,0,0,0.82),0_0_26px_rgba(0,229,255,0.16)] p-3.5">
+    <div id="mobile-menu" class="hidden lg:hidden pointer-events-auto max-w-6xl mx-auto mt-2 rounded-2xl bg-white/95 backdrop-blur-2xl border border-cyanvolt/35 shadow-[0_20px_50px_rgba(15,23,42,0.16)] p-3.5">
       <div class="grid grid-cols-2 gap-2">
         <a href="#transformacao" data-nav-section="transformacao" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] px-3 py-2.5 text-xs font-medium text-slate-100"><span class="text-[10px] font-bold text-solar">01</span><span>Transformação</span></a>
         <a href="#servicos" data-nav-section="servicos" class="mobile-nav-link flex items-center gap-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] px-3 py-2.5 text-xs font-medium text-slate-100"><span class="text-[10px] font-bold text-solar">02</span><span>Serviços</span></a>
@@ -224,27 +224,50 @@
 
         <!-- Content (Anchored Lower over Video -> Smaller Editorial Copy Reveals on Scroll) -->
         <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center flex flex-col items-center mb-2 sm:mb-4">
+          <!-- Illuminated Hero Brand Emblem with Official Ketec Logo -->
+          <div
+            id="hero-logo-stage"
+            class="hero-logo-badge mb-4 sm:mb-5 inline-flex items-center gap-3 rounded-2xl backdrop-blur-xl px-4 py-2"
+          >
+            <div class="ketec-logo-wrap w-8 h-10 sm:w-9 sm:h-11 flex items-center justify-center shrink-0">
+              <img
+                src="./assets/ketec-logo.png"
+                alt="Ketec Instalações e Manutenção"
+                class="ketec-logo-img w-full h-full object-contain drop-shadow-[0_0_16px_rgba(255,140,0,0.65)]"
+                data-ketec-logo
+              />
+              <svg class="ketec-logo-fallback hidden w-8 h-8" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="94" cy="40" r="16" fill="#FF7A00" />
+                <path d="M24 22H46V64L80 26H104L64 69L108 118H82L46 76V118H24V22Z" fill="#2864A8" stroke="#22ECFF" stroke-width="3" />
+              </svg>
+            </div>
+            <div class="text-left leading-tight">
+              <span class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.18em] text-solar">Ketec Instalações &amp; Manutenção</span>
+              <span class="block text-[11px] sm:text-xs font-semibold text-slate-800">Solar &middot; Elétrica &amp; LEDs &middot; SP e MG</span>
+            </div>
+          </div>
+
           <!-- Main Bold Editorial Headline with Vibrant LED Solar Glow -->
           <h1
             id="hero-main-title"
             class="hero-stagger hero-solar-headline font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.75rem] tracking-[-0.035em] leading-[1.06] max-w-4xl"
           >
-            Energia solar, elétrica e acabamento em uma única entrega.
+            Energia solar, elétrica com LEDs e acabamento em uma única entrega.
           </h1>
 
           <!-- Expanding Glowing LED Accent Bar (Reveals on Scroll) -->
           <div
             id="hero-reveal-rule"
-            class="hero-led-rule mt-5 h-[3px] w-32 rounded-full bg-gradient-to-r from-[#FF6B00] via-[#FFD60A] to-[#00E5FF]"
+            class="hero-led-rule mt-5 h-[3px] w-32 rounded-full bg-gradient-to-r from-[#FF7A00] via-[#FFE135] to-[#22ECFF]"
             aria-hidden="true"
           ></div>
 
           <!-- Objective Subtitle (Reveals Smoothly on Scroll) -->
           <p
             id="hero-reveal-sub"
-            class="mt-4 text-sm sm:text-base lg:text-lg text-slate-100 max-w-2xl leading-relaxed drop-shadow-[0_6px_22px_rgba(0,0,0,0.9)]"
+            class="mt-4 text-sm sm:text-base lg:text-lg text-white max-w-2xl leading-relaxed drop-shadow-[0_6px_22px_rgba(10,20,40,0.88)]"
           >
-            A Ketec atende toda São Paulo e Minas Gerais com projetos residenciais, comerciais, prediais e usinas — do telhado à energia limpa.
+            A Ketec atende toda São Paulo e Minas Gerais com projetos residenciais, comerciais, prediais e usinas — da instalação de LEDs e elétrica NBR-5410 à energia limpa.
           </p>
         </div>
 
@@ -252,7 +275,7 @@
         <a
           id="hero-scroll-cue"
           href="#transformacao"
-          class="hero-stagger absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 rounded-full bg-[#0E1629]/80 backdrop-blur-md border border-solar/50 shadow-[0_0_20px_rgba(255,107,0,0.35)] px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase text-volt hover:text-white hover:border-cyanvolt transition-colors"
+          class="hero-stagger absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-solar/60 shadow-[0_8px_24px_rgba(15,23,42,0.16)] px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] uppercase text-slate-900 hover:text-solar hover:border-cyanvolt transition-colors"
         >
           <span class="led-dot led-dot-solar w-1.5 h-1.5"></span>
           <span>Role para explorar</span>
@@ -1324,15 +1347,15 @@
         <!-- Section Header + Live Telemetry Badges -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <div class="inline-flex items-center gap-2 rounded-full bg-cyanvolt/12 border border-cyanvolt/45 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-cyanvolt shadow-[0_0_20px_rgba(0,229,255,0.22)]">
+            <div class="inline-flex items-center gap-2 rounded-full bg-cyanvolt/15 border border-cyanvolt/55 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-cyanvolt shadow-[0_0_22px_rgba(34,236,255,0.28)]">
               <span class="led-dot led-dot-cyan w-2 h-2"></span>
-              <span>Elétrica de Alto Padrão &middot; NBR-5410 &amp; LED</span>
+              <span>Elétrica NBR-5410 &middot; Instalação &amp; Acabamentos em LED</span>
             </div>
             <h2 class="mt-3 font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-white">
-              Quadros elétricos, proteção DPS/DR e <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00E5FF] via-[#FFD60A] to-[#FF6B00]">iluminação LED</span> sob controle.
+              Elétrica de precisão com <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0284C7] via-[#EA580C] to-[#F96302]">instalação, iluminação e acabamentos em LED</span>.
             </h2>
-            <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
-              Acione os disjuntores do painel interativo abaixo, alterne as fitas de LED ou simule um surto elétrico para ver a proteção Ketec em ação.
+            <p class="mt-2 text-sm sm:text-base text-slate-100 max-w-2xl">
+              Projetamos e executamos quadros NBR-5410, proteção DPS/DR e soluções completas em LEDs — de perfis e fitas embutidas em sancas a spots, fachadas e automação. Teste os disjuntores e modos de LED abaixo.
             </p>
           </div>
 
@@ -1363,8 +1386,8 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-12">
             <!-- Left Visual Stage: Illuminated QDC Schematic + Canvas 2D High-Voltage Arcs -->
-            <div class="lg:col-span-7 relative bg-[#070C1B] border-b lg:border-b-0 lg:border-r border-cyanvolt/20 p-3 sm:p-4 flex flex-col justify-between min-h-[340px] sm:min-h-[410px]">
-              <div id="eletrica-svg-wrap" class="relative w-full aspect-[680/410] rounded-xl overflow-hidden bg-[#050814] border border-cyanvolt/25">
+            <div class="lg:col-span-7 relative bg-[#F8FAFC] border-b lg:border-b-0 lg:border-r border-slate-200 p-3 sm:p-4 flex flex-col justify-between min-h-[320px] sm:min-h-[410px]">
+              <div id="eletrica-svg-wrap" class="relative w-full aspect-[680/410] rounded-xl overflow-hidden bg-[#101D38] border border-cyanvolt/40 shadow-[0_12px_32px_rgba(15,23,42,0.18)]">
                 <svg
                   id="eletrica-svg"
                   class="w-full h-full block"
@@ -1376,9 +1399,9 @@
                 >
                   <defs>
                     <linearGradient id="el-panel-bg" x1="0" y1="0" x2="680" y2="410" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#070D1F" />
-                      <stop offset="55%" stop-color="#0B142C" />
-                      <stop offset="100%" stop-color="#060A17" />
+                      <stop offset="0%" stop-color="#132344" />
+                      <stop offset="55%" stop-color="#1B315C" />
+                      <stop offset="100%" stop-color="#11203D" />
                     </linearGradient>
                     <linearGradient id="el-led-bar-grad" x1="0" y1="0" x2="1" y2="0">
                       <stop id="el-led-stop-1" offset="0%" stop-color="#FF6B00" />
@@ -1502,8 +1525,9 @@
               <!-- LED Mode Selector + DPS Surge Test Action Row -->
               <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2.5">
                 <div class="inline-flex items-center gap-1.5 flex-wrap" role="radiogroup" aria-label="Escolher modo de iluminação LED do painel">
-                  <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 mr-1">Modo LED</span>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-200 mr-1">Modo LED</span>
                   <button type="button" class="led-mode-btn is-selected" data-led-mode-btn="dual" aria-pressed="true">Dual LED</button>
+                  <button type="button" class="led-mode-btn" data-led-mode-btn="warm" aria-pressed="false">LED 3000K</button>
                   <button type="button" class="led-mode-btn" data-led-mode-btn="solar" aria-pressed="false">Solar Neon</button>
                   <button type="button" class="led-mode-btn" data-led-mode-btn="cyan" aria-pressed="false">Volt Cyan</button>
                 </div>
@@ -1511,7 +1535,7 @@
                 <button
                   id="el-surge-test-btn"
                   type="button"
-                  class="inline-flex items-center gap-2 rounded-xl bg-volt/15 hover:bg-volt text-volt hover:text-obsidian border border-volt/65 px-3.5 py-2 text-xs font-display font-extrabold transition-all shadow-[0_0_18px_rgba(255,214,10,0.28)] cursor-pointer"
+                  class="inline-flex items-center gap-2 rounded-xl bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white border border-amber-400 px-3.5 py-2 text-xs font-display font-extrabold transition-all shadow-[0_6px_16px_rgba(245,158,11,0.2)] cursor-pointer"
                 >
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" />
@@ -1522,7 +1546,7 @@
             </div>
 
             <!-- Right Interactive Circuit Breaker Rack -->
-            <div class="lg:col-span-5 p-4 sm:p-6 flex flex-col justify-between gap-4 bg-[#0B1226]/90">
+            <div class="lg:col-span-5 p-4 sm:p-6 flex flex-col justify-between gap-4 bg-white">
               <div>
                 <div class="flex items-center justify-between gap-2 pb-3 border-b border-cyanvolt/20">
                   <div>
@@ -1609,10 +1633,10 @@
               </div>
 
               <!-- Live Status Feedback Strip -->
-              <div id="eletrica-surge-alert" class="rounded-xl bg-[#070D1D] border border-cyanvolt/30 px-3.5 py-3 flex items-center justify-between gap-3">
+              <div id="eletrica-surge-alert" class="rounded-xl bg-[#F1F5F9] border border-cyanvolt/30 px-3.5 py-3 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <span id="el-feedback-dot" class="led-dot led-dot-lime w-2 h-2 shrink-0"></span>
-                  <p id="el-feedback-text" class="text-xs font-medium text-slate-200 truncate">
+                  <p id="el-feedback-text" class="text-xs font-medium text-slate-100 truncate">
                     Todos os circuitos energizados e protegidos por DPS/DR.
                   </p>
                 </div>
@@ -1622,46 +1646,98 @@
           </div>
         </div>
 
+        <!-- Dedicated LED Showcase inside Electrical Section -->
+        <div class="rounded-2xl bg-surface/95 border border-volt/40 shadow-[0_0_32px_rgba(255,225,53,0.14)] p-5 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-white/[0.12]">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-volt">
+                Destaque na Parte Elétrica &middot; Soluções em LEDs
+              </p>
+              <h3 class="mt-1.5 font-display font-extrabold text-xl sm:text-2xl text-white">
+                Instalação, iluminação e acabamentos em LED de alto impacto.
+              </h3>
+            </div>
+            <span class="inline-flex items-center gap-2 rounded-full bg-volt/15 border border-volt/50 px-3 py-1 text-[11px] font-bold text-volt self-start sm:self-auto shrink-0">
+              <span class="led-dot led-dot-solar w-2 h-2"></span>
+              <span>3000K &middot; 4000K &middot; 6500K &amp; RGB</span>
+            </span>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <article class="led-feature-card p-5" style="--led-card-accent:#22ECFF;">
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-cyanvolt">01 &middot; Acabamentos em LED</p>
+              <h4 class="mt-1.5 font-display font-bold text-base text-white">Perfis &amp; Fitas Embutidas</h4>
+              <p class="mt-2 text-xs sm:text-sm text-slate-100 leading-relaxed">
+                Instalação limpa de perfis de alumínio com difusor contínuo e fitas LED em sancas de gesso, cortineiros, marcenaria, nichos e escadas.
+              </p>
+            </article>
+
+            <article class="led-feature-card p-5" style="--led-card-accent:#FFE135;">
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-volt">02 &middot; Iluminação Interna</p>
+              <h4 class="mt-1.5 font-display font-bold text-base text-white">Spots, Trilhos &amp; Painéis LED</h4>
+              <p class="mt-2 text-xs sm:text-sm text-slate-100 leading-relaxed">
+                Distribuição luminotécnica residencial e comercial com spots direcionáveis, trilhos eletrificados, pendentes e painéis de alta eficiência.
+              </p>
+            </article>
+
+            <article class="led-feature-card p-5" style="--led-card-accent:#FF7A00;">
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-solar">03 &middot; Fachadas &amp; Externo</p>
+              <h4 class="mt-1.5 font-display font-bold text-base text-white">Fachadas, Jardins &amp; IP66</h4>
+              <p class="mt-2 text-xs sm:text-sm text-slate-100 leading-relaxed">
+                Arandelas de efeito, balizadores, refletores LED blindados contra chuva e iluminação arquitetônica que valoriza muros e garagens.
+              </p>
+            </article>
+
+            <article class="led-feature-card p-5" style="--led-card-accent:#16FF9E;">
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-neonlime">04 &middot; Infra &amp; Controle</p>
+              <h4 class="mt-1.5 font-display font-bold text-base text-white">Drivers, Fontes &amp; Dimmers</h4>
+              <p class="mt-2 text-xs sm:text-sm text-slate-100 leading-relaxed">
+                Dimensionamento técnico de fontes 12V/24V escondidas e ventiladas, interruptores inteligentes, cenas dimerizáveis e circuitos dedicados NBR-5410.
+              </p>
+            </article>
+          </div>
+        </div>
+
         <!-- Electrical Specialties + Direct WhatsApp CTA Strip -->
-        <div class="rounded-2xl bg-surface/95 border border-cyanvolt/25 shadow-[0_0_30px_rgba(0,229,255,0.1)] p-6 sm:p-7">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-6 border-b border-white/[0.08]">
+        <div class="rounded-2xl bg-surface/95 border border-cyanvolt/35 shadow-[0_0_30px_rgba(34,236,255,0.14)] p-6 sm:p-7">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-6 border-b border-white/[0.12]">
             <div>
               <p class="text-xs font-display font-bold uppercase tracking-[0.14em] text-cyanvolt">Quadros NBR-5410</p>
-              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              <p class="mt-2 text-sm text-slate-100 leading-relaxed">
                 Montagem e reforma de quadros de distribuição organizados, identificados e seguros.
               </p>
             </div>
             <div>
-              <p class="text-xs font-display font-bold uppercase tracking-[0.14em] text-volt">Iluminação LED</p>
-              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-                Fitas LED, perfis embutidos, fachadas iluminadas, refletores e projetos de alto impacto.
+              <p class="text-xs font-display font-bold uppercase tracking-[0.14em] text-volt">LEDs &amp; Acabamento</p>
+              <p class="mt-2 text-sm text-slate-100 leading-relaxed">
+                Instalação completa de perfis, fitas LED, spots, sancas, fachadas e refletores sem fiação aparente.
               </p>
             </div>
             <div>
               <p class="text-xs font-display font-bold uppercase tracking-[0.14em] text-solar">Proteção DPS &amp; DR</p>
-              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              <p class="mt-2 text-sm text-slate-100 leading-relaxed">
                 Proteção contra raios, surtos na rede elétrica, fugas de corrente e aterramento técnico.
               </p>
             </div>
             <div>
               <p class="text-xs font-display font-bold uppercase tracking-[0.14em] text-neonlime">Padrão &amp; Carga</p>
-              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              <p class="mt-2 text-sm text-slate-100 leading-relaxed">
                 Troca de fiação antiga, aumento de carga, infraestrutura para carregador veicular e ar-condicionado.
               </p>
             </div>
           </div>
 
           <div class="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p class="text-sm text-slate-200">
-              Precisa modernizar sua elétrica, instalar iluminação LED ou proteger seu imóvel contra surtos em SP ou MG?
+            <p class="text-sm text-white">
+              Quer instalar LEDs (perfis, sancas, spots ou fachadas), modernizar sua elétrica ou proteger seu imóvel contra surtos em SP ou MG?
             </p>
             <a
-              href="https://wa.me/5511933251331?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ketec%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20el%C3%A9trica%20e%20ilumina%C3%A7%C3%A3o%20LED."
+              href="https://wa.me/5511933251331?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ketec%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20el%C3%A9trica%20e%20instala%C3%A7%C3%A3o%20de%20LEDs."
               target="_blank"
               rel="noopener noreferrer"
               class="btn-led-cyan inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-display font-bold text-xs sm:text-sm shrink-0"
             >
-              <span>Solicitar orçamento elétrico</span>
+              <span>Orçamento de Elétrica &amp; LEDs</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
@@ -2758,7 +2834,7 @@
             <!-- Featured Address & Stylized Map Card -->
             <div class="rounded-2xl bg-surface border border-white/[0.08] overflow-hidden">
               <!-- Real Google Maps Satellite View (Jardim Bom Jesus · Toledo - MG) -->
-              <div class="relative h-56 sm:h-64 bg-[#0C1018] border-b border-white/[0.08] overflow-hidden">
+              <div class="relative h-56 sm:h-64 bg-[#142342] border-b border-white/[0.12] overflow-hidden">
                 <iframe
                   id="ketec-satellite-map"
                   title="Mapa de satélite da Ketec Instalações e Manutenção — Rua Santa Faustina, 190, Jardim Bom Jesus, Toledo - MG"
@@ -3016,6 +3092,6 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   ></script>
-  <script src="./assets/js/main.js?v=20" defer></script>
+  <script src="./assets/js/main.js?v=21" defer></script>
 </body>
 </html>

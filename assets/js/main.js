@@ -366,10 +366,10 @@
       const sunX = width * 0.5;
       const sunY = Math.min(200, height * 0.22);
       cachedGlow = ctx.createRadialGradient(sunX, sunY, 12, sunX, sunY, Math.max(width * 0.45, 280));
-      cachedGlow.addColorStop(0, 'rgba(255, 115, 0, 0.24)');
-      cachedGlow.addColorStop(0.42, 'rgba(255, 200, 0, 0.08)');
-      cachedGlow.addColorStop(0.75, 'rgba(0, 229, 255, 0.04)');
-      cachedGlow.addColorStop(1, 'rgba(6, 9, 20, 0)');
+      cachedGlow.addColorStop(0, 'rgba(255, 138, 0, 0.28)');
+      cachedGlow.addColorStop(0.42, 'rgba(255, 218, 53, 0.12)');
+      cachedGlow.addColorStop(0.75, 'rgba(34, 236, 255, 0.08)');
+      cachedGlow.addColorStop(1, 'rgba(16, 29, 54, 0)');
     };
 
     const spawn = (initial = false) => {
@@ -2285,18 +2285,18 @@
       },
       {
         num: '07',
-        tag: 'Normas NBR',
-        title: 'Elétrica & LED',
-        desc: 'Quadros NBR-5410, projetos de iluminação LED, dimensionamento de carga e cabeamento seguro.',
+        tag: 'Elétrica & LEDs',
+        title: 'LEDs & Elétrica',
+        desc: 'Instalação, iluminação e acabamentos em LED: perfis embutidos, fitas em sancas, spots, fachadas e quadros NBR-5410.',
         img: './assets/services/eletrica.jpg',
         href: '#eletrica',
         accent: 'cyan',
       },
       {
         num: '08',
-        tag: 'Proteção',
-        title: 'Infra & DPS',
-        desc: 'Proteção contra surtos (DPS), DR, aterramento e eletrodutos alinhados com precisão.',
+        tag: 'Proteção & Infra',
+        title: 'DPS, DR & Drivers',
+        desc: 'Proteção contra surtos (DPS), DR, aterramento, fontes LED ventiladas e eletrodutos alinhados com precisão.',
         img: './assets/services/protecao-eletrica.jpg',
         href: '#eletrica',
         accent: 'cyan',
@@ -3070,9 +3070,10 @@
     };
 
     const LED_THEMES = {
-      dual: ['#FF6B00', '#FFD60A', '#00E5FF'],
-      solar: ['#FF5500', '#FF8C00', '#FFD60A'],
-      cyan: ['#00E5FF', '#38BDF8', '#00FF94'],
+      dual: ['#FF7A00', '#FFE135', '#22ECFF'],
+      warm: ['#FFF3C4', '#FFD57E', '#FF9F1C'],
+      solar: ['#FF5E00', '#FF9500', '#FFE135'],
+      cyan: ['#22ECFF', '#38BDF8', '#16FF9E'],
     };
 
     const sparks = [];

@@ -1,25 +1,37 @@
 /* ==========================================================================
-   KETEC INSTALAÇÕES E MANUTENÇÃO — HIGH-VOLTAGE LED & ELECTRIC SOLAR
-   Palette: #060914 | #0E1629 | #FF6B00 | #FFD60A | #00E5FF | #00FF94
+   KETEC INSTALAÇÕES E MANUTENÇÃO — BRIGHT DAYLIGHT SOLAR, ELÉTRICA & LED
+   Palette: #F3F6FC | #FFFFFF | #0F172A | #F96302 | #0284C7 | #00E5FF | #059669
    ========================================================================== */
 
 :root {
-  --bg-obsidian: #060914;
-  --bg-surface: #0e1629;
-  --bg-surface-lit: #131e38;
-  --border-hairline: rgba(0, 229, 255, 0.16);
-  --accent-solar: #ff6b00;
-  --accent-solar-bright: #ff9e00;
-  --accent-volt: #ffd60a;
-  --accent-cyan: #00e5ff;
-  --accent-lime: #00ff94;
+  --bg-obsidian: #f3f6fc;
+  --bg-surface: #ffffff;
+  --bg-surface-lit: #f8fafc;
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #475569;
+  --border-hairline: rgba(15, 23, 42, 0.11);
+  --accent-solar: #f96302;
+  --accent-solar-bright: #ff9500;
+  --accent-volt: #d97706;
+  --accent-cyan: #0284c7;
+  --accent-cyan-led: #00d4ff;
+  --accent-lime: #059669;
+  --accent-warm-led: #f59e0b;
 }
 
-/* Base Safety, Ambient Electric Grid & Overflow Control */
+/* Base Safety, Bright Daylight Ambient Wash & Overflow Control (60fps) */
 html,
 body {
   background-color: var(--bg-obsidian);
-  color: #f8fafc;
+  color: var(--ink-primary);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+main,
+section,
+footer {
   overflow-x: clip;
   max-width: 100%;
 }
@@ -27,39 +39,126 @@ body {
 body {
   background-color: var(--bg-obsidian);
   background-image:
-    radial-gradient(circle at 18% 0%, rgba(255, 107, 0, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 82% 18%, rgba(0, 229, 255, 0.12) 0%, transparent 45%);
+    radial-gradient(ellipse 68% 36% at 14% 0%, rgba(255, 122, 0, 0.14) 0%, transparent 56%),
+    radial-gradient(ellipse 64% 36% at 86% 10%, rgba(0, 194, 255, 0.14) 0%, transparent 56%);
   background-repeat: no-repeat;
+}
+
+/* Light-Theme Semantic Typography & Surface Contrast Mapping */
+main > section:not(#hero) .text-white:not(.keep-white),
+header .text-white:not(.keep-white),
+footer .text-white:not(.keep-white),
+#preloader .text-white {
+  color: #0f172a !important;
+}
+
+main > section:not(#hero) .text-zinc-100,
+main > section:not(#hero) .text-zinc-200,
+main > section:not(#hero) .text-slate-100,
+main > section:not(#hero) .text-slate-200,
+header .text-zinc-200,
+header .text-slate-100,
+#sound-toggle-btn {
+  color: #1e293b !important;
+}
+
+main > section:not(#hero) .text-zinc-300,
+main > section:not(#hero) .text-slate-300,
+header .text-slate-300 {
+  color: #334155 !important;
+}
+
+main > section:not(#hero) .text-zinc-400,
+main > section:not(#hero) .text-zinc-500,
+main > section:not(#hero) .text-slate-400,
+header .text-zinc-400,
+footer .text-zinc-400,
+footer .text-zinc-500 {
+  color: #475569 !important;
+}
+
+main > section:not(#hero) .border-white\/\[0\.08\],
+main > section:not(#hero) .border-white\/\[0\.1\],
+main > section:not(#hero) .border-white\/\[0\.12\],
+footer.border-white\/\[0\.08\] {
+  border-color: rgba(15, 23, 42, 0.11) !important;
+}
+
+main > section:not(#hero) .bg-white\/10,
+#preloader .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+main > section:not(#hero) .bg-white\/\[0\.04\],
+main > section:not(#hero) .bg-white\/\[0\.05\],
+main > section:not(#hero) .bg-white\/\[0\.06\],
+header .bg-white\/\[0\.04\] {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+}
+
+main > section:not(#hero) .bg-surface,
+main > section:not(#hero) .bg-surface\/95,
+main > section:not(#hero) .bg-surface\/85,
+main > section:not(#hero) .bg-surface\/70 {
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+}
+
+/* Keep White Text Inside Dark Photo Cards, Dark SVG Displays & Solid CTA Buttons */
+.morph-card-front *,
+.morph-card-back .morph-card-back-title {
+  color: #ffffff !important;
+}
+
+.morph-card-back .morph-card-back-desc {
+  color: #e2e8f0 !important;
+}
+
+.morph-card-num {
+  color: #ff9e00 !important;
+}
+
+.morph-card-num.is-cyan,
+.morph-card-back.is-cyan .morph-card-back-tag,
+.morph-card-back.is-cyan .morph-card-back-cta {
+  color: #00e5ff !important;
+}
+
+.morph-card-back-tag {
+  color: #ffd60a !important;
+}
+
+.morph-card-back-cta {
+  color: #ff9e00 !important;
 }
 
 body.preloading {
   overflow: hidden;
 }
 
-/* Glowing Electric Scrollbar */
+/* Glowing Electric Scrollbar (Light Track) */
 ::-webkit-scrollbar {
   width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #060914;
+  background: #e2e8f0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #ff6b00 0%, #ffd60a 50%, #00e5ff 100%);
+  background: linear-gradient(180deg, #f96302 0%, #ffb020 50%, #00c2ff 100%);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #ff8800 0%, #00e5ff 100%);
+  background: linear-gradient(180deg, #ff7a00 0%, #0284c7 100%);
 }
 
 /* ==========================================================================
-   LED LIGHT STRIPS, ELECTRIC DIVIDERS & GLOWING CTAs (GPU-LIGHTWEIGHT)
+   LED LIGHT STRIPS, ELECTRIC DIVIDERS & GLOWING CTAs (LIGHT THEME)
    ========================================================================== */
 .led-section {
   position: relative;
-  border-top: 1px solid rgba(255, 107, 0, 0.36) !important;
+  border-top: 1px solid rgba(249, 99, 2, 0.25) !important;
 }
 
 .led-section::before {
@@ -68,41 +167,41 @@ body.preloading {
   top: -1px;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 3px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 107, 0, 0.35) 15%,
+    rgba(249, 99, 2, 0.35) 14%,
     #ff6b00 36%,
-    #ffd60a 50%,
-    #00e5ff 64%,
-    rgba(0, 229, 255, 0.35) 85%,
+    #ffb703 50%,
+    #00c2ff 64%,
+    rgba(0, 194, 255, 0.35) 86%,
     transparent 100%
   );
-  box-shadow: 0 0 12px rgba(255, 107, 0, 0.65);
+  box-shadow: 0 2px 14px rgba(255, 107, 0, 0.42);
   pointer-events: none;
   z-index: 25;
 }
 
 .led-section-cyan {
-  border-top-color: rgba(0, 229, 255, 0.44) !important;
+  border-top-color: rgba(2, 132, 199, 0.28) !important;
 }
 
 .led-section-cyan::before {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 229, 255, 0.35) 15%,
-    #00e5ff 42%,
-    #ffffff 50%,
-    #00ff94 60%,
-    rgba(0, 229, 255, 0.35) 85%,
+    rgba(2, 132, 199, 0.3) 14%,
+    #00b4ff 40%,
+    #00e5ff 50%,
+    #10b981 62%,
+    rgba(2, 132, 199, 0.3) 86%,
     transparent 100%
   );
-  box-shadow: 0 0 14px rgba(0, 229, 255, 0.72);
+  box-shadow: 0 2px 14px rgba(0, 180, 255, 0.45);
 }
 
-/* Preloader LED Halo & Electric Charge */
+/* Preloader LED Halo & Electric Charge (Bright Background) */
 .preloader-led-ring {
   position: relative;
 }
@@ -110,48 +209,47 @@ body.preloading {
 .preloader-led-ring::before {
   content: '';
   position: absolute;
-  inset: -14px;
+  inset: -16px;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(255, 107, 0, 0.45) 0%, rgba(0, 229, 255, 0.22) 55%, transparent 72%);
+  background: radial-gradient(circle, rgba(255, 122, 0, 0.32) 0%, rgba(0, 194, 255, 0.22) 55%, transparent 74%);
   pointer-events: none;
 }
 
 #preloader-bar {
-  background: linear-gradient(90deg, #ff6b00 0%, #ffd60a 55%, #00e5ff 100%);
-  box-shadow: 0 0 12px rgba(255, 107, 0, 0.85);
+  background: linear-gradient(90deg, #f96302 0%, #ffb703 55%, #00c2ff 100%);
+  box-shadow: 0 0 12px rgba(249, 99, 2, 0.55);
 }
 
 /* Glowing High-Voltage Buttons */
 .btn-led-solar {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #ff5500 0%, #ff7b00 50%, #ffb703 100%);
-  color: #060914;
-  border: 1px solid rgba(255, 224, 102, 0.65);
-  box-shadow: 0 0 18px rgba(255, 107, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  background: linear-gradient(135deg, #f95700 0%, #ff7b00 52%, #ffa600 100%);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 186, 66, 0.7);
+  box-shadow: 0 8px 24px rgba(249, 99, 2, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.4);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-led-solar:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 26px rgba(255, 120, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 30px rgba(249, 99, 2, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .btn-led-cyan {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(0, 229, 255, 0.2) 0%, rgba(0, 180, 255, 0.32) 100%);
-  color: #e0fbff;
-  border: 1px solid rgba(0, 229, 255, 0.72);
-  box-shadow: 0 0 16px rgba(0, 229, 255, 0.32);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+  background: linear-gradient(135deg, #0284c7 0%, #00a8e8 100%);
+  color: #ffffff !important;
+  border: 1px solid rgba(56, 189, 248, 0.75);
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .btn-led-cyan:hover {
   transform: translateY(-2px);
-  background: linear-gradient(135deg, #00e5ff 0%, #38bdf8 100%);
-  color: #060914;
-  box-shadow: 0 0 26px rgba(0, 229, 255, 0.72);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 28px rgba(0, 180, 255, 0.48);
 }
 
 /* Pulsing Status LED Dot (Opacity-only for GPU compositing) */
@@ -162,18 +260,18 @@ body.preloading {
 }
 
 .led-dot-solar {
-  background-color: #ff7b00;
-  box-shadow: 0 0 8px #ff6b00;
+  background-color: #ff6b00;
+  box-shadow: 0 0 8px rgba(255, 107, 0, 0.85);
 }
 
 .led-dot-cyan {
-  background-color: #00e5ff;
-  box-shadow: 0 0 8px #00e5ff;
+  background-color: #00b4ff;
+  box-shadow: 0 0 8px rgba(0, 180, 255, 0.85);
 }
 
 .led-dot-lime {
-  background-color: #00ff94;
-  box-shadow: 0 0 8px #00ff94;
+  background-color: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
 }
 
 @keyframes ledDotBlink {
@@ -182,10 +280,11 @@ body.preloading {
 }
 
 /* ==========================================================================
-   HERO BACKGROUND VIDEO & RADIANT ELECTRIC SOLAR SCRIM
+   HERO BACKGROUND VIDEO & BRIGHT DAYLIGHT TRANSITION SCRIM
    ========================================================================== */
 .hero-bg-video {
-  opacity: 0.9;
+  opacity: 0.96;
+  filter: brightness(1.12) contrast(1.04) saturate(1.14);
   transform: scale(1.015);
   transition: opacity 0.6s ease;
   will-change: transform;
@@ -193,38 +292,47 @@ body.preloading {
 
 .hero-video-scrim {
   background:
-    radial-gradient(ellipse 74% 54% at 50% 34%, rgba(255, 107, 0, 0.2) 0%, rgba(0, 229, 255, 0.08) 48%, rgba(6, 9, 20, 0.56) 100%),
-    linear-gradient(180deg, rgba(6, 9, 20, 0.44) 0%, rgba(6, 9, 20, 0.06) 34%, rgba(6, 9, 20, 0.56) 74%, #060914 100%);
+    radial-gradient(ellipse 76% 56% at 50% 34%, rgba(255, 140, 0, 0.2) 0%, rgba(0, 194, 255, 0.12) 48%, rgba(15, 23, 42, 0.32) 100%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.24) 0%, rgba(15, 23, 42, 0.08) 40%, rgba(15, 23, 42, 0.52) 78%, #f3f6fc 100%);
+}
+
+.hero-logo-badge {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(249, 99, 2, 0.45);
+  box-shadow:
+    0 12px 32px rgba(15, 23, 42, 0.24),
+    0 0 22px rgba(255, 122, 0, 0.28);
 }
 
 .hero-solar-headline {
-  background: linear-gradient(180deg, #ffffff 0%, #ffe66d 38%, #ff8c00 76%, #ff5500 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #fff4b8 42%, #ff9d1c 80%, #ff6b00 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 6px 20px rgba(15, 23, 42, 0.85));
 }
 
 .hero-led-rule {
-  box-shadow: 0 0 12px rgba(255, 107, 0, 0.85);
+  box-shadow: 0 0 14px rgba(255, 122, 0, 0.85);
 }
 
 /* ==========================================================================
-   FLOATING GLASS NAVIGATION BAR WITH LED RIM & NEON ACTIVE PILL
+   FLOATING FROSTED LIGHT GLASS NAVIGATION BAR WITH LED RIM
    ========================================================================== */
 .nav-shell {
-  background: rgba(10, 16, 32, 0.9) !important;
-  border-color: rgba(0, 229, 255, 0.28) !important;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 158, 0, 0.34) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(2, 132, 199, 0.28) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
 }
 
 #site-header.is-scrolled .nav-shell {
-  background: rgba(8, 13, 28, 0.95) !important;
-  border-color: rgba(255, 107, 0, 0.44) !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(249, 99, 2, 0.42) !important;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 0 18px rgba(249, 99, 2, 0.14) !important;
 }
 
 #nav-scroll-progress {
-  box-shadow: 0 0 8px rgba(255, 107, 0, 0.85);
+  box-shadow: 0 0 10px rgba(249, 99, 2, 0.72);
 }
 
 .nav-active-pill {
@@ -234,9 +342,9 @@ body.preloading {
   left: 0;
   width: 0;
   border-radius: 0.55rem;
-  background: linear-gradient(135deg, rgba(255, 107, 0, 0.28) 0%, rgba(255, 184, 0, 0.18) 100%);
-  border: 1px solid rgba(255, 136, 0, 0.8);
-  box-shadow: 0 0 12px rgba(255, 107, 0, 0.42);
+  background: linear-gradient(135deg, rgba(249, 99, 2, 0.16) 0%, rgba(255, 184, 0, 0.18) 100%);
+  border: 1px solid rgba(249, 99, 2, 0.65);
+  box-shadow: 0 0 12px rgba(249, 99, 2, 0.22);
   opacity: 0;
   transition:
     transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
@@ -250,21 +358,22 @@ body.preloading {
 }
 
 .nav-active-pill.is-cyan {
-  background: linear-gradient(135deg, rgba(0, 229, 255, 0.26) 0%, rgba(0, 255, 148, 0.14) 100%);
-  border-color: rgba(0, 229, 255, 0.85);
-  box-shadow: 0 0 12px rgba(0, 229, 255, 0.48);
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.16) 0%, rgba(0, 212, 255, 0.18) 100%);
+  border-color: rgba(2, 132, 199, 0.68);
+  box-shadow: 0 0 12px rgba(2, 132, 199, 0.24);
 }
 
 .nav-link.is-active {
-  color: #ffffff;
-  text-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+  color: #0f172a !important;
+  font-weight: 700;
+  text-shadow: none;
 }
 
 .mobile-nav-link.is-active {
-  background-color: rgba(255, 107, 0, 0.2);
-  border-color: rgba(255, 120, 0, 0.72);
-  box-shadow: 0 0 16px rgba(255, 107, 0, 0.28);
-  color: #ffffff;
+  background-color: rgba(249, 99, 2, 0.14);
+  border-color: rgba(249, 99, 2, 0.65);
+  box-shadow: 0 4px 12px rgba(249, 99, 2, 0.16);
+  color: #0f172a !important;
 }
 
 /* ==========================================================================
@@ -289,13 +398,13 @@ body.preloading {
 #paint-scene-frame,
 #process-scene-frame,
 #eco-story-frame {
-  border-color: rgba(255, 107, 0, 0.42) !important;
-  box-shadow: 0 0 22px rgba(255, 107, 0, 0.18), 0 12px 32px rgba(0, 0, 0, 0.5);
+  border-color: rgba(249, 99, 2, 0.42) !important;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 0 22px rgba(249, 99, 2, 0.16);
 }
 
 #water-scene-frame {
-  border-color: rgba(0, 229, 255, 0.48) !important;
-  box-shadow: 0 0 22px rgba(0, 229, 255, 0.2), 0 12px 32px rgba(0, 0, 0, 0.5);
+  border-color: rgba(2, 132, 199, 0.48) !important;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 0 22px rgba(2, 132, 199, 0.18);
 }
 
 #scene-frame {
@@ -312,9 +421,10 @@ body.preloading {
   text-align: left;
   padding: 0.6rem 0.75rem;
   border-radius: 0.75rem;
-  background: linear-gradient(155deg, rgba(19, 30, 56, 0.92) 0%, rgba(10, 16, 32, 0.96) 100%);
-  border: 1px solid rgba(0, 229, 255, 0.18);
-  color: #cbd5e1;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  color: #334155;
   min-width: 0;
   transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
   cursor: pointer;
@@ -328,7 +438,7 @@ body.preloading {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background-color: rgba(148, 163, 184, 0.35);
+  background-color: rgba(100, 116, 139, 0.35);
   transition: background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -336,50 +446,63 @@ body.preloading {
   .stage-card-btn {
     align-items: center;
     text-align: center;
-    padding: 0.45rem 0.35rem;
+    padding: 0.42rem 0.25rem;
   }
 
   .stage-card-btn::after {
-    top: 0.35rem;
-    right: 0.35rem;
+    top: 0.3rem;
+    right: 0.3rem;
     width: 5px;
     height: 5px;
   }
 
   .stage-card-title {
-    font-size: 0.68rem;
+    font-size: 0.64rem;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 375px) {
+  .stage-card-btn {
+    padding: 0.36rem 0.18rem;
+  }
+
+  .stage-card-num {
+    font-size: 0.62rem;
+  }
+
+  .stage-card-title {
+    font-size: 0.58rem;
   }
 }
 
 .stage-card-btn:hover {
-  border-color: rgba(255, 136, 0, 0.55);
-  box-shadow: 0 0 18px rgba(255, 107, 0, 0.18);
-  color: #ffffff;
+  border-color: rgba(249, 99, 2, 0.55);
+  box-shadow: 0 6px 18px rgba(249, 99, 2, 0.14);
+  color: #0f172a;
   transform: translateY(-1px);
 }
 
 .stage-card-btn.is-active {
-  background: linear-gradient(145deg, rgba(255, 107, 0, 0.24) 0%, rgba(255, 158, 0, 0.1) 100%);
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
   border-color: var(--accent-solar);
-  box-shadow:
-    0 0 22px rgba(255, 107, 0, 0.38),
-    inset 0 1px 0 rgba(255, 224, 102, 0.4);
-  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(249, 99, 2, 0.22);
+  color: #0f172a;
 }
 
 .stage-card-btn.is-active::after {
-  background-color: #ffd60a;
-  box-shadow: 0 0 8px #ffd60a, 0 0 16px #ff6b00;
+  background-color: #f96302;
+  box-shadow: 0 0 8px #ff7a00;
 }
 
 .stage-card-btn.is-completed {
-  border-color: rgba(0, 255, 148, 0.32);
-  color: #f1f5f9;
+  border-color: rgba(5, 150, 105, 0.35);
+  color: #0f172a;
 }
 
 .stage-card-btn.is-completed::after {
-  background-color: #00ff94;
-  box-shadow: 0 0 8px rgba(0, 255, 148, 0.75);
+  background-color: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
 }
 
 .stage-card-num {
@@ -387,12 +510,12 @@ body.preloading {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .stage-card-btn.is-active .stage-card-num {
-  color: #ffd60a;
-  text-shadow: 0 0 10px rgba(255, 214, 10, 0.65);
+  color: #ea580c;
+  text-shadow: none;
 }
 
 .stage-card-title {
@@ -468,18 +591,18 @@ body.preloading {
 }
 
 /* ==========================================================================
-   SERVICES CARD HOVER WITH LED GLOW
+   SERVICES CARD HOVER WITH LED GLOW (LIGHT THEME)
    ========================================================================== */
 .service-item {
-  background: linear-gradient(155deg, rgba(16, 26, 48, 0.94) 0%, rgba(10, 16, 32, 0.96) 100%);
-  border-color: rgba(0, 229, 255, 0.18);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
   transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .service-item:hover {
-  border-color: rgba(255, 107, 0, 0.68);
-  box-shadow: 0 0 26px rgba(255, 107, 0, 0.24), 0 14px 36px rgba(0, 0, 0, 0.5);
+  border-color: rgba(249, 99, 2, 0.62);
+  box-shadow: 0 12px 30px rgba(249, 99, 2, 0.16), 0 8px 24px rgba(15, 23, 42, 0.08);
   transform: translateY(-3px);
 }
 
@@ -499,8 +622,8 @@ body.preloading {
 
 .services-morph-aura {
   background:
-    radial-gradient(ellipse 58% 46% at 50% 48%, rgba(255, 107, 0, 0.24) 0%, transparent 68%),
-    radial-gradient(ellipse 52% 40% at 50% 78%, rgba(0, 229, 255, 0.2) 0%, transparent 70%);
+    radial-gradient(ellipse 58% 46% at 50% 48%, rgba(255, 122, 0, 0.15) 0%, transparent 68%),
+    radial-gradient(ellipse 52% 40% at 50% 78%, rgba(0, 180, 255, 0.15) 0%, transparent 70%);
 }
 
 #services-morph-stage {
@@ -567,9 +690,9 @@ body.preloading {
 }
 
 .morph-card-front {
-  background-color: #0e1629;
-  border: 1px solid rgba(255, 158, 0, 0.42);
-  box-shadow: 0 0 18px rgba(255, 107, 0, 0.22), 0 14px 32px rgba(0, 0, 0, 0.62);
+  background-color: #192c4f;
+  border: 1px solid rgba(255, 176, 32, 0.58);
+  box-shadow: 0 0 20px rgba(255, 122, 0, 0.28), 0 14px 32px rgba(8, 17, 34, 0.52);
 }
 
 .morph-card-front img {
@@ -582,7 +705,7 @@ body.preloading {
 .morph-card-front-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(6, 9, 20, 0.05) 0%, rgba(6, 9, 20, 0.2) 50%, rgba(6, 9, 20, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(16, 29, 54, 0.04) 0%, rgba(16, 29, 54, 0.18) 50%, rgba(16, 29, 54, 0.88) 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -614,9 +737,9 @@ body.preloading {
 }
 
 .morph-card-back {
-  background: linear-gradient(155deg, #162340 0%, #091022 100%);
-  border: 1.5px solid rgba(255, 107, 0, 0.85);
-  box-shadow: 0 0 26px rgba(255, 107, 0, 0.45), inset 0 0 16px rgba(255, 107, 0, 0.16);
+  background: linear-gradient(155deg, #243f70 0%, #152646 100%);
+  border: 1.5px solid rgba(255, 138, 0, 0.9);
+  box-shadow: 0 0 26px rgba(255, 122, 0, 0.48), inset 0 0 18px rgba(255, 160, 32, 0.18);
   transform: rotateY(180deg);
   display: flex;
   flex-direction: column;
@@ -698,20 +821,20 @@ body.preloading {
 }
 
 .water-pill.is-active {
-  background: linear-gradient(145deg, rgba(0, 229, 255, 0.24) 0%, rgba(0, 180, 255, 0.1) 100%);
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 22px rgba(0, 229, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.22);
+  color: #0f172a;
 }
 
 .water-pill.is-active::after {
-  background-color: #00e5ff;
-  box-shadow: 0 0 8px #00e5ff, 0 0 16px #00e5ff;
+  background-color: #0284c7;
+  box-shadow: 0 0 8px #00c2ff;
 }
 
 .water-pill.is-active .stage-card-num {
   color: var(--accent-cyan);
-  text-shadow: 0 0 10px rgba(0, 229, 255, 0.72);
+  text-shadow: none;
 }
 
 .stink-wave {
@@ -826,7 +949,7 @@ body.preloading {
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: #a1a1aa;
+  color: #475569;
   background: transparent;
   border: 1px solid transparent;
   white-space: nowrap;
@@ -835,15 +958,15 @@ body.preloading {
 }
 
 .paint-finish-btn:hover {
-  color: #f4f4f5;
-  background: rgba(255, 255, 255, 0.05);
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.06);
 }
 
 .paint-finish-btn.is-selected {
-  color: #fef3c7;
-  background: rgba(249, 115, 22, 0.16);
-  border-color: rgba(249, 115, 22, 0.48);
-  box-shadow: 0 0 18px rgba(249, 115, 22, 0.18);
+  color: #c2410c;
+  background: rgba(249, 99, 2, 0.14);
+  border-color: rgba(249, 99, 2, 0.55);
+  box-shadow: 0 2px 10px rgba(249, 99, 2, 0.16);
 }
 
 .paint-swatch {
@@ -852,7 +975,7 @@ body.preloading {
   border-radius: 999px;
   background-color: var(--swatch, #e06d3b);
   border: 2px solid transparent;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.18);
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   cursor: pointer;
 }
@@ -862,8 +985,8 @@ body.preloading {
 }
 
 .paint-swatch.is-selected {
-  border-color: #ffffff;
-  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.45);
+  border-color: #0f172a;
+  box-shadow: 0 0 0 2px rgba(249, 99, 2, 0.45);
   transform: scale(1.12);
 }
 
@@ -1001,52 +1124,52 @@ body.preloading {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #a1a1aa;
+  color: #475569;
   transition: background-color 0.2s ease, color 0.2s ease;
   cursor: pointer;
 }
 
 .eco-horizon-btn:hover {
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .eco-horizon-btn.is-active {
   background-color: var(--accent-solar);
-  color: #09090b;
+  color: #ffffff;
 }
 
 .eco-chip {
   padding: 0.6rem 0.5rem;
   border-radius: 0.65rem;
-  background-color: #09090b;
-  border: 1px solid var(--border-hairline);
-  color: #a1a1aa;
+  background-color: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: #334155;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   text-align: center;
   transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
   cursor: pointer;
 }
 
 .eco-chip:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #f4f4f5;
+  border-color: rgba(249, 99, 2, 0.5);
+  color: #0f172a;
 }
 
 .eco-chip.is-selected {
-  background-color: rgba(249, 115, 22, 0.12);
+  background-color: #fff7ed;
   border-color: var(--accent-solar);
-  color: #ffffff;
+  color: #c2410c;
 }
 
 .eco-step-btn {
   width: 2rem;
   height: 2rem;
   border-radius: 0.55rem;
-  background-color: #09090b;
-  border: 1px solid var(--border-hairline);
-  color: #e4e4e7;
+  background-color: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  color: #0f172a;
   font-size: 1rem;
   line-height: 1;
   display: inline-flex;
@@ -1064,19 +1187,20 @@ body.preloading {
 .eco-preset-btn {
   padding: 0.35rem 0.72rem;
   border-radius: 999px;
-  background-color: #09090b;
-  border: 1px solid var(--border-hairline);
-  color: #a1a1aa;
+  background-color: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: #334155;
   font-size: 0.74rem;
-  font-weight: 500;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  font-weight: 600;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
   cursor: pointer;
 }
 
 .eco-preset-btn:hover,
 .eco-preset-btn.is-active {
   border-color: var(--accent-solar);
-  color: #ffffff;
+  background-color: #fff7ed;
+  color: #c2410c;
 }
 
 /* Editorial Hairline Range Input */
@@ -1089,8 +1213,8 @@ body.preloading {
     90deg,
     var(--accent-solar) 0%,
     var(--accent-solar) var(--eco-pct, 6%),
-    rgba(255, 255, 255, 0.1) var(--eco-pct, 6%),
-    rgba(255, 255, 255, 0.1) 100%
+    rgba(15, 23, 42, 0.12) var(--eco-pct, 6%),
+    rgba(15, 23, 42, 0.12) 100%
   );
   outline: none;
   cursor: pointer;
@@ -1103,8 +1227,8 @@ body.preloading {
   height: 22px;
   border-radius: 999px;
   background-color: var(--accent-solar);
-  border: 3px solid #09090b;
-  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.7);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(249, 99, 2, 0.55);
   transition: transform 0.15s ease;
 }
 
@@ -1117,8 +1241,8 @@ body.preloading {
   height: 22px;
   border-radius: 999px;
   background-color: var(--accent-solar);
-  border: 3px solid #09090b;
-  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.7);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(249, 99, 2, 0.55);
   cursor: pointer;
 }
 
@@ -1197,7 +1321,7 @@ body.preloading {
    VL TECH AGENCY CREDIT SIGNATURE (CENTERED IN FOOTER)
    ========================================================================== */
 .vl-tech-credit-center {
-  color: rgba(250, 250, 250, 0.78);
+  color: #334155;
 }
 
 .vl-tech-credit-link {
@@ -1522,32 +1646,67 @@ body.preloading {
 }
 
 #eletrica[data-led-mode='dual'] {
-  --el-led-primary: #00e5ff;
-  --el-led-secondary: #ff6b00;
-  --el-led-glow: rgba(255, 107, 0, 0.48);
-  --el-led-glow-soft: rgba(0, 229, 255, 0.22);
+  --el-led-primary: #22ecff;
+  --el-led-secondary: #ff7a00;
+  --el-led-glow: rgba(255, 122, 0, 0.52);
+  --el-led-glow-soft: rgba(34, 236, 255, 0.26);
+}
+
+#eletrica[data-led-mode='warm'] {
+  --el-led-primary: #ffd57e;
+  --el-led-secondary: #ff9f1c;
+  --el-led-glow: rgba(255, 213, 126, 0.58);
+  --el-led-glow-soft: rgba(255, 183, 3, 0.24);
 }
 
 .eletrica-ambient-bg {
   background:
-    radial-gradient(ellipse 56% 42% at 22% 28%, var(--el-led-glow-soft) 0%, transparent 72%),
-    radial-gradient(ellipse 52% 42% at 80% 72%, rgba(255, 107, 0, 0.18) 0%, transparent 72%);
+    radial-gradient(ellipse 60% 46% at 22% 24%, var(--el-led-glow-soft) 0%, transparent 72%),
+    radial-gradient(ellipse 56% 46% at 80% 72%, rgba(255, 138, 0, 0.12) 0%, transparent 72%);
   transition: background 0.45s ease;
 }
 
 .eletrica-panel-shell {
   position: relative;
+  background: #ffffff;
   border-color: var(--el-led-primary);
-  box-shadow: 0 0 24px var(--el-led-glow-soft), 0 16px 40px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.12), 0 0 24px var(--el-led-glow-soft);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .eletrica-led-tube-top {
-  height: 3px;
+  height: 4px;
   width: 100%;
   background: linear-gradient(90deg, var(--el-led-secondary) 0%, var(--el-led-primary) 50%, var(--el-led-secondary) 100%);
-  box-shadow: 0 0 12px var(--el-led-glow);
+  box-shadow: 0 2px 14px var(--el-led-glow);
   transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.led-feature-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.led-feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--led-card-accent, #0284c7) 0%, #ff9500 55%, transparent 100%);
+  opacity: 0.95;
+}
+
+.led-feature-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--led-card-accent, #0284c7);
+  box-shadow: 0 14px 32px rgba(2, 132, 199, 0.16), 0 8px 20px rgba(15, 23, 42, 0.06);
 }
 
 .eletrica-breaker-btn {
@@ -1558,8 +1717,8 @@ body.preloading {
   width: 100%;
   padding: 0.78rem 0.9rem;
   border-radius: 0.9rem;
-  background: linear-gradient(155deg, rgba(16, 26, 48, 0.96) 0%, rgba(9, 14, 28, 0.98) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.12);
   text-align: left;
   cursor: pointer;
   transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.2s ease, background 0.24s ease;
@@ -1567,13 +1726,13 @@ body.preloading {
 
 .eletrica-breaker-btn:hover {
   transform: translateY(-1px);
-  border-color: rgba(0, 229, 255, 0.55);
+  border-color: rgba(2, 132, 199, 0.55);
 }
 
 .eletrica-breaker-btn.is-on {
-  border-color: var(--breaker-accent, #00e5ff);
-  background: linear-gradient(155deg, rgba(20, 35, 64, 0.98) 0%, rgba(10, 17, 34, 0.98) 100%);
-  box-shadow: 0 0 22px var(--breaker-glow, rgba(0, 229, 255, 0.24)), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  border-color: var(--breaker-accent, #0284c7);
+  background: #ffffff;
+  box-shadow: 0 6px 18px var(--breaker-glow, rgba(2, 132, 199, 0.16));
 }
 
 .breaker-led-indicator {
@@ -1581,14 +1740,14 @@ body.preloading {
   height: 8px;
   border-radius: 999px;
   background-color: #ef4444;
-  box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.45);
   transition: background-color 0.22s ease, box-shadow 0.22s ease;
   flex-shrink: 0;
 }
 
 .eletrica-breaker-btn.is-on .breaker-led-indicator {
-  background-color: #00ff94;
-  box-shadow: 0 0 10px #00ff94, 0 0 18px rgba(0, 255, 148, 0.9);
+  background-color: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
 }
 
 .breaker-switch-track {
@@ -1596,17 +1755,17 @@ body.preloading {
   width: 44px;
   height: 24px;
   border-radius: 999px;
-  background-color: #090e1a;
-  border: 1px solid rgba(148, 163, 184, 0.35);
+  background-color: #e2e8f0;
+  border: 1px solid rgba(15, 23, 42, 0.18);
   padding: 2px;
   transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
   flex-shrink: 0;
 }
 
 .eletrica-breaker-btn.is-on .breaker-switch-track {
-  background-color: rgba(0, 229, 255, 0.16);
-  border-color: var(--breaker-accent, #00e5ff);
-  box-shadow: 0 0 12px var(--breaker-glow, rgba(0, 229, 255, 0.45));
+  background-color: rgba(2, 132, 199, 0.14);
+  border-color: var(--breaker-accent, #0284c7);
+  box-shadow: 0 0 10px var(--breaker-glow, rgba(2, 132, 199, 0.28));
 }
 
 .breaker-switch-knob {
@@ -1614,15 +1773,15 @@ body.preloading {
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: #64748b;
+  background: #94a3b8;
   transform: translateX(0);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, box-shadow 0.22s ease;
 }
 
 .eletrica-breaker-btn.is-on .breaker-switch-knob {
   transform: translateX(20px);
-  background: var(--breaker-accent, #00e5ff);
-  box-shadow: 0 0 10px var(--breaker-accent, #00e5ff);
+  background: var(--breaker-accent, #0284c7);
+  box-shadow: 0 0 8px var(--breaker-accent, #0284c7);
 }
 
 .led-mode-btn {
@@ -1632,23 +1791,23 @@ body.preloading {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #cbd5e1;
-  background: rgba(9, 14, 28, 0.9);
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #334155;
+  background: #f1f5f9;
+  border: 1px solid rgba(15, 23, 42, 0.14);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .led-mode-btn:hover {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.42);
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.32);
 }
 
 .led-mode-btn.is-selected {
-  color: #060914;
-  background: linear-gradient(135deg, var(--el-led-primary) 0%, var(--el-led-secondary) 100%);
-  border-color: rgba(255, 255, 255, 0.55);
-  box-shadow: 0 0 18px var(--el-led-glow);
+  color: #ffffff;
+  background: linear-gradient(135deg, #f96302 0%, #0284c7 100%);
+  border-color: transparent;
+  box-shadow: 0 4px 14px var(--el-led-glow);
 }
 
 .el-bus-flow {
@@ -1665,25 +1824,32 @@ body.preloading {
 
 /* Luminous Floating Controls (WhatsApp & Sound Engine) */
 #whatsapp-float {
-  background: linear-gradient(135deg, #ff5500 0%, #ff7b00 55%, #ffb703 100%) !important;
-  color: #060914 !important;
-  border-color: rgba(255, 230, 109, 0.78) !important;
-  box-shadow: 0 0 24px rgba(255, 107, 0, 0.65), 0 12px 30px rgba(0, 0, 0, 0.55) !important;
+  background: linear-gradient(135deg, #f95700 0%, #ff7b00 55%, #ffa600 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 200, 100, 0.85) !important;
+  box-shadow: 0 10px 26px rgba(249, 99, 2, 0.45) !important;
 }
 
 #whatsapp-float:hover {
   transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 0 36px rgba(255, 130, 0, 0.92), 0 14px 36px rgba(0, 0, 0, 0.65) !important;
+  box-shadow: 0 14px 32px rgba(249, 99, 2, 0.62) !important;
+}
+
+#sound-toggle-btn {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #0f172a !important;
+  border-color: rgba(2, 132, 199, 0.35) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
 }
 
 #sound-toggle-btn.is-sound-on {
-  border-color: rgba(0, 229, 255, 0.52) !important;
-  box-shadow: 0 0 20px rgba(0, 229, 255, 0.28), 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+  border-color: rgba(2, 132, 199, 0.65) !important;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.22) !important;
 }
 
 #sound-toggle-btn.is-sound-on .sound-eq-bar {
-  background-color: #00e5ff;
-  box-shadow: 0 0 8px rgba(0, 229, 255, 0.9);
+  background-color: #0284c7;
+  box-shadow: 0 0 6px rgba(2, 132, 199, 0.55);
 }
 
 @media (prefers-reduced-motion: reduce) {

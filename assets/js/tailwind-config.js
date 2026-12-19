@@ -4,13 +4,13 @@ window.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        obsidian: '#060914',
-        surface: '#0E1629',
-        solar: '#FF6B00',
-        solarglow: '#FF9E00',
-        volt: '#FFD60A',
-        cyanvolt: '#00E5FF',
-        neonlime: '#00FF94',
+        obsidian: '#F3F6FC',
+        surface: '#FFFFFF',
+        solar: '#F96302',
+        solarglow: '#FF9500',
+        volt: '#D97706',
+        cyanvolt: '#0284C7',
+        neonlime: '#059669',
         pvblue: '#1E4A7A',
       },
       fontFamily: {

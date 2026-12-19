@@ -1,30 +1,30 @@
 /* ==========================================================================
    KETEC INSTALAÇÕES E MANUTENÇÃO — BRIGHT DAYLIGHT SOLAR, ELÉTRICA & LED
-   Palette: #F3F6FC | #FFFFFF | #0F172A | #F96302 | #0284C7 | #00E5FF | #059669
+   Palette: #F7FAFF | #FFFFFF | #0F172A | #EA580C | #0369A1 | #00D4FF | #047857
    ========================================================================== */
 
 :root {
-  --rgb-obsidian: 243 246 252;
+  --rgb-obsidian: 247 250 255;
   --rgb-surface: 255 255 255;
-  --rgb-solar: 249 99 2;
-  --rgb-solarglow: 255 149 0;
-  --rgb-volt: 217 119 6;
-  --rgb-cyanvolt: 2 132 199;
-  --rgb-neonlime: 5 150 105;
+  --rgb-solar: 234 88 12;
+  --rgb-solarglow: 255 154 0;
+  --rgb-volt: 180 83 9;
+  --rgb-cyanvolt: 3 105 161;
+  --rgb-neonlime: 4 120 87;
 
-  --bg-obsidian: #f3f6fc;
+  --bg-obsidian: #f7faff;
   --bg-surface: #ffffff;
-  --bg-surface-lit: #f8fafc;
+  --bg-surface-lit: #f0f7ff;
   --ink-primary: #0f172a;
-  --ink-secondary: #334155;
-  --ink-muted: #475569;
-  --border-hairline: rgba(15, 23, 42, 0.11);
-  --accent-solar: #f96302;
-  --accent-solar-bright: #ff9500;
-  --accent-volt: #d97706;
-  --accent-cyan: #0284c7;
+  --ink-secondary: #1e293b;
+  --ink-muted: #334155;
+  --border-hairline: rgba(15, 23, 42, 0.13);
+  --accent-solar: #ea580c;
+  --accent-solar-bright: #ff7b00;
+  --accent-volt: #b45309;
+  --accent-cyan: #0369a1;
   --accent-cyan-led: #00d4ff;
-  --accent-lime: #059669;
+  --accent-lime: #047857;
   --accent-warm-led: #f59e0b;
 }
 
@@ -47,8 +47,8 @@ footer {
 body {
   background-color: var(--bg-obsidian);
   background-image:
-    radial-gradient(ellipse 68% 36% at 14% 0%, rgba(255, 122, 0, 0.14) 0%, transparent 56%),
-    radial-gradient(ellipse 64% 36% at 86% 10%, rgba(0, 194, 255, 0.14) 0%, transparent 56%);
+    radial-gradient(ellipse 72% 38% at 14% 0%, rgba(255, 115, 0, 0.18) 0%, transparent 58%),
+    radial-gradient(ellipse 68% 38% at 86% 8%, rgba(0, 188, 255, 0.18) 0%, transparent 58%);
   background-repeat: no-repeat;
 }
 
@@ -95,14 +95,15 @@ html[data-theme='light'] main > section:not(#hero) .text-slate-400,
 html[data-theme='light'] header .text-zinc-400,
 html[data-theme='light'] footer .text-zinc-400,
 html[data-theme='light'] footer .text-zinc-500 {
-  color: #475569 !important;
+  color: #334155 !important;
 }
 
 html[data-theme='light'] main > section:not(#hero) .border-white\/\[0\.08\],
 html[data-theme='light'] main > section:not(#hero) .border-white\/\[0\.1\],
 html[data-theme='light'] main > section:not(#hero) .border-white\/\[0\.12\],
+html[data-theme='light'] header .border-white\/\[0\.08\],
 html[data-theme='light'] footer.border-white\/\[0\.08\] {
-  border-color: rgba(15, 23, 42, 0.1) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
 }
 
 html[data-theme='light'] main > section:not(#hero) .bg-white\/10,
@@ -127,12 +128,61 @@ html[data-theme='light'] main > section:not(#hero) .bg-surface\/70 {
 /* Crisp Light-Mode Icon Pods & Copy Button */
 html[data-theme='light'] .contact-copy-btn {
   background-color: #f1f5f9;
-  color: #1e293b !important;
-  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
 }
 
 html[data-theme='light'] .contact-copy-btn:hover {
   background-color: #e2e8f0;
+  color: #0f172a !important;
+}
+
+.contact-copy-inline {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+html[data-theme='light'] .contact-copy-inline {
+  color: #0369a1 !important;
+}
+
+html[data-theme='light'] .contact-copy-inline:hover {
+  color: #ea580c !important;
+  text-decoration: underline;
+}
+
+html[data-theme='light'] .contact-copy-btn.is-copied,
+html[data-theme='light'] .contact-copy-inline.is-copied {
+  border-color: rgba(4, 120, 87, 0.55) !important;
+  color: #047857 !important;
+}
+
+/* Crisp Mobile Menu Trigger (Light & Dark) */
+.mobile-menu-btn {
+  background-color: #f1f5f9;
+  border: 1px solid rgba(3, 105, 161, 0.34);
+  color: #0369a1;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.mobile-menu-btn:hover {
+  background-color: #e0f2fe;
+  border-color: rgba(234, 88, 12, 0.55);
+  color: #0f172a;
+}
+
+.nav-link:hover {
+  color: #0f172a !important;
+}
+
+html[data-theme='light'] .mobile-nav-link {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+html[data-theme='light'] .mobile-nav-link:hover {
+  background-color: #e2e8f0 !important;
   color: #0f172a !important;
 }
 
@@ -321,8 +371,8 @@ body.preloading {
    HERO BACKGROUND VIDEO & BRIGHT DAYLIGHT TRANSITION SCRIM
    ========================================================================== */
 .hero-bg-video {
-  opacity: 0.96;
-  filter: brightness(1.12) contrast(1.04) saturate(1.14);
+  opacity: 0.98;
+  filter: brightness(1.14) contrast(1.05) saturate(1.16);
   transform: scale(1.015);
   transition: opacity 0.6s ease;
   will-change: transform;
@@ -330,16 +380,56 @@ body.preloading {
 
 .hero-video-scrim {
   background:
-    radial-gradient(ellipse 76% 56% at 50% 34%, rgba(255, 140, 0, 0.2) 0%, rgba(0, 194, 255, 0.12) 48%, rgba(15, 23, 42, 0.32) 100%),
-    linear-gradient(180deg, rgba(15, 23, 42, 0.24) 0%, rgba(15, 23, 42, 0.08) 40%, rgba(15, 23, 42, 0.52) 78%, #f3f6fc 100%);
+    radial-gradient(ellipse 76% 56% at 50% 34%, rgba(255, 130, 0, 0.22) 0%, rgba(0, 194, 255, 0.14) 48%, rgba(15, 23, 42, 0.34) 100%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.08) 36%, rgba(15, 23, 42, 0.62) 76%, rgba(15, 23, 42, 0.72) 89%, #f7faff 100%);
 }
 
 .hero-logo-badge {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(249, 99, 2, 0.45);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 94, 0, 0.5);
   box-shadow:
     0 12px 32px rgba(15, 23, 42, 0.24),
-    0 0 22px rgba(255, 122, 0, 0.28);
+    0 0 24px rgba(255, 122, 0, 0.3);
+}
+
+.hero-pillar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.32);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-pillar-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(15, 23, 42, 0.88);
+}
+
+.hero-pillar-pill.is-solar {
+  border-color: rgba(255, 149, 0, 0.72);
+}
+
+.hero-pillar-pill.is-solar:hover {
+  border-color: #ffb020;
+  box-shadow: 0 10px 26px rgba(255, 94, 0, 0.36);
+}
+
+.hero-pillar-pill.is-eletrica {
+  border-color: rgba(34, 236, 255, 0.72);
+}
+
+.hero-pillar-pill.is-eletrica:hover {
+  border-color: #22ecff;
+  box-shadow: 0 10px 26px rgba(2, 132, 199, 0.4);
 }
 
 .hero-solar-headline {
@@ -347,6 +437,7 @@ body.preloading {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 4px 16px rgba(10, 20, 42, 0.52));
 }
 
 .hero-led-rule {
@@ -1720,6 +1811,110 @@ body.preloading {
   transition: background 0.25s ease;
 }
 
+.eletrica-pillar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+  border-radius: 1.1rem;
+  padding: 1.25rem;
+  background: #ffffff;
+  border: 1.5px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.eletrica-pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, var(--pillar-accent, #0284c7) 0%, #ff9a00 100%);
+  opacity: 0.78;
+  transition: opacity 0.2s ease;
+}
+
+.eletrica-pillar-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--pillar-accent, #0284c7);
+  box-shadow: 0 14px 30px rgba(2, 132, 199, 0.14);
+}
+
+.eletrica-pillar-card.is-active {
+  border-color: var(--pillar-accent, #0284c7);
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+  box-shadow: 0 14px 32px rgba(2, 132, 199, 0.18), 0 0 0 1px var(--pillar-accent, #0284c7);
+}
+
+.eletrica-pillar-card.is-active::before {
+  opacity: 1;
+}
+
+.eletrica-pillar-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.58rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #1e293b;
+  background: #f1f5f9;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.eletrica-pillar-icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.eletrica-pillar-icon.is-cyan {
+  background: rgba(3, 105, 161, 0.12);
+  border: 1px solid rgba(3, 105, 161, 0.3);
+  color: #0369a1;
+}
+
+.eletrica-pillar-icon.is-lime {
+  background: rgba(4, 120, 87, 0.12);
+  border: 1px solid rgba(4, 120, 87, 0.3);
+  color: #047857;
+}
+
+.eletrica-pillar-icon.is-solar {
+  background: rgba(234, 88, 12, 0.12);
+  border: 1px solid rgba(234, 88, 12, 0.32);
+  color: #ea580c;
+}
+
+#eletrica[data-el-focus='infra'] #el-circuit-power rect,
+#eletrica[data-el-focus='dps'] #el-circuit-dps rect,
+#eletrica[data-el-focus='led'] #el-circuit-led rect {
+  stroke-width: 2.6;
+  filter: url(#el-neon-glow);
+}
+
+@media (max-width: 430px) {
+  .hero-pillar-pill {
+    font-size: 0.68rem;
+    padding: 0.4rem 0.72rem;
+  }
+
+  .eletrica-pillar-card {
+    padding: 1rem;
+  }
+}
+
 .led-feature-card {
   position: relative;
   overflow: hidden;
@@ -1905,21 +2100,21 @@ body.preloading {
    Activated when <html data-theme="dark">
    ========================================================================== */
 html[data-theme='dark'] {
-  --rgb-obsidian: 11 19 38;
-  --rgb-surface: 20 35 66;
+  --rgb-obsidian: 16 29 56;
+  --rgb-surface: 26 46 86;
   --rgb-solar: 255 122 0;
   --rgb-solarglow: 255 176 32;
   --rgb-volt: 255 225 53;
   --rgb-cyanvolt: 34 236 255;
   --rgb-neonlime: 22 255 158;
 
-  --bg-obsidian: #0b1326;
-  --bg-surface: #142342;
-  --bg-surface-lit: #1c315c;
+  --bg-obsidian: #101d38;
+  --bg-surface: #1a2e56;
+  --bg-surface-lit: #243f73;
   --ink-primary: #f8fafc;
   --ink-secondary: #e2e8f0;
   --ink-muted: #cbd5e1;
-  --border-hairline: rgba(125, 211, 252, 0.24);
+  --border-hairline: rgba(147, 217, 255, 0.28);
   --accent-solar: #ff7a00;
   --accent-solar-bright: #ffb020;
   --accent-volt: #ffe135;
@@ -1928,18 +2123,19 @@ html[data-theme='dark'] {
 }
 
 html[data-theme='dark'] body {
-  background-color: #0b1326;
+  background-color: #101d38;
   color: #f8fafc;
   background-image:
-    radial-gradient(ellipse 68% 36% at 14% 0%, rgba(255, 122, 0, 0.2) 0%, transparent 56%),
-    radial-gradient(ellipse 64% 36% at 86% 10%, rgba(34, 236, 255, 0.18) 0%, transparent 56%);
+    radial-gradient(ellipse 68% 36% at 14% 0%, rgba(255, 132, 0, 0.24) 0%, transparent 56%),
+    radial-gradient(ellipse 64% 36% at 86% 10%, rgba(34, 236, 255, 0.22) 0%, transparent 56%);
 }
 
 html[data-theme='dark'] ::-webkit-scrollbar-track {
-  background: #0b1326;
+  background: #101d38;
 }
 
 html[data-theme='dark'] main .text-zinc-500,
+html[data-theme='dark'] main .text-slate-500,
 html[data-theme='dark'] footer .text-zinc-500 {
   color: #cbd5e1 !important;
 }
@@ -1988,8 +2184,34 @@ html[data-theme='dark'] .nav-active-pill.is-cyan {
   border-color: rgba(34, 236, 255, 0.85);
 }
 
+html[data-theme='dark'] .nav-link:hover,
 html[data-theme='dark'] .nav-link.is-active {
   color: #ffffff !important;
+}
+
+html[data-theme='dark'] .mobile-menu-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(34, 236, 255, 0.4);
+  color: #22ecff;
+  box-shadow: 0 0 12px rgba(34, 236, 255, 0.18);
+}
+
+html[data-theme='dark'] .mobile-menu-btn:hover {
+  background-color: rgba(34, 236, 255, 0.16);
+  border-color: #ff7a00;
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .contact-copy-inline {
+  color: #93c5fd !important;
+}
+
+html[data-theme='dark'] .contact-copy-inline:hover {
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .contact-copy-inline.is-copied {
+  color: #4ade80 !important;
 }
 
 html[data-theme='dark'] .mobile-menu-drawer {
@@ -2006,8 +2228,8 @@ html[data-theme='dark'] .mobile-nav-link.is-active {
 
 html[data-theme='dark'] .hero-video-scrim {
   background:
-    radial-gradient(ellipse 76% 56% at 50% 34%, rgba(255, 140, 0, 0.24) 0%, rgba(34, 236, 255, 0.14) 48%, rgba(11, 19, 38, 0.38) 100%),
-    linear-gradient(180deg, rgba(11, 19, 38, 0.3) 0%, rgba(11, 19, 38, 0.06) 38%, rgba(11, 19, 38, 0.48) 76%, #0b1326 100%);
+    radial-gradient(ellipse 76% 56% at 50% 34%, rgba(255, 140, 0, 0.24) 0%, rgba(34, 236, 255, 0.14) 48%, rgba(16, 29, 56, 0.36) 100%),
+    linear-gradient(180deg, rgba(16, 29, 56, 0.26) 0%, rgba(16, 29, 56, 0.06) 38%, rgba(16, 29, 56, 0.56) 78%, #101d38 100%);
 }
 
 html[data-theme='dark'] .hero-logo-badge {
@@ -2074,14 +2296,45 @@ html[data-theme='dark'] .water-pill.is-active .stage-card-num {
 }
 
 html[data-theme='dark'] .service-item,
-html[data-theme='dark'] .led-feature-card {
-  background: linear-gradient(155deg, rgba(28, 49, 92, 0.94) 0%, rgba(18, 32, 62, 0.97) 100%);
-  border-color: rgba(56, 224, 255, 0.28);
+html[data-theme='dark'] .led-feature-card,
+html[data-theme='dark'] .eletrica-pillar-card {
+  background: linear-gradient(155deg, rgba(34, 58, 106, 0.95) 0%, rgba(22, 40, 76, 0.98) 100%);
+  border-color: rgba(56, 224, 255, 0.34);
   box-shadow: 0 12px 28px rgba(4, 9, 20, 0.42);
 }
 
+html[data-theme='dark'] .eletrica-pillar-card.is-active {
+  background: linear-gradient(155deg, rgba(40, 70, 126, 0.98) 0%, rgba(24, 44, 84, 0.98) 100%);
+  border-color: var(--pillar-accent, #22ecff);
+  box-shadow: 0 0 26px rgba(34, 236, 255, 0.26);
+}
+
+html[data-theme='dark'] .eletrica-pillar-chip {
+  color: #e2e8f0;
+  background: rgba(15, 29, 56, 0.85);
+  border-color: rgba(147, 217, 255, 0.28);
+}
+
+html[data-theme='dark'] .eletrica-pillar-icon.is-cyan {
+  background: rgba(34, 236, 255, 0.16);
+  border-color: rgba(34, 236, 255, 0.4);
+  color: #22ecff;
+}
+
+html[data-theme='dark'] .eletrica-pillar-icon.is-lime {
+  background: rgba(22, 255, 158, 0.16);
+  border-color: rgba(22, 255, 158, 0.4);
+  color: #16ff9e;
+}
+
+html[data-theme='dark'] .eletrica-pillar-icon.is-solar {
+  background: rgba(255, 122, 0, 0.18);
+  border-color: rgba(255, 122, 0, 0.45);
+  color: #ffb020;
+}
+
 html[data-theme='dark'] .eletrica-panel-shell {
-  background: #142342;
+  background: #1a2e56;
   box-shadow: 0 0 28px var(--el-led-glow-soft), 0 18px 46px rgba(4, 9, 20, 0.6);
 }
 
@@ -2177,7 +2430,7 @@ html[data-theme='dark'] .eco-preset-btn.is-active {
 
 html[data-theme='dark'] .eco-range::-webkit-slider-thumb,
 html[data-theme='dark'] .eco-range::-moz-range-thumb {
-  border-color: #0b1326;
+  border-color: #101d38;
 }
 
 html[data-theme='dark'] .vl-tech-credit-center {

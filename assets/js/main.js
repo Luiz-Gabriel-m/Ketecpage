@@ -2285,19 +2285,19 @@
       },
       {
         num: '07',
-        tag: 'Elétrica & LEDs',
-        title: 'LEDs & Elétrica',
-        desc: 'Instalação, iluminação e acabamentos em LED: perfis embutidos, fitas em sancas, spots, fachadas e quadros NBR-5410.',
-        img: './assets/services/eletrica.jpg',
+        tag: 'Infra & DPS',
+        title: 'Infra Elétrica & DPS',
+        desc: 'Quadros QDC NBR-5410, padrão de entrada, aumento de carga, eletrodutos, proteção DPS/DR e aterramento técnico.',
+        img: './assets/services/protecao-eletrica.jpg',
         href: '#eletrica',
         accent: 'cyan',
       },
       {
         num: '08',
-        tag: 'Proteção & Infra',
-        title: 'DPS, DR & Drivers',
-        desc: 'Proteção contra surtos (DPS), DR, aterramento, fontes LED ventiladas e eletrodutos alinhados com precisão.',
-        img: './assets/services/protecao-eletrica.jpg',
+        tag: 'Iluminação LED',
+        title: 'LEDs & Acabamento',
+        desc: 'Instalação, iluminação e acabamentos em LED: perfis embutidos em sancas, fitas, spots, fachadas IP66, drivers e dimmers.',
+        img: './assets/services/eletrica.jpg',
         href: '#eletrica',
         accent: 'cyan',
       },
@@ -3239,6 +3239,52 @@
       });
     }
 
+    const pillarBtns = section.querySelectorAll('[data-el-pillar]');
+    pillarBtns.forEach((pillarBtn) => {
+      pillarBtn.addEventListener('click', () => {
+        const pillar = pillarBtn.getAttribute('data-el-pillar');
+        if (!pillar) return;
+
+        section.setAttribute('data-el-focus', pillar);
+        pillarBtns.forEach((b) => {
+          const isAct = b === pillarBtn;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-selected', String(isAct));
+        });
+
+        const ensureCircuitOn = (key) => {
+          if (!circuitMap[key] || circuitMap[key].on) return;
+          circuitMap[key].on = true;
+          const matchingBreaker = section.querySelector(`[data-breaker="${key}"]`);
+          if (matchingBreaker) {
+            matchingBreaker.classList.add('is-on');
+            matchingBreaker.setAttribute('aria-pressed', 'true');
+          }
+        };
+
+        if (pillar === 'dps') {
+          ensureCircuitOn('dps');
+          if (surgeBtn) {
+            surgeBtn.click();
+          } else {
+            emitBolt(248 / 680, 262 / 410, circuitMap.dps.nx, circuitMap.dps.ny, '#00FF94', 0.045);
+            syncPanelState('Proteção DPS/DR e aterramento ativos contra raios e surtos.', 'lime');
+          }
+        } else if (pillar === 'led') {
+          ensureCircuitOn('led');
+          emitBolt(248 / 680, 166 / 410, circuitMap.led.nx, circuitMap.led.ny, '#00E5FF', 0.045);
+          emitSparks(0.5, 0.05, '#FFD57E', 18);
+          emitSparks(circuitMap.led.nx, circuitMap.led.ny, '#00E5FF', 16);
+          syncPanelState('Iluminação LED ativa: perfis embutidos, sancas, spots, fachadas IP66 e drivers.', 'cyan');
+        } else {
+          ensureCircuitOn('power');
+          emitBolt(248 / 680, 192 / 410, circuitMap.power.nx, circuitMap.power.ny, '#FFD60A', 0.045);
+          emitSparks(circuitMap.power.nx, circuitMap.power.ny, '#FFD60A', 16);
+          syncPanelState('Infraestrutura NBR-5410: quadros QDC, padrão, eletrodutos e cargas 220V balanceadas.', 'lime');
+        }
+      });
+    });
+
     syncPanelState();
 
     if (!canvas || !svgWrap || prefersReducedMotion) return;
@@ -3388,7 +3434,7 @@
       document.documentElement.classList.toggle('dark', isDark);
 
       if (metaTheme) {
-        metaTheme.setAttribute('content', isDark ? '#0B1326' : '#F3F6FC');
+        metaTheme.setAttribute('content', isDark ? '#101D38' : '#F7FAFF');
       }
       if (iconSun && iconMoon) {
         iconSun.classList.toggle('hidden', !isDark);

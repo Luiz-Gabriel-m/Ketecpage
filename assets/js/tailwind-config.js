@@ -10,7 +10,7 @@
   document.documentElement.classList.toggle('dark', saved === 'dark');
   var metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', saved === 'dark' ? '#0B1326' : '#F3F6FC');
+    metaTheme.setAttribute('content', saved === 'dark' ? '#101D38' : '#F7FAFF');
   }
 })();
 

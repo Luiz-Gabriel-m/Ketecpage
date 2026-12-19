@@ -2865,7 +2865,9 @@
 
       ensureContext();
       window.setTimeout(() => {
-        if (target.id === 'el-surge-test-btn') {
+        if (target.id === 'theme-toggle-btn') {
+          playHorizonChime();
+        } else if (target.id === 'el-surge-test-btn') {
           playElectricZap();
         } else if (target.classList.contains('eletrica-breaker-btn')) {
           playBreakerSnap();
@@ -2938,6 +2940,7 @@
 
     const resolveCursorLabel = (el) => {
       if (!el) return '';
+      if (el.id === 'theme-toggle-btn') return 'TEMA';
       if (el.classList.contains('eletrica-breaker-btn')) return 'LIGAR';
       if (el.classList.contains('led-mode-btn')) return 'LED';
       if (el.id === 'el-surge-test-btn') return 'SURTO';
@@ -3370,9 +3373,57 @@
   }
 
   /* ========================================================================
+     LIGHT / DARK MODE SWITCHER (PERSISTENT & ZERO-FLASH)
+     ======================================================================== */
+  function initThemeToggle() {
+    const btn = document.getElementById('theme-toggle-btn');
+    const iconSun = document.getElementById('theme-icon-sun');
+    const iconMoon = document.getElementById('theme-icon-moon');
+    const labelEl = document.getElementById('theme-toggle-label');
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+    const applyTheme = (theme, persist) => {
+      const isDark = theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      document.documentElement.classList.toggle('dark', isDark);
+
+      if (metaTheme) {
+        metaTheme.setAttribute('content', isDark ? '#0B1326' : '#F3F6FC');
+      }
+      if (iconSun && iconMoon) {
+        iconSun.classList.toggle('hidden', !isDark);
+        iconMoon.classList.toggle('hidden', isDark);
+      }
+      if (labelEl) {
+        labelEl.textContent = isDark ? 'Claro' : 'Escuro';
+      }
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(isDark));
+        btn.setAttribute('aria-label', isDark ? 'Mudar para modo claro' : 'Mudar para modo escuro');
+      }
+      if (persist) {
+        try {
+          window.localStorage.setItem('ketec-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      }
+    };
+
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    applyTheme(current, false);
+
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true);
+      });
+    }
+  }
+
+  /* ========================================================================
      BOOTSTRAP
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
+    initThemeToggle();
     initLogoFallback();
     initNavigation();
     initHeroBackgroundVideo();

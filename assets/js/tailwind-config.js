@@ -1,16 +1,32 @@
+(function () {
+  var saved = 'light';
+  try {
+    var stored = window.localStorage.getItem('ketec-theme');
+    if (stored === 'dark' || stored === 'light') {
+      saved = stored;
+    }
+  } catch (e) {}
+  document.documentElement.setAttribute('data-theme', saved);
+  document.documentElement.classList.toggle('dark', saved === 'dark');
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', saved === 'dark' ? '#0B1326' : '#F3F6FC');
+  }
+})();
+
 window.tailwind = window.tailwind || {};
 window.tailwind.config = {
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        obsidian: '#F3F6FC',
-        surface: '#FFFFFF',
-        solar: '#F96302',
-        solarglow: '#FF9500',
-        volt: '#D97706',
-        cyanvolt: '#0284C7',
-        neonlime: '#059669',
+        obsidian: 'rgb(var(--rgb-obsidian) / <alpha-value>)',
+        surface: 'rgb(var(--rgb-surface) / <alpha-value>)',
+        solar: 'rgb(var(--rgb-solar) / <alpha-value>)',
+        solarglow: 'rgb(var(--rgb-solarglow) / <alpha-value>)',
+        volt: 'rgb(var(--rgb-volt) / <alpha-value>)',
+        cyanvolt: 'rgb(var(--rgb-cyanvolt) / <alpha-value>)',
+        neonlime: 'rgb(var(--rgb-neonlime) / <alpha-value>)',
         pvblue: '#1E4A7A',
       },
       fontFamily: {

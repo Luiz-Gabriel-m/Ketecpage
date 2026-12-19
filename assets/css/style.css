@@ -4,6 +4,14 @@
    ========================================================================== */
 
 :root {
+  --rgb-obsidian: 243 246 252;
+  --rgb-surface: 255 255 255;
+  --rgb-solar: 249 99 2;
+  --rgb-solarglow: 255 149 0;
+  --rgb-volt: 217 119 6;
+  --rgb-cyanvolt: 2 132 199;
+  --rgb-neonlime: 5 150 105;
+
   --bg-obsidian: #f3f6fc;
   --bg-surface: #ffffff;
   --bg-surface-lit: #f8fafc;
@@ -44,63 +52,93 @@ body {
   background-repeat: no-repeat;
 }
 
-/* Light-Theme Semantic Typography & Surface Contrast Mapping */
-main > section:not(#hero) .text-white:not(.keep-white),
-header .text-white:not(.keep-white),
-footer .text-white:not(.keep-white),
-#preloader .text-white {
+/* Theme Switcher Pill (Header) */
+.theme-toggle-btn {
+  background: #f1f5f9;
+  border: 1px solid rgba(2, 132, 199, 0.34);
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.theme-toggle-btn:hover {
+  background: #e0f2fe;
+  border-color: rgba(249, 99, 2, 0.55);
+}
+
+/* Light-Theme Semantic Typography & Surface Contrast Mapping (Lean Selectors) */
+html[data-theme='light'] main > section:not(#hero) .text-white:not(.keep-white),
+html[data-theme='light'] header .text-white:not(.keep-white),
+html[data-theme='light'] footer .text-white:not(.keep-white),
+html[data-theme='light'] #preloader .text-white {
   color: #0f172a !important;
 }
 
-main > section:not(#hero) .text-zinc-100,
-main > section:not(#hero) .text-zinc-200,
-main > section:not(#hero) .text-slate-100,
-main > section:not(#hero) .text-slate-200,
-header .text-zinc-200,
-header .text-slate-100,
-#sound-toggle-btn {
+html[data-theme='light'] main > section:not(#hero) .text-zinc-100,
+html[data-theme='light'] main > section:not(#hero) .text-zinc-200,
+html[data-theme='light'] main > section:not(#hero) .text-slate-100,
+html[data-theme='light'] main > section:not(#hero) .text-slate-200,
+html[data-theme='light'] header .text-zinc-200,
+html[data-theme='light'] header .text-slate-100,
+html[data-theme='light'] #sound-toggle-btn {
   color: #1e293b !important;
 }
 
-main > section:not(#hero) .text-zinc-300,
-main > section:not(#hero) .text-slate-300,
-header .text-slate-300 {
+html[data-theme='light'] main > section:not(#hero) .text-zinc-300,
+html[data-theme='light'] main > section:not(#hero) .text-slate-300,
+html[data-theme='light'] header .text-slate-300 {
   color: #334155 !important;
 }
 
-main > section:not(#hero) .text-zinc-400,
-main > section:not(#hero) .text-zinc-500,
-main > section:not(#hero) .text-slate-400,
-header .text-zinc-400,
-footer .text-zinc-400,
-footer .text-zinc-500 {
+html[data-theme='light'] main > section:not(#hero) .text-zinc-400,
+html[data-theme='light'] main > section:not(#hero) .text-zinc-500,
+html[data-theme='light'] main > section:not(#hero) .text-slate-400,
+html[data-theme='light'] header .text-zinc-400,
+html[data-theme='light'] footer .text-zinc-400,
+html[data-theme='light'] footer .text-zinc-500 {
   color: #475569 !important;
 }
 
-main > section:not(#hero) .border-white\/\[0\.08\],
-main > section:not(#hero) .border-white\/\[0\.1\],
-main > section:not(#hero) .border-white\/\[0\.12\],
-footer.border-white\/\[0\.08\] {
-  border-color: rgba(15, 23, 42, 0.11) !important;
+html[data-theme='light'] main > section:not(#hero) .border-white\/\[0\.08\],
+html[data-theme='light'] main > section:not(#hero) .border-white\/\[0\.1\],
+html[data-theme='light'] main > section:not(#hero) .border-white\/\[0\.12\],
+html[data-theme='light'] footer.border-white\/\[0\.08\] {
+  border-color: rgba(15, 23, 42, 0.1) !important;
 }
 
-main > section:not(#hero) .bg-white\/10,
-#preloader .bg-white\/10 {
-  background-color: rgba(15, 23, 42, 0.1) !important;
+html[data-theme='light'] main > section:not(#hero) .bg-white\/10,
+html[data-theme='light'] #preloader .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.09) !important;
 }
 
-main > section:not(#hero) .bg-white\/\[0\.04\],
-main > section:not(#hero) .bg-white\/\[0\.05\],
-main > section:not(#hero) .bg-white\/\[0\.06\],
-header .bg-white\/\[0\.04\] {
+html[data-theme='light'] main > section:not(#hero) .bg-white\/\[0\.04\],
+html[data-theme='light'] main > section:not(#hero) .bg-white\/\[0\.05\],
+html[data-theme='light'] main > section:not(#hero) .bg-white\/\[0\.06\],
+html[data-theme='light'] header .bg-white\/\[0\.04\] {
   background-color: rgba(15, 23, 42, 0.05) !important;
 }
 
-main > section:not(#hero) .bg-surface,
-main > section:not(#hero) .bg-surface\/95,
-main > section:not(#hero) .bg-surface\/85,
-main > section:not(#hero) .bg-surface\/70 {
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+html[data-theme='light'] main > section:not(#hero) .bg-surface,
+html[data-theme='light'] main > section:not(#hero) .bg-surface\/95,
+html[data-theme='light'] main > section:not(#hero) .bg-surface\/85,
+html[data-theme='light'] main > section:not(#hero) .bg-surface\/70 {
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+/* Crisp Light-Mode Icon Pods & Copy Button */
+html[data-theme='light'] .contact-copy-btn {
+  background-color: #f1f5f9;
+  color: #1e293b !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+html[data-theme='light'] .contact-copy-btn:hover {
+  background-color: #e2e8f0;
+  color: #0f172a !important;
+}
+
+html[data-theme='light'] #contato .service-item > span:first-child,
+html[data-theme='light'] #contato .service-item > div > span:first-child {
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
 }
 
 /* Keep White Text Inside Dark Photo Cards, Dark SVG Displays & Solid CTA Buttons */
@@ -309,26 +347,26 @@ body.preloading {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 6px 20px rgba(15, 23, 42, 0.85));
 }
 
 .hero-led-rule {
-  box-shadow: 0 0 14px rgba(255, 122, 0, 0.85);
+  box-shadow: 0 0 10px rgba(255, 122, 0, 0.72);
 }
 
 /* ==========================================================================
    FLOATING FROSTED LIGHT GLASS NAVIGATION BAR WITH LED RIM
    ========================================================================== */
 .nav-shell {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border-color: rgba(2, 132, 199, 0.28) !important;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(2, 132, 199, 0.25) !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 #site-header.is-scrolled .nav-shell {
-  background: rgba(255, 255, 255, 0.96) !important;
+  background: rgba(255, 255, 255, 0.97) !important;
   border-color: rgba(249, 99, 2, 0.42) !important;
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 0 18px rgba(249, 99, 2, 0.14) !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.11) !important;
 }
 
 #nav-scroll-progress {
@@ -398,13 +436,13 @@ body.preloading {
 #paint-scene-frame,
 #process-scene-frame,
 #eco-story-frame {
-  border-color: rgba(249, 99, 2, 0.42) !important;
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 0 22px rgba(249, 99, 2, 0.16);
+  border-color: rgba(249, 99, 2, 0.4) !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
 }
 
 #water-scene-frame {
-  border-color: rgba(2, 132, 199, 0.48) !important;
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 0 22px rgba(2, 132, 199, 0.18);
+  border-color: rgba(2, 132, 199, 0.45) !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
 }
 
 #scene-frame {
@@ -1669,17 +1707,17 @@ body.preloading {
 .eletrica-panel-shell {
   position: relative;
   background: #ffffff;
-  border-color: var(--el-led-primary);
-  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.12), 0 0 24px var(--el-led-glow-soft);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  border-color: rgba(2, 132, 199, 0.35);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.09);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .eletrica-led-tube-top {
   height: 4px;
   width: 100%;
   background: linear-gradient(90deg, var(--el-led-secondary) 0%, var(--el-led-primary) 50%, var(--el-led-secondary) 100%);
-  box-shadow: 0 2px 14px var(--el-led-glow);
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 10px var(--el-led-glow);
+  transition: background 0.25s ease;
 }
 
 .led-feature-card {
@@ -1687,9 +1725,9 @@ body.preloading {
   overflow: hidden;
   border-radius: 1rem;
   background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
-  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .led-feature-card::before {
@@ -1704,9 +1742,9 @@ body.preloading {
 }
 
 .led-feature-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: var(--led-card-accent, #0284c7);
-  box-shadow: 0 14px 32px rgba(2, 132, 199, 0.16), 0 8px 20px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.13);
 }
 
 .eletrica-breaker-btn {
@@ -1718,21 +1756,21 @@ body.preloading {
   padding: 0.78rem 0.9rem;
   border-radius: 0.9rem;
   background: #f8fafc;
-  border: 1px solid rgba(15, 23, 42, 0.12);
+  border: 1px solid rgba(15, 23, 42, 0.11);
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.2s ease, background 0.24s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease, background 0.2s ease;
 }
 
 .eletrica-breaker-btn:hover {
   transform: translateY(-1px);
-  border-color: rgba(2, 132, 199, 0.55);
+  border-color: rgba(2, 132, 199, 0.5);
 }
 
 .eletrica-breaker-btn.is-on {
   border-color: var(--breaker-accent, #0284c7);
   background: #ffffff;
-  box-shadow: 0 6px 18px var(--breaker-glow, rgba(2, 132, 199, 0.16));
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
 .breaker-led-indicator {
@@ -1860,4 +1898,300 @@ body.preloading {
   .el-bus-flow-fast {
     animation: none !important;
   }
+}
+
+/* ==========================================================================
+   DARK MODE THEME OVERRIDES (HIGH-VOLTAGE ELECTRIC NAVY & NEON LED)
+   Activated when <html data-theme="dark">
+   ========================================================================== */
+html[data-theme='dark'] {
+  --rgb-obsidian: 11 19 38;
+  --rgb-surface: 20 35 66;
+  --rgb-solar: 255 122 0;
+  --rgb-solarglow: 255 176 32;
+  --rgb-volt: 255 225 53;
+  --rgb-cyanvolt: 34 236 255;
+  --rgb-neonlime: 22 255 158;
+
+  --bg-obsidian: #0b1326;
+  --bg-surface: #142342;
+  --bg-surface-lit: #1c315c;
+  --ink-primary: #f8fafc;
+  --ink-secondary: #e2e8f0;
+  --ink-muted: #cbd5e1;
+  --border-hairline: rgba(125, 211, 252, 0.24);
+  --accent-solar: #ff7a00;
+  --accent-solar-bright: #ffb020;
+  --accent-volt: #ffe135;
+  --accent-cyan: #22ecff;
+  --accent-lime: #16ff9e;
+}
+
+html[data-theme='dark'] body {
+  background-color: #0b1326;
+  color: #f8fafc;
+  background-image:
+    radial-gradient(ellipse 68% 36% at 14% 0%, rgba(255, 122, 0, 0.2) 0%, transparent 56%),
+    radial-gradient(ellipse 64% 36% at 86% 10%, rgba(34, 236, 255, 0.18) 0%, transparent 56%);
+}
+
+html[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: #0b1326;
+}
+
+html[data-theme='dark'] main .text-zinc-500,
+html[data-theme='dark'] footer .text-zinc-500 {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme='dark'] main .text-zinc-400,
+html[data-theme='dark'] footer .text-zinc-400,
+html[data-theme='dark'] header .text-zinc-400,
+html[data-theme='dark'] main .text-slate-400 {
+  color: #dbeafe !important;
+}
+
+html[data-theme='dark'] main .border-white\/\[0\.08\] {
+  border-color: rgba(148, 197, 255, 0.22) !important;
+}
+
+html[data-theme='dark'] .theme-toggle-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 225, 53, 0.42);
+  color: #f8fafc;
+  box-shadow: 0 0 14px rgba(255, 225, 53, 0.18);
+}
+
+html[data-theme='dark'] .theme-toggle-btn:hover {
+  background: rgba(255, 225, 53, 0.16);
+  border-color: #ffe135;
+}
+
+html[data-theme='dark'] .nav-shell {
+  background: rgba(14, 24, 48, 0.9) !important;
+  border-color: rgba(34, 236, 255, 0.36) !important;
+  box-shadow: 0 12px 32px rgba(4, 9, 20, 0.58), inset 0 1px 0 rgba(255, 190, 64, 0.38) !important;
+}
+
+html[data-theme='dark'] #site-header.is-scrolled .nav-shell {
+  background: rgba(11, 19, 38, 0.96) !important;
+  border-color: rgba(255, 122, 0, 0.55) !important;
+}
+
+html[data-theme='dark'] .nav-active-pill {
+  background: linear-gradient(135deg, rgba(255, 122, 0, 0.28) 0%, rgba(255, 184, 0, 0.18) 100%);
+  border-color: rgba(255, 136, 0, 0.85);
+}
+
+html[data-theme='dark'] .nav-active-pill.is-cyan {
+  background: linear-gradient(135deg, rgba(34, 236, 255, 0.24) 0%, rgba(22, 255, 158, 0.14) 100%);
+  border-color: rgba(34, 236, 255, 0.85);
+}
+
+html[data-theme='dark'] .nav-link.is-active {
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .mobile-menu-drawer {
+  background: rgba(17, 30, 58, 0.96) !important;
+  border-color: rgba(34, 236, 255, 0.38) !important;
+  box-shadow: 0 24px 60px rgba(4, 9, 20, 0.78) !important;
+}
+
+html[data-theme='dark'] .mobile-nav-link.is-active {
+  background-color: rgba(255, 122, 0, 0.22);
+  border-color: rgba(255, 122, 0, 0.72);
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .hero-video-scrim {
+  background:
+    radial-gradient(ellipse 76% 56% at 50% 34%, rgba(255, 140, 0, 0.24) 0%, rgba(34, 236, 255, 0.14) 48%, rgba(11, 19, 38, 0.38) 100%),
+    linear-gradient(180deg, rgba(11, 19, 38, 0.3) 0%, rgba(11, 19, 38, 0.06) 38%, rgba(11, 19, 38, 0.48) 76%, #0b1326 100%);
+}
+
+html[data-theme='dark'] .hero-logo-badge {
+  background: rgba(17, 30, 58, 0.86);
+  border-color: rgba(255, 225, 53, 0.52);
+  box-shadow: 0 0 26px rgba(255, 122, 0, 0.32), 0 0 22px rgba(34, 236, 255, 0.2);
+}
+
+html[data-theme='dark'] .hero-badge-title {
+  color: #ffe135 !important;
+}
+
+html[data-theme='dark'] .hero-badge-sub {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] #hero-scroll-cue {
+  background: rgba(20, 35, 66, 0.92) !important;
+  color: #ffe135 !important;
+  border-color: rgba(255, 122, 0, 0.65) !important;
+}
+
+html[data-theme='dark'] .btn-led-solar,
+html[data-theme='dark'] #whatsapp-float {
+  color: #060914 !important;
+}
+
+html[data-theme='dark'] .stage-card-btn {
+  background: linear-gradient(155deg, rgba(28, 49, 92, 0.94) 0%, rgba(18, 32, 62, 0.96) 100%);
+  border-color: rgba(56, 224, 255, 0.26);
+  color: #e2e8f0;
+  box-shadow: 0 6px 18px rgba(4, 9, 20, 0.32);
+}
+
+html[data-theme='dark'] .stage-card-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 138, 0, 0.6);
+}
+
+html[data-theme='dark'] .stage-card-btn.is-active {
+  background: linear-gradient(145deg, rgba(255, 122, 0, 0.26) 0%, rgba(255, 176, 32, 0.12) 100%);
+  border-color: #ff7a00;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 122, 0, 0.34);
+}
+
+html[data-theme='dark'] .stage-card-btn.is-active .stage-card-num {
+  color: #ffe135;
+}
+
+html[data-theme='dark'] .stage-card-btn.is-completed {
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .water-pill.is-active {
+  background: linear-gradient(145deg, rgba(34, 236, 255, 0.24) 0%, rgba(0, 180, 255, 0.12) 100%);
+  border-color: #22ecff;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(34, 236, 255, 0.35);
+}
+
+html[data-theme='dark'] .water-pill.is-active .stage-card-num {
+  color: #22ecff;
+}
+
+html[data-theme='dark'] .service-item,
+html[data-theme='dark'] .led-feature-card {
+  background: linear-gradient(155deg, rgba(28, 49, 92, 0.94) 0%, rgba(18, 32, 62, 0.97) 100%);
+  border-color: rgba(56, 224, 255, 0.28);
+  box-shadow: 0 12px 28px rgba(4, 9, 20, 0.42);
+}
+
+html[data-theme='dark'] .eletrica-panel-shell {
+  background: #142342;
+  box-shadow: 0 0 28px var(--el-led-glow-soft), 0 18px 46px rgba(4, 9, 20, 0.6);
+}
+
+html[data-theme='dark'] .eletrica-stage-col {
+  background-color: #101d38 !important;
+  border-color: rgba(34, 236, 255, 0.22) !important;
+}
+
+html[data-theme='dark'] .eletrica-rack-col {
+  background-color: #152647 !important;
+}
+
+html[data-theme='dark'] .eletrica-headline-accent {
+  background-image: linear-gradient(to right, #22ecff, #ffe135, #ff7a00) !important;
+}
+
+html[data-theme='dark'] .eletrica-breaker-btn {
+  background: linear-gradient(155deg, rgba(28, 49, 92, 0.96) 0%, rgba(17, 30, 58, 0.98) 100%);
+  border-color: rgba(148, 197, 255, 0.28);
+}
+
+html[data-theme='dark'] .eletrica-breaker-btn.is-on {
+  background: linear-gradient(155deg, rgba(35, 60, 108, 0.98) 0%, rgba(20, 36, 68, 0.98) 100%);
+  box-shadow: 0 0 20px var(--breaker-glow, rgba(34, 236, 255, 0.28));
+}
+
+html[data-theme='dark'] .breaker-switch-track {
+  background-color: #091122;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+html[data-theme='dark'] #eletrica-surge-alert {
+  background-color: #0e1a33 !important;
+  border-color: rgba(34, 236, 255, 0.32) !important;
+}
+
+html[data-theme='dark'] .led-mode-btn {
+  background: rgba(20, 36, 68, 0.92);
+  border-color: rgba(148, 197, 255, 0.32);
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] .led-mode-btn.is-selected {
+  color: #060914 !important;
+  background: linear-gradient(135deg, var(--el-led-primary) 0%, var(--el-led-secondary) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+html[data-theme='dark'] #el-surge-test-btn {
+  background: rgba(255, 225, 53, 0.16) !important;
+  color: #ffe135 !important;
+  border-color: rgba(255, 225, 53, 0.78) !important;
+  box-shadow: 0 0 16px rgba(255, 225, 53, 0.24) !important;
+}
+
+html[data-theme='dark'] #el-surge-test-btn:hover {
+  background: #ffe135 !important;
+  color: #060914 !important;
+}
+
+html[data-theme='dark'] .paint-finish-btn {
+  color: #cbd5e1;
+}
+
+html[data-theme='dark'] .paint-finish-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme='dark'] .paint-finish-btn.is-selected {
+  color: #fef3c7;
+  background: rgba(255, 122, 0, 0.22);
+  border-color: rgba(255, 122, 0, 0.58);
+}
+
+html[data-theme='dark'] .eco-horizon-btn {
+  color: #cbd5e1;
+}
+
+html[data-theme='dark'] .eco-chip,
+html[data-theme='dark'] .eco-step-btn,
+html[data-theme='dark'] .eco-preset-btn {
+  background-color: #162849;
+  border-color: rgba(125, 211, 252, 0.24);
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] .eco-chip.is-selected,
+html[data-theme='dark'] .eco-preset-btn.is-active {
+  background-color: rgba(255, 122, 0, 0.22);
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .eco-range::-webkit-slider-thumb,
+html[data-theme='dark'] .eco-range::-moz-range-thumb {
+  border-color: #0b1326;
+}
+
+html[data-theme='dark'] .vl-tech-credit-center {
+  color: rgba(248, 250, 252, 0.82);
+}
+
+html[data-theme='dark'] #sound-toggle-btn {
+  background: rgba(20, 35, 66, 0.92) !important;
+  color: #f8fafc !important;
+  border-color: rgba(34, 236, 255, 0.45) !important;
+  box-shadow: 0 0 18px rgba(34, 236, 255, 0.22) !important;
+}
+
+html[data-theme='dark'] #sound-toggle-btn.is-sound-on .sound-eq-bar {
+  background-color: #22ecff;
+  box-shadow: 0 0 8px rgba(34, 236, 255, 0.9);
 }
